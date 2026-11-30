@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-AGU 2026 poster figures (A: sigma vs P, 4 panels; B: relative sigma vs P for 0.9 mol/kg
-NaCl; C: percent increase to 200 MPa vs T).
+AGU 2026 poster figures (A: sigma vs P, 4 panels; B: relative sigma vs P for 0.9 and
+1.9 mol/kg NaCl, 2 panels; C: percent increase to 200 MPa vs T).
 
 Same data, run selection, exclusions and anchoring as plot_sigma_P_main.py (it is
 imported; nothing is re-fitted). Numbers shown come from poster_facts.compute().
 
     echo n | python cortes2026/agu2026_poster/make_poster_figures.py
 
-Writes fig_A_sigma_P.{png,pdf}, fig_B_relative_sigma_0p9m.{png,pdf},
+Writes fig_A_sigma_P.{png,pdf}, fig_B_relative_sigma.{png,pdf},
 fig_C_pct_increase_vs_T.{png,pdf} next to this file. Each figure is created at its
 PRINT size (inches), so every font size in points below is the size on the poster.
 PNG at 300 dpi, PDF vector. No LaTeX needed (mathtext).
@@ -31,7 +31,7 @@ pm, src = pf.pm, pf.src
 FS_AXLAB, FS_TICK, FS_TITLE, FS_LABEL, FS_NOTE = 22, 18, 24, 18, 16   # points at print size
 LW, MS, MEW, ELW = 3.0, 10.5, 2.4, 2.0
 PAPER = 'white'
-SIZES = {'A': (26.5, 7.5), 'B': (9.0, 7.5), 'C': (7.0, 6.0)}   # inches, print size
+SIZES = {'A': (26.5, 7.5), 'B': (13.0, 7.5), 'C': (7.0, 6.0)}   # inches, print size
 FLAG_10C = True   # annotate the 9.85 C Aug-2025 isotherm whose 1-bar step looks unsettled (facts h)
 
 # Colour = temperature, continuous, cold = blue ... warm = red. NOT the main figure's
@@ -172,20 +172,34 @@ def fig_A(res):
 # ---------------------------------------------------------------- Fig B
 def fig_B(res):
     d, ah = res['d'], res['ah']
-    fig, ax = plt.subplots(figsize=SIZES['B'])
-    sub = d[(d.solute == 'NaCl') & (abs(d.molality - 0.9) < 0.05)]
-    items = []
-    ax.axhline(1.0, color='#888888', lw=1.8, zorder=1)
-    for run, g in sub.groupby('run', sort=False):
-        g = g.sort_values('time')
-        s1 = src.first_ambient(g).sigma_Sm
-        g = g.assign(ratio=g.sigma_Sm / s1)
-        col = tcolor(g.T_C.mean())
-        c = np.polyfit(g.P_MPa, g.ratio, 3)
-        P = np.linspace(g.P_MPa.min(), g.P_MPa.max(), 200)
-        ax.plot(P, np.polyval(c, P), '-', color=col, lw=LW, zorder=2)
-        draw_points(ax, g, 'P_MPa', 'ratio', col)
-        items.append((P[-1], float(np.polyval(c, P[-1])), deg(g.T_C.mean()), col))
+    fig, axs = plt.subplots(1, 2, figsize=SIZES['B'], sharey=True)
+    Pg = np.linspace(0.1, 200, 100)
+
+    def rel_panel(ax, m):
+        """Relative-sigma isotherms for NaCl at molality m; returns place_labels items."""
+        sub = d[(d.solute == 'NaCl') & (abs(d.molality - m) < 0.05)]
+        items = []
+        ax.axhline(1.0, color='#888888', lw=1.8, zorder=1)
+        for run, g in sub.groupby('run', sort=False):
+            g = g.sort_values('time')
+            s1 = src.first_ambient(g).sigma_Sm
+            g = g.assign(ratio=g.sigma_Sm / s1)
+            col = tcolor(g.T_C.mean())
+            c = np.polyfit(g.P_MPa, g.ratio, 3)
+            P = np.linspace(g.P_MPa.min(), g.P_MPa.max(), 200)
+            ax.plot(P, np.polyval(c, P), '-', color=col, lw=LW, zorder=2)
+            draw_points(ax, g, 'P_MPa', 'ratio', col)
+            items.append((P[-1], float(np.polyval(c, P[-1])), deg(g.T_C.mean()), col))
+        ax.set_xlim(-6, 292)
+        ax.set_xticks(np.arange(0, 201, 50))
+        ax.set_xlabel('Pressure (MPa)')
+        ax.grid(True, color='#dcdcdc', lw=1.2)
+        ax.set_axisbelow(True)
+        return items
+
+    # ---- left: 0.9 mol/kg, with Adams & Hall and Pan et al. extrapolations
+    ax = axs[0]
+    items_l = rel_panel(ax, 0.9)
     # Adams and Hall, 25 C, 0.5 mol/kg
     up = ah['up']
     ax.plot(up.P_MPa[up.P_MPa < 260], up.sigma_Sm[up.P_MPa < 260] / up.sigma_Sm.iloc[0], '--', color='k', lw=3.0,
@@ -193,29 +207,38 @@ def fig_B(res):
     upz = up[up.P_MPa < 260]
     ax.plot(upz.P_MPa, upz.sigma_Sm / up.sigma_Sm.iloc[0], 'P', color='k', ms=12, mew=0, zorder=3.5)
     # Pan et al. (2021), extrapolated, at two temperatures inside their T range
-    Pg = np.linspace(0.1, 200, 100)
     for T in (1.7, 20.6):
         r = pf.pan_curve(0.902, T, Pg)
         ax.plot(Pg, r, ':', color=tcolor(T), lw=4.2, zorder=2.2, dash_capstyle='round')
-    ax.set_xlim(-6, 292)
-    ax.set_ylim(0.88, 1.155)
-    ax.set_xticks(np.arange(0, 201, 50))
-    place_labels(ax, items, fs=FS_LABEL - 1)
-    ax.text(75, 0.987, 'Pan et al. (2021),\n20.6\u00b0C, extrapolated', color=tcolor(20.6), fontsize=FS_LABEL - 1,
-            va='top', ha='left', fontweight='bold')
-    ax.text(5, 0.918, 'Pan et al. (2021),\n1.7\u00b0C, extrapolated', color=tcolor(1.7), fontsize=FS_LABEL - 1,
-            va='top', ha='left', fontweight='bold')
-    ax.annotate('Adams & Hall (1931)\n0.5 mol/kg, 25\u00b0C', xy=(108, 1.0607), xytext=(2, 1.108), fontsize=FS_LABEL - 1,
-                color='k', va='bottom', ha='left',
-                arrowprops=dict(arrowstyle='-', color='k', lw=1.8, shrinkA=2, shrinkB=2))
     ax.set_title('NaCl 0.9 mol/kg, 0-200 MPa', pad=14)
-    ax.set_xlabel('Pressure (MPa)')
     ax.set_ylabel(r'$\sigma(P)\,/\,\sigma$(1 bar)')
-    ax.grid(True, color='#dcdcdc', lw=1.2)
-    ax.set_axisbelow(True)
-    fig.text(0.5, 0.012, 'Filled = compression, open = decompression.  Pan et al. data: 212-1713 MPa.',
+
+    # ---- right: 1.9 mol/kg (10 wt%), Pan et al. at the top of their fitted concentration range
+    ax = axs[1]
+    items_r = rel_panel(ax, 1.9)
+    for T in (1.1, 20.2):
+        r = pf.pan_curve(1.900, T, Pg)
+        ax.plot(Pg, r, ':', color=tcolor(T), lw=4.2, zorder=2.2, dash_capstyle='round')
+    ax.set_title('NaCl 1.9 mol/kg (10 wt%), 0-200 MPa', pad=14, fontsize=FS_TITLE - 2)   # -2 pt: clips at fig edge at FS_TITLE
+
+    axs[0].set_ylim(0.88, 1.155)   # shared
+    place_labels(axs[0], items_l, fs=FS_LABEL - 1)
+    place_labels(axs[1], items_r, fs=FS_LABEL - 1)
+    axs[0].text(75, 0.987, 'Pan et al. (2021),\n20.6\u00b0C, extrapolated', color=tcolor(20.6), fontsize=FS_LABEL - 1,
+                va='top', ha='left', fontweight='bold')
+    axs[0].text(5, 0.918, 'Pan et al. (2021),\n1.7\u00b0C, extrapolated', color=tcolor(1.7), fontsize=FS_LABEL - 1,
+                va='top', ha='left', fontweight='bold')
+    axs[0].annotate('Adams & Hall (1931)\n0.5 mol/kg, 25\u00b0C', xy=(108, 1.0607), xytext=(2, 1.108), fontsize=FS_LABEL - 1,
+                    color='k', va='bottom', ha='left',
+                    arrowprops=dict(arrowstyle='-', color='k', lw=1.8, shrinkA=2, shrinkB=2))
+    axs[1].text(128, 0.969, 'Pan et al. (2021),\n20.2\u00b0C', color=tcolor(20.2), fontsize=FS_LABEL - 1,
+                va='top', ha='left', fontweight='bold')
+    axs[1].text(10, 0.912, 'Pan et al. (2021),\n1.1\u00b0C', color=tcolor(1.1), fontsize=FS_LABEL - 1,
+                va='top', ha='left', fontweight='bold')
+    fig.text(0.5, 0.012, 'Filled = compression, open = decompression.\n'
+             'Pan et al. data: 212-1713 MPa; 1.9 mol/kg is the top of their fitted concentration range.',
              ha='center', va='bottom', fontsize=FS_NOTE - 1.5, color='#333333')
-    fig.subplots_adjust(left=0.15, right=0.985, top=0.91, bottom=0.17)
+    fig.subplots_adjust(left=0.105, right=0.988, top=0.91, bottom=0.17, wspace=0.08)
     return fig
 
 
@@ -269,7 +292,7 @@ def main():
     res = pf.compute()
     Ts = sorted(set(res['tab'].T_C.round(2)))
     print('CVD min CAM02-UCS dE between isotherm colours >= 4 K apart:', {k: round(v, 1) for k, v in cvd_report(Ts).items()})
-    for key, fn, name in (('A', fig_A, 'fig_A_sigma_P'), ('B', fig_B, 'fig_B_relative_sigma_0p9m'),
+    for key, fn, name in (('A', fig_A, 'fig_A_sigma_P'), ('B', fig_B, 'fig_B_relative_sigma'),
                           ('C', fig_C, 'fig_C_pct_increase_vs_T')):
         fig = fn(res)
         save(fig, name)

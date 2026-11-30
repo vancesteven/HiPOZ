@@ -30,7 +30,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(ROOT, '2026AGU_Vance_Electrical.pptx')
 DST = os.path.join(ROOT, '2026AGU_Vance_Electrical_rev2.pptx')
 FIG_A = os.path.join(HERE, 'fig_A_sigma_P.png')
-FIG_B = os.path.join(HERE, 'fig_B_relative_sigma_0p9m.png')
+FIG_B = os.path.join(HERE, 'fig_B_relative_sigma.png')
 FIG_C = os.path.join(HERE, 'fig_C_pct_increase_vs_T.png')
 RECON = os.environ.get(
     'POSTER_RECON',
@@ -59,9 +59,10 @@ BODY_MOTIV = ('Joint inversion of gravity and magnetic induction measurements ca
 HEAD_HERO = 'Pressure raises conductivity more in colder oceans'
 TAKEAWAY = [
     'By 200 MPa, the pressure at Europa’s seafloor, conductivity of 0.9 mol/kg NaCl is up 6% at 25–29 °C and '
-    '11% at 2–7 °C.',
-    'That equals warming the ocean by 3–4 °C.',
-    'The Pan et al. (2021) fit to data at 212–1713 MPa, extrapolated down, gives +1% to −10% instead.',
+    '11% at 2–7 °C; in 1.9 mol/kg (10 wt%) the rise is 4–6%.',
+    'For 0.9 mol/kg that equals warming the ocean by 3–4 °C.',
+    'The Pan et al. (2021) fit to data at 212–1713 MPa, extrapolated down in pressure, gives +1% to −10% at '
+    '0.9 mol/kg and −11% to +0.5% at 1.9 mol/kg — the top of its fitted concentration range.',
 ]
 HEAD_NEW = 'New high-pressure measurements (Aug 2025 – Nov 2026)'
 SUB_NEW = ('NaCl 0.5 mol/kg to 700 MPa (0.8–35 °C); NaCl 0.9 mol/kg (1.7–29 °C), NaCl 1.9 mol/kg (1.0–29.6 °C) '
@@ -466,10 +467,13 @@ def build(title):
     HX, HW = 14.0, 12.0
     hh = measure([P(HEAD_HERO, 40, True)], 12.0) / 0.85
     new_box(slide, HX, Y1, HW, hh, 'Rev2 heading hero', [P(HEAD_HERO, 40, True)])
-    pb = slide.shapes.add_picture(FIG_B, Inches(HX), Inches(Y1 + hh + 0.1), Inches(12.0), Inches(10.0))
+    fb_w = 12.0
+    with Image.open(FIG_B) as _im:
+        fb_h = fb_w * _im.size[1] / _im.size[0]   # true aspect from the PNG
+    pb = slide.shapes.add_picture(FIG_B, Inches(HX), Inches(Y1 + hh + 0.1), Inches(fb_w), Inches(fb_h))
     pb.name = 'Rev2 Fig B relative sigma'
     tk = [P(t_, 26, after=(8 if i < 2 else 0)) for i, t_ in enumerate(TAKEAWAY)]
-    tk_y = Y1 + hh + 0.1 + 10.0 + 0.2
+    tk_y = Y1 + hh + 0.1 + fb_h + 0.2
     tk_h = measure(tk, HW, (0.2, 0.15, 0.2, 0.15)) / 0.85
     new_box(slide, HX, tk_y, HW, tk_h, 'Rev2 takeaway box', tk, fill='EAF1F8', line='5B7FA6', inset=(0.2, 0.15, 0.2, 0.15))
     hero_bottom = tk_y + tk_h
