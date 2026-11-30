@@ -48,14 +48,14 @@ def test_nov19_out_of_vessel_sweeps_excluded():
     notebook's identification (5 wt% NaCl, KCl true standard at 17:21,
     10 wt% NaCl at 17:50). None reaches the kept steps."""
     sw = pd.read_csv(S.SWEEPS_2026_CSV, parse_dates=['time'], keep_default_na=False)
-    late = sw[sw.time >= '2026-11-19 16:44']
+    late = sw[(sw.time >= '2026-11-19 16:44') & (sw.time < '2026-11-20')]  # Nov 20-24 runs follow
     assert len(late) == 12 and late.excluded.str.startswith('out-of-vessel check').all()
     hh = late.filename.str.slice(17, 23)
     assert late[hh.str.startswith('1644') | hh.str.startswith('1645') | hh.str.startswith('1646')].excluded.str.contains('5 wt% NaCl').all()
     assert late[hh.str.startswith('172')].excluded.str.contains('True Standard at 5:21 pm').all()
     assert (late[hh.str.startswith('175')].excluded.str.contains('10 wt% NaCl').sum() == 3)
     steps = pd.read_csv(S.STEPS_2026_CSV, parse_dates=['time'])
-    assert not (steps.time >= '2026-11-19 16:44').any()
+    assert not ((steps.time >= '2026-11-19 16:44') & (steps.time < '2026-11-20')).any()
 
 def test_nov17_first_1bar_anchor_is_unity_in_supplement_K():
     g = S.our_steps_2026(False)

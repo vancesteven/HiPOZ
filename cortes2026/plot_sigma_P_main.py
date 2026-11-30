@@ -3,7 +3,7 @@
 MAIN-TEXT figure: best assessment of sigma(P, T) at each concentration.
 
 Purpose
-    One panel per solution (NaCl 0.5, NaCl 0.9, KCl 0.70 mol/kg): absolute
+    One panel per solution (NaCl 0.5, NaCl 0.9, NaCl 1.9, KCl 0.70 mol/kg): absolute
     conductivity vs pressure, colour = temperature, with a smooth guide through
     each isotherm. Only equilibrated runs are shown; every diagnostic (excluded
     steps, rejected runs, literature of other concentrations) lives in the
@@ -30,6 +30,14 @@ Policy (edit the constants below; each is a decision for PI review)
       one against MC12, below 5 C), so the factors table records the offsets
       of the series' single supplement K from the reference. The out-of-vessel
       KCl calibration of Nov 19 after 16:44 is not shown.
+    * Nov 20-24 2026 NaCl 1.9 mol/kg (seven isotherms, 1 to 29.6 C) are NOT
+      anchored (STD_RUNS): 1.9 mol/kg is beyond McCleskey validity (MC11
+      tabulates 0.5-1.0 mol/kg; MC12 is validated only to I_eff = 0.7 mol/kg,
+      and at 1.9 m implies a K 13-17 % above the lab's). That panel instead
+      carries the Nov 19 17:21 8 S/m KCl standard calibration (one K,
+      anchor_factor = 1.0, source 'Nov 19 KCl std (8 S/m bottle)',
+      ANCHOR_UNC 2 %, an assumption). The factors table still records what
+      MC12 would have implied, with column 'applied' = False for these runs.
     * Error bars: step min-max range combined in quadrature with the anchor
       uncertainty (ANCHOR_UNC, relative). ASSUMPTIONS, not derived.
     * Guide: a polynomial of P fitted to each isotherm's anchored points
@@ -63,18 +71,31 @@ MAIN_RUNS = [
     'NaCl 0.9 m, Nov 17, 24.8 C', 'NaCl 0.9 m, Nov 17, 20.5 C',
     'NaCl 0.9 m, Nov 17-18, 16.2 C', 'NaCl 0.9 m, Nov 18, 11.5 C',
     'NaCl 0.9 m, Nov 18-19, 7.0 C', 'NaCl 0.9 m, Nov 19, 2 C',
+    # 1.9 mol/kg NaCl, Nov 20-24: seven isotherms, not anchored (STD_RUNS)
+    'NaCl 1.9 m, Nov 20, 1.0 C', 'NaCl 1.9 m, Nov 20, 6.5 C',
+    'NaCl 1.9 m, Nov 20-23, 11.1 C', 'NaCl 1.9 m, Nov 23, 15.7 C',
+    'NaCl 1.9 m, Nov 23, 20.2 C', 'NaCl 1.9 m, Nov 24, 24.9 C',
+    'NaCl 1.9 m, Nov 24, 29.6 C',
     # 0.70 mol/kg KCl standard
     'KCl 8 S/m std, Nov 5', 'KCl 8 S/m std, Nov 6', 'KCl 8 S/m std, Nov 9',
     'KCl 8 S/m std, Nov 10', 'KCl 8 S/m std, Nov 11', 'KCl 8 S/m std, Nov 11-12',
 ]
 ANCHOR = True
 # Relative 1-bar reference uncertainty by source (ASSUMPTIONS for PI review)
-ANCHOR_UNC = {'McCleskey (2011)': 0.01, 'McCleskey et al. (2012)': 0.02}
+STD_SOURCE = 'Nov 19 KCl std (8 S/m bottle)'
+# The Nov 20-24 1.9 m runs carry the one K from the Nov 19 8 S/m standard, not an anchor
+STD_RUNS = {'NaCl 1.9 m, Nov 20, 1.0 C', 'NaCl 1.9 m, Nov 20, 6.5 C',
+            'NaCl 1.9 m, Nov 20-23, 11.1 C', 'NaCl 1.9 m, Nov 23, 15.7 C',
+            'NaCl 1.9 m, Nov 23, 20.2 C', 'NaCl 1.9 m, Nov 24, 24.9 C',
+            'NaCl 1.9 m, Nov 24, 29.6 C'}
+# 0.02 for the standard is an ASSUMPTION for PI review (bottle tolerance, external
+# chiller at ~297.5 K vs the flat 8.0 S/m, CPE-fit R of the triplet)
+ANCHOR_UNC = {'McCleskey (2011)': 0.01, 'McCleskey et al. (2012)': 0.02, STD_SOURCE: 0.02}
 # Guide polynomial degree by number of points in the isotherm
 GUIDE_DEGREE = [(9, 3), (4, 2), (0, 1)]   # (min points, degree)
 # Panels: title, solute, molality, x-limit (MPa)
 PANELS = [('NaCl 0.5 mol/kg', 'NaCl', 0.5, 900), ('NaCl 0.9 mol/kg', 'NaCl', 0.9, 290),
-          ('KCl 0.70 mol/kg', 'KCl', 0.70, 290)]
+          ('NaCl 1.9 mol/kg', 'NaCl', 1.9, 290), ('KCl 0.70 mol/kg', 'KCl', 0.70, 290)]
 ANCHOR_NOTE = ('1-bar values anchored to McCleskey (2011)/(2012); '
                'measured pressure dependence')
 
@@ -99,9 +120,12 @@ def load_main():
         g = allsteps[allsteps.run == run]
         if g.empty:
             raise SystemExit(f'run not found in the step CSVs: {run}')
-        info = src.anchor_info(g)
+        info = src.anchor_info(g)  # for STD_RUNS: what MC12 would imply, not applied
+        info['applied'] = bool(ANCHOR and run not in STD_RUNS)
         rows.append(info)
-        if ANCHOR:
+        if run in STD_RUNS:
+            g = g.assign(anchor_factor=1.0, anchor_source=STD_SOURCE)
+        elif ANCHOR:
             _, g = src.anchor_to_1bar(g)
         else:
             g = g.assign(anchor_source='McCleskey (2011)')  # label only
@@ -169,7 +193,7 @@ def main():
                                   'sigma_ref': 'sigma_ref_Sm'})
     table.round(5).to_csv(os.path.join(OUT, 'sigma_P_main_anchor_factors.csv'), index=False)
     print(table.round(4).to_string(index=False))
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.9), gridspec_kw={'wspace': 0.42})
+    fig, axs = plt.subplots(1, 4, figsize=(9.5, 2.9), gridspec_kw={'wspace': 0.42})
     for ax, (title, solute, m, xmax) in zip(axs, PANELS):
         sub = d[(d.solute == solute) & (abs(d.molality - m) < 0.05)]
         lo, hi = (sub.sigma_lo.min(), sub.sigma_hi.max())
@@ -185,9 +209,11 @@ def main():
         ax.set_axisbelow(True)
     axs[0].set_ylabel(r'$\sigma$ (S/m)')
     fig.text(0.5, 0.005, ANCHOR_NOTE + '.\n' r'Open symbols: decompression. Bars: step range and anchor '
-             r'uncertainty (1\,\% McCleskey 2011, 2\,\% MC12) in quadrature.',
+             r'uncertainty (1\,\% McCleskey 2011, 2\,\% MC12) in quadrature. '
+             '\n1.9 mol/kg is beyond McCleskey validity (MC11 0.5--1.0 mol/kg; MC12 validated to '
+             r'$I_{\mathrm{eff}}=0.7$), so that panel carries the Nov 19 8 S/m standard calibration (2\,\%), not an anchor.',
              ha='center', va='bottom', fontsize=6.2, color='#52514e')
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.92, bottom=0.25)
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.92, bottom=0.30)
     for ext, kw in (('png', dict(dpi=250)), ('pdf', {})):
         fig.savefig(os.path.join(OUT, f'sigma_P_main.{ext}'), **kw)
 

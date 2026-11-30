@@ -45,6 +45,18 @@ Our data
   against McCleskey (2011) at 0.902 mol/kg ('prior_nov17'). One K keeps the
   temperature-dependent 1-bar offset of the colder isotherms visible here as a
   diagnostic; the main figure anchors each isotherm separately.
+- Nov 20-24 2026 (Diaz): seven isotherms of 10 wt% NaCl (99.94 ppt = 1.900
+  mol/kg), ~1, 6.5, 11.1, 15.7, 20.2, 24.9 and 29.6 C, 0 -> 200 -> 0 MPa, from
+  one filling loaded Nov 19 ~17:50. The 11.1 C descent paused over the weekend
+  and finished Nov 23 morning (Diaz notebook p. 36-37), so that run spans
+  Nov 20 and Nov 23 (one isotherm, RUN_WINDOWS). ONE K for all seven, from the
+  Nov 19 17:21 'True Standard' (8 S/m KCl bottle, post-repair, measured in the
+  external chiller at ~297.5 K, the flat 8.0 S/m bottle value used as the lab
+  did): K = 8.0 x mean R of the three sweeps 172145/172240/172334 ('std_nov19',
+  K ~ 116.6), which matches the lab's own self-calibration (K = 116.56 in the
+  zAnalysis configs). NOT anchored to McCleskey: 1.9 m is outside McCleskey
+  (2011) (0.5-1.0 mol/kg) and beyond McCleskey et al. (2012) validation
+  (effective ionic strength 0.7 mol/kg).
 - Nov 19 from 16:44 (OOV_LABEL): the sample holder taken OUT of the pressure
   vessel into a separate chiller to calibrate (PI; Diaz notebook p. 35), so the
   logged T is the vessel sensor, not the solution T. Per the notebook: 16:44-
@@ -170,6 +182,14 @@ RUNS_2026 = [
     ('NaCl 0.9 m, Nov 18, 11.5 C', ['20261118'], 'NaCl', 'o', 'prior_nov17'),
     ('NaCl 0.9 m, Nov 18-19, 7.0 C', ['20261118', '20261119'], 'NaCl', 'o', 'prior_nov17'),
     ('NaCl 0.9 m, Nov 19, 2 C', ['20261119'], 'NaCl', 'o', 'prior_nov17'),
+    # Nov 20-24: seven 1.9 m isotherms of one filling, one K ('std_nov19')
+    ('NaCl 1.9 m, Nov 20, 1.0 C', ['20261120'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 20, 6.5 C', ['20261120'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 20-23, 11.1 C', ['20261120', '20261123'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 23, 15.7 C', ['20261123'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 23, 20.2 C', ['20261123'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 24, 24.9 C', ['20261124'], 'NaCl', 'o', 'std_nov19'),
+    ('NaCl 1.9 m, Nov 24, 29.6 C', ['20261124'], 'NaCl', 'o', 'std_nov19'),
 ]
 # Folder 20261111 holds two runs, split by time: the 6.3 C morning run and the
 # 29.5 C run that starts at 15:27 and continues into Nov 12.
@@ -183,6 +203,15 @@ RUN_WINDOWS = {
     'NaCl 0.9 m, Nov 18-19, 7.0 C': (datetime(2026, 11, 18, 15, 30), datetime(2026, 11, 19, 10, 30)),
     'NaCl 0.9 m, Nov 19, 2 C': (datetime(2026, 11, 19, 10, 30), datetime(2026, 11, 19, 16, 30)),
     OOV_LABEL: (datetime(2026, 11, 19, 16, 30), None),
+    # Nov 20-24 isotherms, split at the chamber-T changes (file headers). The
+    # 11.1 C descent paused over the weekend, so its window spans Nov 20-23.
+    'NaCl 1.9 m, Nov 20, 1.0 C': (datetime(2026, 11, 20, 0, 0), datetime(2026, 11, 20, 13, 0)),
+    'NaCl 1.9 m, Nov 20, 6.5 C': (datetime(2026, 11, 20, 13, 0), datetime(2026, 11, 20, 16, 30)),
+    'NaCl 1.9 m, Nov 20-23, 11.1 C': (datetime(2026, 11, 20, 16, 30), datetime(2026, 11, 23, 11, 0)),
+    'NaCl 1.9 m, Nov 23, 15.7 C': (datetime(2026, 11, 23, 11, 0), datetime(2026, 11, 23, 14, 15)),
+    'NaCl 1.9 m, Nov 23, 20.2 C': (datetime(2026, 11, 23, 14, 15), datetime(2026, 11, 24, 0, 0)),
+    'NaCl 1.9 m, Nov 24, 24.9 C': (datetime(2026, 11, 24, 0, 0), datetime(2026, 11, 24, 13, 30)),
+    'NaCl 1.9 m, Nov 24, 29.6 C': (datetime(2026, 11, 24, 13, 30), None),
     'KCl 8 S/m std, Nov 11': (None, datetime(2026, 11, 11, 14, 0)),
     'KCl 8 S/m std, Nov 11-12': (datetime(2026, 11, 11, 14, 0), None),
 }
@@ -338,6 +367,11 @@ def load_2026():
     K = {lbl: SIGMA_STD * rec.loc[rec.run == lbl, 'R_amb_first'].iloc[0]
          for lbl, _, comp, _, _ in RUNS_2026 if comp == 'KCl'}
     K['oct14'] = K['KCl 8 S/m std, Oct 14-15']
+    # Nov 19 17:21 'True Standard' triplet (out of vessel, external chiller): the
+    # K of all Nov 20-24 runs. Their own K_cell/sigma_Sm stay blank (OOV rows).
+    std = sw_all[sw_all.excluded.str.contains('True Standard at 5:21 pm', na=False)]
+    assert len(std) == 3, f'expected 3 True Standard sweeps, found {len(std)}'
+    K['std_nov19'] = SIGMA_STD * std.R.mean()
     K['nov_common'] = vbc.kcl_check(vbc.ambient_steps(vbc.load_sweeps()))[1]
     for lbl, m in PRIOR_MOLAL.items():
         r = rec[rec.run == lbl]
@@ -469,6 +503,10 @@ def _marks(ax, x, y, mk, col, desc, ms=6, mew=1.2, yerr=None):
                     elinewidth=1, capsize=0, zorder=3 if not d else 2.8)
 
 
+COMPACT_LABEL_RUNS = ('NaCl 0.9 m, Nov 17', 'NaCl 0.9 m, Nov 18', 'NaCl 0.9 m, Nov 19',
+                      'NaCl 1.9 m, Nov 2')
+
+
 def _plot_ours(ax, ours, solute, ycol, label_items, errbars=True):
     """Every run of one solute: kept steps (line + markers) and excluded steps (x)."""
     for run, g in ours[ours.solute == solute].groupby('run', sort=False):
@@ -491,9 +529,10 @@ def _plot_ours(ax, ours, solute, ycol, label_items, errbars=True):
         _marks(ax, kept.P_MPa, kept[ycol], mk, col, kept.descent, yerr=ye)
         top = kept.loc[kept.P_MPa.idxmax()]
         conc = {'Cortes 2025': '0.5 m', 'Diaz 2026': f'{top.molality:.2f} m'}[top.source]
-        # the six Nov 17-19 isotherms: compact label (the 0.9 m column is crowded)
-        txt = (f'{top.T_C:.1f} {DEG}, {top.run_short}' if top.run.startswith('NaCl 0.9 m, Nov 1[789]'[:16])
-               and top.run_short.startswith(('Nov 17', 'Nov 18', 'Nov 19'))
+        # the Nov 17-19 (0.9 m) and Nov 20-24 (1.9 m) isotherms: compact label
+        # (the columns are crowded)
+        compact = top.run.startswith(COMPACT_LABEL_RUNS)
+        txt = (f'{top.T_C:.1f} {DEG}, {top.run_short}' if compact
                else f'{conc}, {top.run_short}, {top.T_C:.1f} {DEG}')
         label_items.append((top.P_MPa, top[ycol], txt, col))
     ex = ours[(ours.solute == solute) & (ours.excluded != '') & ours[ycol].notna()]
@@ -583,11 +622,17 @@ def build_figure(ours, lit):
     _plot_adams(r_n, ah, 'ratio')
     far = [e for e in items if e[0] > 400]
     near = [e for e in items if e[0] <= 400]
-    label_ends(a_n, far, 712, gap=0.2)
+    # gaps are in S/m: the 1.9 m runs stretched the axis to ~15 S/m, so the
+    # label gap is 0.38 (it was 0.2 when the axis ended at 9 S/m)
+    label_ends(a_n, far, 712, gap=0.38)
     # the coldest Nov 19 label would sit on the Aug 18/Adams and Hall/excluded
     # marks near 4.8 S/m; its leader goes down to the empty gap at 3.8 S/m
     cold = {e[2]: 3.8 for e in near if e[2].startswith('1.7 ')}
-    label_ends(a_n, near, 240, gap=0.2, y_override=cold)
+    # the seven 1.9 m labels (Nov 20-24) go in their own column right of the
+    # 0.9 m ones, which they would otherwise collide with near 8-9 S/m
+    new19 = [e for e in near if e[2].endswith(('Nov 20', 'Nov 23', 'Nov 24', 'Nov 20-23'))]
+    label_ends(a_n, [e for e in near if e not in new19], 240, gap=0.38, y_override=cold)
+    label_ends(a_n, new19, 560, gap=0.38)
     a_n.set_title('NaCl', fontsize=12)
     # --- KCl
     a_k.set_yscale('log')

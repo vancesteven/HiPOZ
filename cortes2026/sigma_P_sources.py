@@ -41,7 +41,11 @@ Our own steps (Nov 17-19 2026: six 0.9 mol/kg NaCl isotherms, 24.8 to 2 C,
     McCleskey 2011, so the 1-bar offsets of the colder isotherms are visible in
     the supplement; the main figure anchors each isotherm separately. Nov 19
     from 16:44 is a KCl calibration outside the vessel: recorded in
-    diaz_hp_sweep_fits.csv with an exclusion reason, not a run here.)
+    diaz_hp_sweep_fits.csv with an exclusion reason, not a run here.
+    Nov 20-24 2026: seven 1.9 mol/kg (10 wt%) NaCl isotherms, 1 to 29.6 C, with
+    ONE K from the Nov 19 17:21 True Standard (8 S/m bottle x R, external
+    chiller; K ~ 116.6 = the lab's self-calibration), NOT McCleskey: 1.9 m is
+    outside both McCleskey 2011 and the validated range of McCleskey et al. 2012.)
     Each step is a group of consecutive sweeps (< 4 min apart at the same
     nominal pressure): sigma is the mean, sigma_lo/sigma_hi the extremes. Cell
     constants K (sigma = K / R) come from different places in different runs;
@@ -109,6 +113,9 @@ _K_NOV = 'common Nov K 120.617 (median of settled 1-bar steps vs bottle table)'
 _K_PRIOR = 'first 1-bar step vs McCleskey (2011), soldered connection broke (PI 2026-11-18)'
 _K_NOV17 = ('ONE K for Nov 17-19: first 1-bar step (Nov 17 09:46, 24.8 C) vs McCleskey (2011); '
             'connection repaired, PI 2026-11-20')
+_K_STD19 = ('ONE K for Nov 20-24: 8 S/m bottle x R of the Nov 19 17:21 True Standard triplet '
+            '(external chiller, post-repair); equals the lab self-calibration K=116.6 in the '
+            'zAnalysis configs')
 RUN_META_2026 = {
     'NaCl 0.9 m, Oct 7-8, 30-min steps': ('Oct 7-8', 'NaCl', 0.9006, _K_OCT14),
     'NaCl 0.9 m, Oct 9, 10-min steps': ('Oct 9', 'NaCl', 0.9006, _K_OCT14),
@@ -126,6 +133,13 @@ RUN_META_2026 = {
     'NaCl 0.9 m, Nov 18, 11.5 C': ('Nov 18', 'NaCl', 0.902, _K_NOV17),
     'NaCl 0.9 m, Nov 18-19, 7.0 C': ('Nov 18-19', 'NaCl', 0.902, _K_NOV17),
     'NaCl 0.9 m, Nov 19, 2 C': ('Nov 19', 'NaCl', 0.902, _K_NOV17),
+    'NaCl 1.9 m, Nov 20, 1.0 C': ('Nov 20', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 20, 6.5 C': ('Nov 20', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 20-23, 11.1 C': ('Nov 20-23', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 23, 15.7 C': ('Nov 23', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 23, 20.2 C': ('Nov 23', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 24, 24.9 C': ('Nov 24', 'NaCl', 1.900, _K_STD19),
+    'NaCl 1.9 m, Nov 24, 29.6 C': ('Nov 24', 'NaCl', 1.900, _K_STD19),
 }
 
 
