@@ -143,3 +143,18 @@ as a STEVE_POS override block after layout. Verified: text convergence FULL acro
 1.0 in into the deleted subtitle's space). Known cosmetic: title fit reports 98% in the DejaVu substitute
 (his file ran the same title at 96 pt in real PowerPoint; the build sets 88 pt). Status: pptx on disk is now
 the scripted build (fingerprint recorded); `implemented, unverified` in real PowerPoint until Steve reopens it.
+
+### 2026-11-30 (late night) — Consolidated 1-bar benchtop panels swapped in place
+Steve's draft v2 (his save with the new motivation-column content — ocean-composition spectrum,
+ice-thickness/conductivity panel, Chang et al. and PlanetProfile credits) is the canonical pptx; those
+additions are NOT yet encoded in build_poster_rev2.py, so a scripted rebuild would lose them — the
+.build-md5 guard correctly refuses builds. The two MATLAB 1-bar literature plots (Pictures 110/111,
+no source script or data files exist for their ARPS/Defense Lab/Tomsic/McCleskey-2011 points) were
+replaced IN PLACE via the new swap_poster_images.py with consolidated poster-style panels from
+benchtop_1bar.py: NaCl = Mahboub (7 isotherms −10…25 °C) + Cortes 20 °C (both sessions, 2–5% spread
+visible) + Garrity probe ≈25 °C + McCleskey (2012) model curves (solid ≤0.7 mol/kg, dashed beyond);
+MgSO4 = Mahboub only. Garrity's Gamry triplets excluded (unresolved 3% cell constant) — sign-off
+items in open-questions 2026-11-30. Aggregates in benchtop_1bar_consolidated.csv.
+Verified: figures inspected at full resolution; tests/test_benchtop_1bar.py 3 pass (23 with the other
+suites); post-swap pptx independently diffed against the backup — geometry/text of all 61 shapes
+identical, only the two image payloads changed. Status: `implemented, unverified` in real PowerPoint.
