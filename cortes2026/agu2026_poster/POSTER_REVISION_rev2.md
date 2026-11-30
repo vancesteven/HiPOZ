@@ -158,3 +158,19 @@ items in open-questions 2026-11-30. Aggregates in benchtop_1bar_consolidated.csv
 Verified: figures inspected at full resolution; tests/test_benchtop_1bar.py 3 pass (23 with the other
 suites); post-swap pptx independently diffed against the backup — geometry/text of all 61 shapes
 identical, only the two image payloads changed. Status: `implemented, unverified` in real PowerPoint.
+
+### 2026-11-30 (later still) — Other solutes and mixtures join the 1-bar corner
+Steve liked the consolidated panels and asked for the other solutions and mixtures. Picture 110 now
+carries fig_1bar_others (same slot, swapped in place): left subpanel the other single salts (KCl from
+Cortes at 20/5 °C; NH4Cl, Na2CO3, MgSO4 from Mahboub at 25/−10 °C; solute = color, warm/cold =
+filled-solid/open-dashed), right subpanel the mixtures vs TOTAL molality (Cortes NaCl:MgSO4 1:1/1:2/2:1
+at 20 °C; Garrity 1.5 NaCl + x MgSO4 at ≈25 °C, room-T readings only; Mahboub 1:1:1 at 25/−10 °C).
+Shared y (0–20.3 S/m). The lab's mixture x-convention (first-component molality,
+plot_mixture_families.py) is degenerate for the Garrity series, so this panel uses total molality —
+both are in the consolidated CSV (new molality_total column; 241 rows). Caught in main-session review:
+the 0.0249 mol/kg MgSO4 −10 °C triplet is 'Frozen (below eutectic point)' with σ = 0 in the source —
+now excluded from the figures (loader drops σ == 0). The agent also fixed a latent fig_nacl filter bug
+(dataset-only selection would have pulled KCl/mixtures onto the NaCl panel). The full-T MgSO4 figure
+(fig_1bar_mgso4) stays on disk; reverting the slot is one swap_poster_images.py command. Verified:
+tests 11 pass; swap re-verified (geometry of all 61 shapes unchanged, payload byte-match); PNG
+inspected. `implemented, unverified` in real PowerPoint.
