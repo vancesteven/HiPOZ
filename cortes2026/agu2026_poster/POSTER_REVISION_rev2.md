@@ -129,3 +129,17 @@ removed; two new labels, 'Rev2 published label' (29.0, 7.6) and 'Rev2 resistivit
 (26.2, 38.3). Status: script change `implemented, unverified` — not rebuilt, deliberately: the
 pptx on disk is Steve's file (open in PowerPoint, protected by the .build-md5 guard), and the
 next rebuild needs --force after he closes it. The on-disk pptx itself needs no action.
+
+### 2026-11-30 (night) — Full convergence: Steve's PowerPoint version is now the scripted output
+Steve asked for the poster update; his file was backed up (2026AGU_Vance_Electrical_rev2_steve20261130.pptx,
+untracked) and the build rerun with --force. The convergence diff surfaced ten further hand edits beyond the
+four already encoded, all now in the script: references completed (Kivelson et al. 2023 added; McDougall &
+Barker completed; Mahboub title trimmed), earlier-work heading reworded + "In contrast with earlier work"
+subtitle line, induction text expanded (1.5 nT Kivelson threshold, ice-shell/ocean specs), benchtop heading
+broken to two lines, ", 25°C" on the A&H label, and his hand arrangement of ten shapes (QR beside the
+'published' tag, Psarakis figure + A&H label relocated, earlier-work cluster, induction figure/text) applied
+as a STEVE_POS override block after layout. Verified: text convergence FULL across all 52 shapes
+(whitespace-normalized); remaining position deltas are the intended layout recomputation (rows 2-3 lift
+1.0 in into the deleted subtitle's space). Known cosmetic: title fit reports 98% in the DejaVu substitute
+(his file ran the same title at 96 pt in real PowerPoint; the build sets 88 pt). Status: pptx on disk is now
+the scripted build (fingerprint recorded); `implemented, unverified` in real PowerPoint until Steve reopens it.

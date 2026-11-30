@@ -122,7 +122,7 @@ METHOD = ('Two-electrode impedance spectroscopy (Gamry 600+) in the Simulator fo
 FOOT = ('*Reference herein to any specific commercial product, process, or service by trade name, trademark, '
         'manufacturer, or otherwise, does not constitute or imply its endorsement by the United States Government or '
         'the Jet Propulsion Laboratory, California Institute of Technology.')
-HEAD_EARLY = 'How Does Pressure Affect Electrical Conductivity?'
+HEAD_EARLY = 'Previous work on How Pressure Affects Electrical Conductivity'  # Steve's 2026-11-30 wording
 
 # references: (bold lead, regular text, italic journal/rest) -> list of (text, bold, italic) runs, alphabetical
 REFS = [
@@ -130,18 +130,20 @@ REFS = [
      (', 35(8):2145–2163, 10.1021/j150326a001. ', 0, 0)],
     [('Guo H., ', 1, 0), ('Keppler, H. (2019) ', 0, 0), ('JGR: Solid Earth', 0, 1),
      (', 124(2):1397–1411, 10.1029/2018jb016658. ', 0, 0)],
+    # Steve 2026-11-30
+    [('Kivelson', 1, 0), (', M.G., Jia, X., Lee, K.A., Raymond, C.A., Khurana, K.K. et al. (2023) ', 0, 0),
+     ('Space Sci. Rev.', 0, 1), (' 219. ', 0, 0)],
     [('Defense Lab: Kraichman', 1, 0), (', M. B. (1964) ', 0, 0),
      ('Defense Doc. Center Sci. Tech. Info.', 0, 1), (' ', 0, 0)],
     [('Larionov, ', 1, 0), ('E. G., Kryukov, P. A. (1984) ', 0, 0),
      ('Izvestiya Sibirskogo Otdeleniya Akademii Nauk SSSR Seriya Khimicheskikh Nauk', 0, 1), (', (5):20–23. ', 0, 0)],
-    [('Mahboub, ', 1, 0), ('L., Weber, J., Cortes, J., Psarakis, C., Melwani Daswani, M., Vance, S. D. (2026). '
-                           'Electrical properties of icy world oceans from laboratory measurements. ', 0, 0),
-     ('ACS Earth Space Chem', 0, 1), (', 10.1021/acsearthspacechem.5c00333. ', 0, 0)],
+    [('Mahboub, ', 1, 0), ('L., Weber, J., Cortes, J., Psarakis, C., Melwani Daswani, M., Vance, S. D. (2026). ', 0, 0),
+     ('ACS Earth Space Chem', 0, 1), (', 10.1021/acsearthspacechem.5c00333. ', 0, 0)],  # title trimmed (Steve 2026-11-30)
     [('McCleskey ', 1, 0), (' (2011) ', 0, 0), ('J. Chem Eng. Data', 0, 1), (', 56(2):317–327. ', 0, 0)],
     [('McCleskey, ', 1, 0), ('R. B., Nordstrom, D. K., Ryan, J. N., Ball, J. W. (2012). A new method of calculating '
                              'electrical conductivity with applications to natural waters. ', 0, 0),
      ('Geochim. Cosmochim. Acta', 0, 1), (', 77:369–382. ', 0, 0)],
-    [('McDougall ', 1, 0), ('& Barker (2011, Gibbs Seawater) [full reference to add]. ', 0, 0)],
+    [('McDougall, T. J., ', 1, 0), ('Barker P. M. (2011) SCOR/IAPSO WG, 127:1–28. ', 0, 0)],  # completed by Steve 2026-11-30
     [('Pan ', 1, 0), ('et al. (2021) ', 0, 0), ('GRL', 0, 1), (', 48(17), 10.1029/2021GL094020 ', 0, 0)],
     [('Psarakis ', 1, 0), ('et al. (2024) ', 0, 0), ('ACS Earth Space Chem.', 0, 1),
      (', 8(6):1146–1153, 10.1021/acsearthspacechem.3c00345. ', 0, 0)],
@@ -479,8 +481,13 @@ def build(title):
     body = new_box(slide, LX, Y1 + 1.0, LW, bh, 'Rev2 body motivation', bp)
     ind_fig = find(S, 'Picture 92')
     ind_txt = find(S, 'Content Placeholder 2')
-    # induction explanatory text: keep wording, 24 pt, left aligned, tight spacing
-    ip = [P(r.text, 24, before=(0 if i == 0 else 4)) for i, r in enumerate([pp.runs[0] for pp in ind_txt.text_frame.paragraphs])]
+    # induction explanatory text: Steve's 2026-11-30 wording (Kivelson threshold added), 24 pt, tight spacing
+    IND_LINES = ['Induction sensitivity dictates limits of conductivity/salinity on interpreting ECM data, '
+                 'relative to the projected uncertainty of ECM investigation results of 1.5 nT (Kivelson et al. 2023)',
+                 'Here, seawater from Gibbs Seawater (McDougall 2011)',
+                 '20 km ice shell',
+                 '100 km ocean']
+    ip = [P(t_, 24, before=(0 if i == 0 else 4)) for i, t_ in enumerate(IND_LINES)]
     ih = measure(ip, LW) / 0.85
     fig_top = Y1 + 1.0 + bh + 0.15
     fig_w = LW
@@ -536,8 +543,9 @@ def build(title):
     top_rest = min(sh.top / IN for sh in rest)
     RC_X = 26.48
     RC_W = BX_R - RC_X
-    hp = [{'runs': [('Laboratory investigation of electrical conductivity: ', {'sz': 32, 'b': True}),
-                    ('identifying where more precise lab data are needed', {'sz': 32})]}]
+    # Steve 2026-11-30: heading broken after 'conductivity:' (two lines)
+    hp = [{'runs': [('Laboratory investigation of electrical conductivity: ', {'sz': 32, 'b': True})]},
+          {'runs': [('identifying where more precise lab data are needed', {'sz': 32})]}]
     hh2 = measure(hp, RC_W) / 0.85
     hd_bottom = Y1 + hh2
     dy = (hd_bottom + 0.2) - top_rest
@@ -558,7 +566,7 @@ def build(title):
     new_box(slide, 29.0, 7.6, 1.3, 0.4, 'Rev2 published label', [P('published', 18)],
             inset=(0.02, 0.0, 0.02, 0.0))
     new_box(slide, 26.2, 38.3, 3.1, 0.7, 'Rev2 resistivity ratio label',
-            [P('Resistivity Ratio (σ0.1MPa / σ)', 18)], inset=(0.02, 0.0, 0.02, 0.0))
+            [P('Resistivity Ratio (σ0.1MPa /σ)', 18)], inset=(0.02, 0.0, 0.02, 0.0))
     fp2 = [{'runs': [(FOOT, {'sz': 14, 'color': '32373B'})]}]
     fw = (px - 0.45) - RC_X
     fh2 = measure(fp2, fw) / 0.85
@@ -629,7 +637,8 @@ def build(title):
     register_fit('Earlier work heading', eh_p, RC_W, eh_h)
     sub = find(S2, 'TextBox 135')
     sp_ = [P('Recent experiments and modeling show decreasing σ with P', 24),
-           P('(Pan et al. 2021, Psarakis et al. 2024)', 24)]
+           P('(Pan et al. 2021, Psarakis et al. 2024)', 24),
+           P('In contrast with earlier work (e.g. Adams and Hall 1931, Larionov 1984)', 24)]  # Steve 2026-11-30
     sh_ = measure(sp_, RC_W) / 0.85
     set_xywh(sub, RC_X, YE + eh_h, RC_W, sh_)
     set_body(sub, sp_)
@@ -658,6 +667,8 @@ def build(title):
                     rescale_fonts(c, s)
         elif sh.has_text_frame:
             rescale_fonts(sh, s)
+        if n == 'TextBox 177' and sh.has_text_frame:  # Steve 2026-11-30: temperature on the A&H label
+            sh.text_frame.paragraphs[-1].runs[-1].text += ', 25°C'
     early_bottom = Y0 + (41.35 + 0.15 - OLD_Y0) * s
 
     # ---------------------------------------------------------------- 8. references footer
@@ -690,6 +701,25 @@ def build(title):
     add_line(slide, 0.5, row2_bottom + 0.27, 26.0, row2_bottom + 0.27, 'Rev2 separator row2|row3')
     add_line(slide, 26.24, Y1, 26.24, max(row3_bottom, early_bottom), 'Rev2 separator left|right')
     add_line(slide, 0.5, ref_y - 0.2, 43.5, ref_y - 0.2, 'Rev2 separator footer')
+
+    # Steve's 2026-11-30 hand arrangement (PowerPoint), applied last so it wins over the
+    # computed layout: QR beside the 'published' tag, Psarakis figure and Adams & Hall label
+    # relocated, earlier-work cluster respaced, induction figure/text at his geometry.
+    STEVE_POS = {
+        'Picture 92': (1.000, 10.014, 12.000, 9.092),
+        'Content Placeholder 2': (0.176, 19.151, 13.461, 2.667),
+        'Picture 130': (26.559, 7.250, 2.585, 2.585),
+        'Group 1': (26.310, 28.503, 10.907, 7.376),
+        'TextBox 143': (26.827, 33.579, 3.489, 0.421),
+        'TextBox 176': (30.806, 32.275, 2.300, 0.505),
+        'Group 136': (38.180, 32.191, 5.091, 4.945),
+        'Picture 140': (27.965, 35.890, 8.147, 5.184),
+        'TextBox 141': (39.316, 37.353, 4.117, 0.421),
+        'TextBox 177': (36.194, 39.932, 3.869, 0.841),
+    }
+    by_name = {sh.name: sh for sh in slide.shapes}
+    for n, (x, y, w, h) in STEVE_POS.items():
+        set_xywh(by_name[n], x, y, w, h)
 
     prs.save(DST)
     geo = dict(Y1=Y1, row1_bottom=row1_bottom, Y2=Y2, row2_bottom=row2_bottom, Y3=Y3, row3_bottom=row3_bottom,
