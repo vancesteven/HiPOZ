@@ -634,3 +634,8 @@ with bullets, or a one-line `- <date>: ...` bullet.
 - Steve: the draft's title and modelling content were recycled from a DPS talk. Decisions: cut the DPS material to a motivation column; authors = abstract list plus Diaz; he will supply the AGU title.
 - Sonnet agent (reviewed) wrote build_poster_rev2.py (draft -> 2026AGU_Vance_Electrical_rev2.pptx, `--title`), removing 44 shapes (composition panels, maps, flowchart, cutaway, PlanetProfile line and QR, placeholders, old dividers) and laying out: motivation + induction figure | Fig B hero with three takeaway sentences | benchtop block; Fig A row; Fig C, findings, method; earlier-work figures under the benchtop block; references rewritten to the works cited (McDougall & Barker 2011 incomplete).
 - Checked by python-pptx dump (no off-slide shapes; remaining overlaps are the draft's own label overlays) and schematic previews (substitute font). Title is a placeholder; not opened in PowerPoint. Open items in POSTER_REVISION_rev2.md.
+
+## 2026-11-30 — Merge origin/main Nov 20/23/24 lab uploads
+- Steve: new data on main remote. Fetched; four "Add files via upload" commits (edfbe70..a28ad51), data-only, with 12e9a43 already an ancestor of HEAD.
+- Merged as `f76443e` (`git merge-base --is-ancestor origin/main HEAD` passes). New: data/20261120 (78 sweeps, 274/280/284 K), data/20261123 (63 sweeps, 284/289/293 K), data/20261124 (54 sweeps, 298/303 K), all NaCl 1.9 molal (99.94 ppt), 0-200 MPa, each with zAnalysis csv+json; plus updated data/20261116 zAnalysis.
+- All 195 config rows are type=measurement with sigma filled in; no rows marked calibration (presumably self-calibrated at 1 bar like the Nov 17-19 0.902 m series — not yet confirmed).

@@ -1,6 +1,6 @@
 # Status — hipozgenai
 
-Updated: 2026-11-24
+Updated: 2026-11-30
 
 Refresh the `Updated:` line and the affected sections in any session that
 pushes commits, integrates artifacts, or changes a queue.
@@ -28,6 +28,7 @@ PR #3 (hipozgenai -> main) and PR #5 (KCl water basis) are open, awaiting Steve.
 | sigma(P,T) 2D map plot function (gamryPlots.plot_conductivity_PT) | claude-code | verified | commit `1f33a65`; tests/test_pt_map.py (8 passing); real-data map from 13 KCl dates sent to Steve 2026-09-15 |
 | sigma(P,T) GUI tab in DataSelector | claude-code | verified (Steve 2026-11-24) | commit `1f33a65`; container lacks libEGL - launch GUI on macOS and view the new tab |
 | Merge origin/main Sept 17-25 data uploads | claude-code | verified | merge commit `58906cd`; `git merge-base --is-ancestor origin/main HEAD` passes; 248 files under data/20260917-20260925 |
+| Merge origin/main Nov 20/23/24 runs (NaCl 1.9 m isotherms, 274-303 K, 0-200 MPa) + updated 20261116 zAnalysis | claude-code | verified | merge commit `f76443e`; `git merge-base --is-ancestor origin/main HEAD` passes; 195 sweeps + zAnalysis csv/json under data/20261120,20261123,20261124; no calibration rows marked in the new configs |
 | plot_sigma_PT.py CLI (map from curated/raw data) | claude-code | verified | tests/test_plot_sigma_PT.py (4 passing); full KCl run reproduces delivered figures in sigma_PT_plots/ |
 | 3D sigma(P,T) surface (function + CLI output) | claude-code | verified | tests/test_pt_map.py 15/15 passing; sigma_PT_surface.png delivered 2026-10-03 |
 | 3D sigma(P,T) GUI tab ("σ(P,T) 3D", drag-to-rotate) | claude-code | verified (Steve 2026-11-24) | needs GUI launch on macOS (no libEGL in container) |
