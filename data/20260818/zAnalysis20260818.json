@@ -1,0 +1,107 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [],
+      "measurements": [
+        {
+          "filename": "Default_20260818_151829_P_138_T_296.txt",
+          "P_MPa": 138,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260818_151922_P_136_T_296.txt",
+          "P_MPa": 136,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260818_152016_P_137_T_296.txt",
+          "P_MPa": 137,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260818_153202_P_191_T_296.txt",
+          "P_MPa": 191,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260818_153316_P_191_T_296.txt",
+          "P_MPa": 191,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260818_153524_P_191_T_296.txt",
+          "P_MPa": 191,
+          "T_K": 296,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        }
+      ]
+    }
+  ],
+  "calibrations": [
+    {
+      "name": "Default group",
+      "standards": [
+        {
+          "filename": "Default_20260818_152016_P_137_T_296.txt",
+          "P_MPa": 0.0,
+          "T_K": 295.76,
+          "Z_Ohm": 16.05,
+          "Z_unc_Ohm": 0.2016,
+          "conductivity_Sm": 8.0
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20260818_153202_P_191_T_296.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 191.0,
+          "T_K": 295.77,
+          "Z_Ohm": 15.81,
+          "Z_unc_Ohm": 0.208,
+          "S_unc_pct": 0.1511,
+          "conductivity_Sm": 8.121
+        },
+        {
+          "filename": "Default_20260818_153316_P_191_T_296.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 191.0,
+          "T_K": 295.78,
+          "Z_Ohm": 15.83,
+          "Z_unc_Ohm": 0.205,
+          "S_unc_pct": 0.1485,
+          "conductivity_Sm": 8.111
+        },
+        {
+          "filename": "Default_20260818_153524_P_191_T_296.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 190.0,
+          "T_K": 295.78,
+          "Z_Ohm": 15.87,
+          "Z_unc_Ohm": 0.2036,
+          "S_unc_pct": 0.1468,
+          "conductivity_Sm": 8.091
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Updated from GUI at 2026-09-14 15:48:26",
+    "Updated from GUI at 2026-09-14 15:49:48",
+    "Updated from GUI at 2026-09-14 15:49:53",
+    "Updated from GUI at 2026-09-14 15:49:56",
+    "Updated from GUI at 2026-09-14 15:52:41",
+    "Updated from GUI at 2026-09-14 15:53:06"
+  ]
+}

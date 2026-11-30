@@ -1,0 +1,438 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "111820_Standard_80ms_cm_For_HP Vessel_Measurements.txt",
+          "conductivity_Sm": 8.0,
+          "notes": "borrowed_from:20250818Cortes"
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20250820_084616_P_3_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 3.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_20C(2).txt",
+          "conductivity_Sm": 4.637988365140881
+        },
+        {
+          "filename": "Default_20250820_084711_P_2_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 2.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_20C(1).txt",
+          "conductivity_Sm": 4.638535564937735
+        },
+        {
+          "filename": "Default_20250820_084804_P_3_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 3.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_20C.txt",
+          "conductivity_Sm": 4.638359373855069
+        },
+        {
+          "filename": "Default_20250820_091925_P_49_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 49.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_20C(2).txt",
+          "conductivity_Sm": 4.892676665548212
+        },
+        {
+          "filename": "Default_20250820_092022_P_48_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 48.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_20C(1).txt",
+          "conductivity_Sm": 4.878810574033029
+        },
+        {
+          "filename": "Default_20250820_092119_P_48_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 48.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_20C.txt",
+          "conductivity_Sm": 4.866803730703949
+        },
+        {
+          "filename": "Default_20250820_093133_P_100_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 100.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_20C(2).txt",
+          "conductivity_Sm": 5.047114830576326
+        },
+        {
+          "filename": "Default_20250820_093230_P_101_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 101.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_20C(1).txt",
+          "conductivity_Sm": 5.030702037644265
+        },
+        {
+          "filename": "Default_20250820_093327_P_99_T_293.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 99.0,
+          "T_K": 293.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_20C.txt",
+          "conductivity_Sm": 5.012725230253576
+        },
+        {
+          "filename": "Default_20250820_125802_P_3_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 3.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_35C(2).txt",
+          "conductivity_Sm": 5.315886859461202
+        },
+        {
+          "filename": "Default_20250820_125856_P_3_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 3.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_35C(1).txt",
+          "conductivity_Sm": 5.317348493118275
+        },
+        {
+          "filename": "Default_20250820_125950_P_3_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 3.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_0MPa_35C.txt",
+          "conductivity_Sm": 5.317642167550563
+        },
+        {
+          "filename": "Default_20250820_130753_P_52_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 52.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_35C(2).txt",
+          "conductivity_Sm": 5.6002538734470555
+        },
+        {
+          "filename": "Default_20250820_130850_P_51_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 51.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_35C(1).txt",
+          "conductivity_Sm": 5.586865392773914
+        },
+        {
+          "filename": "Default_20250820_130945_P_50_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 50.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_50MPa_35C.txt",
+          "conductivity_Sm": 5.573959543117701
+        },
+        {
+          "filename": "Default_20250820_131322_P_101_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 101.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_35C(2).txt",
+          "conductivity_Sm": 5.796737141407856
+        },
+        {
+          "filename": "Default_20250820_131417_P_99_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 99.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_35C(1).txt",
+          "conductivity_Sm": 5.7744348788234126
+        },
+        {
+          "filename": "Default_20250820_131511_P_99_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 99.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_100MPa_35C.txt",
+          "conductivity_Sm": 5.7510096743997705
+        },
+        {
+          "filename": "Default_20250820_131704_P_150_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 150.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_150MPa_35C(2).txt",
+          "conductivity_Sm": 5.969009713707232
+        },
+        {
+          "filename": "Default_20250820_131759_P_149_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 149.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_150MPa_35C(1).txt",
+          "conductivity_Sm": 5.940726031680126
+        },
+        {
+          "filename": "Default_20250820_131856_P_149_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 149.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_150MPa_35C.txt",
+          "conductivity_Sm": 5.905561635016398
+        },
+        {
+          "filename": "Default_20250820_132101_P_200_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 200.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_200MPa_35C(2).txt",
+          "conductivity_Sm": 6.047928817699914
+        },
+        {
+          "filename": "Default_20250820_132156_P_200_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 200.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_200MPa_35C(1).txt",
+          "conductivity_Sm": 6.004084520914272
+        },
+        {
+          "filename": "Default_20250820_132253_P_198_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 198.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_200MPa_35C.txt",
+          "conductivity_Sm": 5.957727652904346
+        },
+        {
+          "filename": "Default_20250820_132436_P_251_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 251.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_250MPa_35C(2).txt",
+          "conductivity_Sm": 6.043054472337988
+        },
+        {
+          "filename": "Default_20250820_132530_P_249_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 249.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_250MPa_35C(1).txt",
+          "conductivity_Sm": 5.997061026140911
+        },
+        {
+          "filename": "Default_20250820_132623_P_248_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 248.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_250MPa_35C.txt",
+          "conductivity_Sm": 5.95328447947707
+        },
+        {
+          "filename": "Default_20250820_133743_P_302_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 302.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_300MPa_35C(2).txt",
+          "conductivity_Sm": 5.83700960079519
+        },
+        {
+          "filename": "Default_20250820_133837_P_301_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 301.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_300MPa_35C(1).txt",
+          "conductivity_Sm": 5.814471801074079
+        },
+        {
+          "filename": "Default_20250820_133930_P_302_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 302.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_300MPa_35C.txt",
+          "conductivity_Sm": 5.793598120481478
+        },
+        {
+          "filename": "Default_20250820_134227_P_402_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 402.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_400MPa_35C(1).txt",
+          "conductivity_Sm": 5.924612495803081
+        },
+        {
+          "filename": "Default_20250820_134321_P_400_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 400.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_400MPa_35C(2).txt",
+          "conductivity_Sm": 5.882144676697994
+        },
+        {
+          "filename": "Default_20250820_134414_P_400_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 400.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_400MPa_35C.txt",
+          "conductivity_Sm": 5.83808070803446
+        },
+        {
+          "filename": "Default_20250820_134626_P_502_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 502.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_500MPa_35C(2).txt",
+          "conductivity_Sm": 5.870455824737299
+        },
+        {
+          "filename": "Default_20250820_134720_P_501_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 501.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_500MPa_35C(1).txt",
+          "conductivity_Sm": 5.809270744160799
+        },
+        {
+          "filename": "Default_20250820_134813_P_501_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 501.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_500MPa_35C.txt",
+          "conductivity_Sm": 5.753298295373216
+        },
+        {
+          "filename": "Default_20250820_135041_P_603_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 603.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_600MPa_35C(2).txt",
+          "conductivity_Sm": 5.690472456321488
+        },
+        {
+          "filename": "Default_20250820_135135_P_601_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 601.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_600MPa_35C(1).txt",
+          "conductivity_Sm": 5.625397984355328
+        },
+        {
+          "filename": "Default_20250820_135228_P_600_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 600.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_600MPa_35C.txt",
+          "conductivity_Sm": 5.568785108080178
+        },
+        {
+          "filename": "Default_20250820_135608_P_695_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 695.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_700MPa_35C.txt",
+          "conductivity_Sm": 5.435864108769756
+        },
+        {
+          "filename": "Default_20250820_135701_P_689_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 689.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_690MPa_35C.txt",
+          "conductivity_Sm": 5.378912022184426
+        },
+        {
+          "filename": "Default_20250820_135754_P_685_T_308.txt",
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "P_MPa": 685.0,
+          "T_K": 308.0,
+          "notes": "Jesus: JAC_NaCl_0P5m_HP_685MPa_35C.txt",
+          "conductivity_Sm": 5.329997715825363
+        }
+      ]
+    }
+  ],
+  "generated_by": "HiPOZ headless analysis",
+  "updated_with_conductivities": true
+}

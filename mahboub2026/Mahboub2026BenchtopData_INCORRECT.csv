@@ -1,0 +1,516 @@
+# Mahboub et al. (2026) - Benchtop Conductivity Measurements
+#
+# Instrument: Thermo Scientific ORION Star A329 Conductivity Meter
+# Reference: See Mahboub et al. (2026) manuscript for full methodology
+#
+# Data description:
+# - All measurements from benchtop conductivity probe
+# - Gamry impedance data analyzed separately from raw Gamry files
+# - Three replicates per condition
+"# - Temperatures: -10°C, -6°C, -3°C, -1°C, 5°C, 20°C, 25°C"
+"# - Compounds: NaCl, MgSO4, NH4Cl, Na2CO3, Mixture (1:1:1 MgSO4:NaCl:Na2CO3)"
+#
+# Columns:
+#   compound: Chemical formula
+#   concentration_molal: Molality (mol/kg_H2O)
+#   temperature_C: Temperature (Celsius)
+#   temperature_K: Temperature (Kelvin)
+#   conductivity_Sm: Conductivity (S/m)
+#   source: Data source ('benchtop' for all entries)
+"#   notes: Additional notes (e.g., original concentration in g/kg)"
+#
+compound,concentration_molal,temperature_C,temperature_K,conductivity_Sm,source,notes
+"# NaCl benchtop data - concentrations in mol/kg (molal), converted from g/kg by dividing by molar mass 58.44"
+NaCl,0.1711,25,298.15,1.788,benchtop,10 g/kg / 58.44
+NaCl,0.5133,25,298.15,4.861,benchtop,30 g/kg / 58.44
+NaCl,0.8556,25,298.15,7.49,benchtop,50 g/kg / 58.44
+NaCl,1.2834,25,298.15,10.57,benchtop,75 g/kg / 58.44
+NaCl,1.7112,25,298.15,13.23,benchtop,100 g/kg / 58.44
+NaCl,2.5667,25,298.15,17.66,benchtop,150 g/kg / 58.44
+NaCl,0.1711,25,298.15,1.777,benchtop,
+NaCl,0.5133,25,298.15,4.875,benchtop,
+NaCl,0.8556,25,298.15,7.501,benchtop,
+NaCl,1.2834,25,298.15,10.55,benchtop,
+NaCl,1.7112,25,298.15,13.28,benchtop,
+NaCl,2.5667,25,298.15,17.63,benchtop,
+NaCl,0.1711,25,298.15,1.753,benchtop,
+NaCl,0.5133,25,298.15,4.885,benchtop,
+NaCl,0.8556,25,298.15,7.591,benchtop,
+NaCl,1.2834,25,298.15,10.5,benchtop,
+NaCl,1.7112,25,298.15,13.26,benchtop,
+NaCl,2.5667,25,298.15,17.52,benchtop,
+NaCl,0.1711,20,293.15,1.625,benchtop,10 g/kg / 58.44
+NaCl,0.5133,20,293.15,4.419,benchtop,30 g/kg / 58.44
+NaCl,0.8556,20,293.15,6.809,benchtop,50 g/kg / 58.44
+NaCl,1.2834,20,293.15,9.606,benchtop,75 g/kg / 58.44
+NaCl,1.7112,20,293.15,12.03,benchtop,100 g/kg / 58.44
+NaCl,2.5667,20,293.15,16.05,benchtop,150 g/kg / 58.44
+NaCl,0.1711,20,293.15,1.615,benchtop,
+NaCl,0.5133,20,293.15,4.432,benchtop,
+NaCl,0.8556,20,293.15,6.819,benchtop,
+NaCl,1.2834,20,293.15,9.593,benchtop,
+NaCl,1.7112,20,293.15,12.07,benchtop,
+NaCl,2.5667,20,293.15,16.03,benchtop,
+NaCl,0.1711,20,293.15,1.594,benchtop,
+NaCl,0.5133,20,293.15,4.441,benchtop,
+NaCl,0.8556,20,293.15,6.901,benchtop,
+NaCl,1.2834,20,293.15,9.541,benchtop,
+NaCl,1.7112,20,293.15,12.05,benchtop,
+NaCl,2.5667,20,293.15,15.93,benchtop,
+NaCl,0.1711,5,278.15,1.188,benchtop,10 g/kg / 58.44
+NaCl,0.5133,5,278.15,3.124,benchtop,30 g/kg / 58.44
+NaCl,0.8556,5,278.15,4.789,benchtop,50 g/kg / 58.44
+NaCl,1.2834,5,278.15,6.813,benchtop,75 g/kg / 58.44
+NaCl,1.7112,5,278.15,8.599,benchtop,100 g/kg / 58.44
+NaCl,2.5667,5,278.15,11.28,benchtop,150 g/kg / 58.44
+NaCl,0.1711,5,278.15,1.201,benchtop,
+NaCl,0.5133,5,278.15,3.119,benchtop,
+NaCl,0.8556,5,278.15,4.823,benchtop,
+NaCl,1.2834,5,278.15,6.925,benchtop,
+NaCl,1.7112,5,278.15,8.61,benchtop,
+NaCl,2.5667,5,278.15,11.49,benchtop,
+NaCl,0.1711,5,278.15,1.157,benchtop,
+NaCl,0.5133,5,278.15,3.16,benchtop,
+NaCl,0.8556,5,278.15,4.94,benchtop,
+NaCl,1.2834,5,278.15,6.783,benchtop,
+NaCl,1.7112,5,278.15,8.787,benchtop,
+NaCl,2.5667,5,278.15,11.25,benchtop,
+NaCl,0.1711,-1,272.15,0.9843,benchtop,10 g/kg / 58.44
+NaCl,0.5133,-1,272.15,2.697,benchtop,30 g/kg / 58.44
+NaCl,0.8556,-1,272.15,4.033,benchtop,50 g/kg / 58.44
+NaCl,1.2834,-1,272.15,5.744,benchtop,75 g/kg / 58.44
+NaCl,1.7112,-1,272.15,7.101,benchtop,100 g/kg / 58.44
+NaCl,2.5667,-1,272.15,9.474,benchtop,150 g/kg / 58.44
+NaCl,0.1711,-1,272.15,0.9862,benchtop,
+NaCl,0.5133,-1,272.15,2.649,benchtop,
+NaCl,0.8556,-1,272.15,4.2,benchtop,
+NaCl,1.2834,-1,272.15,5.678,benchtop,
+NaCl,1.7112,-1,272.15,7.108,benchtop,
+NaCl,2.5667,-1,272.15,9.581,benchtop,
+NaCl,0.1711,-1,272.15,0.9835,benchtop,
+NaCl,0.5133,-1,272.15,2.751,benchtop,
+NaCl,0.8556,-1,272.15,4.108,benchtop,
+NaCl,1.2834,-1,272.15,5.664,benchtop,
+NaCl,1.7112,-1,272.15,7.371,benchtop,
+NaCl,2.5667,-1,272.15,9.58,benchtop,
+NaCl,0.1711,-3,270.15,1.033,benchtop,10 g/kg / 58.44
+NaCl,0.5133,-3,270.15,2.548,benchtop,30 g/kg / 58.44
+NaCl,0.8556,-3,270.15,3.818,benchtop,50 g/kg / 58.44
+NaCl,1.2834,-3,270.15,5.468,benchtop,75 g/kg / 58.44
+NaCl,1.7112,-3,270.15,7.074,benchtop,100 g/kg / 58.44
+NaCl,2.5667,-3,270.15,9.373,benchtop,150 g/kg / 58.44
+NaCl,0.1711,-3,270.15,0.9593,benchtop,
+NaCl,0.5133,-3,270.15,2.532,benchtop,
+NaCl,0.8556,-3,270.15,4.045,benchtop,
+NaCl,1.2834,-3,270.15,5.473,benchtop,
+NaCl,1.7112,-3,270.15,6.913,benchtop,
+NaCl,2.5667,-3,270.15,9.216,benchtop,
+NaCl,0.1711,-3,270.15,0.9547,benchtop,
+NaCl,0.5133,-3,270.15,2.435,benchtop,
+NaCl,0.8556,-3,270.15,3.969,benchtop,
+NaCl,1.2834,-3,270.15,5.497,benchtop,
+NaCl,1.7112,-3,270.15,7.031,benchtop,
+NaCl,2.5667,-3,270.15,9.105,benchtop,
+NaCl,0.1711,-6,267.15,0.8755,benchtop,10 g/kg / 58.44
+NaCl,0.5133,-6,267.15,2.362,benchtop,30 g/kg / 58.44
+NaCl,0.8556,-6,267.15,3.553,benchtop,50 g/kg / 58.44
+NaCl,1.2834,-6,267.15,5.067,benchtop,75 g/kg / 58.44
+NaCl,1.7112,-6,267.15,6.26,benchtop,100 g/kg / 58.44
+NaCl,2.5667,-6,267.15,8.479,benchtop,150 g/kg / 58.44
+NaCl,0.1711,-6,267.15,0.8649,benchtop,
+NaCl,0.5133,-6,267.15,2.389,benchtop,
+NaCl,0.8556,-6,267.15,3.504,benchtop,
+NaCl,1.2834,-6,267.15,5.089,benchtop,
+NaCl,1.7112,-6,267.15,6.4,benchtop,
+NaCl,2.5667,-6,267.15,8.579,benchtop,
+NaCl,0.1711,-6,267.15,0.8542,benchtop,
+NaCl,0.5133,-6,267.15,2.309,benchtop,
+NaCl,0.8556,-6,267.15,3.589,benchtop,
+NaCl,1.2834,-6,267.15,5.186,benchtop,
+NaCl,1.7112,-6,267.15,6.485,benchtop,
+NaCl,2.5667,-6,267.15,8.529,benchtop,
+NaCl,0.1711,-10,263.15,0.7852,benchtop,10 g/kg / 58.44
+NaCl,0.5133,-10,263.15,2.241,benchtop,30 g/kg / 58.44
+NaCl,0.8556,-10,263.15,3.226,benchtop,50 g/kg / 58.44
+NaCl,1.2834,-10,263.15,4.324,benchtop,75 g/kg / 58.44
+NaCl,1.7112,-10,263.15,5.706,benchtop,100 g/kg / 58.44
+NaCl,2.5667,-10,263.15,7.576,benchtop,150 g/kg / 58.44
+NaCl,0.1711,-10,263.15,0.7852,benchtop,
+NaCl,0.5133,-10,263.15,2.195,benchtop,
+NaCl,0.8556,-10,263.15,3.187,benchtop,
+NaCl,1.2834,-10,263.15,4.555,benchtop,
+NaCl,1.7112,-10,263.15,5.645,benchtop,
+NaCl,2.5667,-10,263.15,7.925,benchtop,
+NaCl,0.1711,-10,263.15,0.7852,benchtop,
+NaCl,0.5133,-10,263.15,2.087,benchtop,
+NaCl,0.8556,-10,263.15,3.133,benchtop,
+NaCl,1.2834,-10,263.15,4.473,benchtop,
+NaCl,1.7112,-10,263.15,5.89,benchtop,
+NaCl,2.5667,-10,263.15,7.491,benchtop,
+# MgSO4 benchtop data
+MgSO4,0.0249,25,298.15,0.3318,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,25,298.15,2.501,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,25,298.15,4.003,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,25,298.15,4.991,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,25,298.15,5.652,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,25,298.15,5.799,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,25,298.15,0.3443,benchtop,
+MgSO4,0.3323,25,298.15,2.526,benchtop,
+MgSO4,0.6646,25,298.15,4.004,benchtop,
+MgSO4,0.9970,25,298.15,5.015,benchtop,
+MgSO4,1.4124,25,298.15,5.633,benchtop,
+MgSO4,1.6616,25,298.15,5.928,benchtop,
+MgSO4,0.0249,25,298.15,0.3508,benchtop,
+MgSO4,0.3323,25,298.15,2.544,benchtop,
+MgSO4,0.6646,25,298.15,4.011,benchtop,
+MgSO4,0.9970,25,298.15,4.648,benchtop,
+MgSO4,1.4124,25,298.15,5.656,benchtop,
+MgSO4,1.6616,25,298.15,5.779,benchtop,
+MgSO4,0.0249,20,293.15,0.3016,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,20,293.15,2.274,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,20,293.15,3.639,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,20,293.15,4.537,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,20,293.15,5.138,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,20,293.15,5.272,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,20,293.15,0.313,benchtop,
+MgSO4,0.3323,20,293.15,2.296,benchtop,
+MgSO4,0.6646,20,293.15,3.64,benchtop,
+MgSO4,0.9970,20,293.15,4.559,benchtop,
+MgSO4,1.4124,20,293.15,5.121,benchtop,
+MgSO4,1.6616,20,293.15,5.389,benchtop,
+MgSO4,0.0249,20,293.15,0.3189,benchtop,
+MgSO4,0.3323,20,293.15,2.313,benchtop,
+MgSO4,0.6646,20,293.15,3.646,benchtop,
+MgSO4,0.9970,20,293.15,4.225,benchtop,
+MgSO4,1.4124,20,293.15,5.142,benchtop,
+MgSO4,1.6616,20,293.15,5.254,benchtop,
+MgSO4,0.0249,5,278.15,0.2245,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,5,278.15,1.616,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,5,278.15,2.505,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,5,278.15,3.101,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,5,278.15,3.543,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,5,278.15,3.571,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,5,278.15,0.2126,benchtop,
+MgSO4,0.3323,5,278.15,1.589,benchtop,
+MgSO4,0.6646,5,278.15,2.531,benchtop,
+MgSO4,0.9970,5,278.15,3.14,benchtop,
+MgSO4,1.4124,5,278.15,3.477,benchtop,
+MgSO4,1.6616,5,278.15,3.529,benchtop,
+MgSO4,0.0249,5,278.15,0.2255,benchtop,
+MgSO4,0.3323,5,278.15,1.593,benchtop,
+MgSO4,0.6646,5,278.15,2.52,benchtop,
+MgSO4,0.9970,5,278.15,3.092,benchtop,
+MgSO4,1.4124,5,278.15,3.48,benchtop,
+MgSO4,1.6616,5,278.15,3.529,benchtop,
+MgSO4,0.0249,-1,272.15,0.1997,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,-1,272.15,1.426,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,-1,272.15,2.1,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,-1,272.15,2.626,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,-1,272.15,2.897,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,-1,272.15,2.986,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,-1,272.15,0.1836,benchtop,
+MgSO4,0.3323,-1,272.15,1.355,benchtop,
+MgSO4,0.6646,-1,272.15,2.101,benchtop,
+MgSO4,0.9970,-1,272.15,2.653,benchtop,
+MgSO4,1.4124,-1,272.15,2.932,benchtop,
+MgSO4,1.6616,-1,272.15,2.989,benchtop,
+MgSO4,0.0249,-1,272.15,0.1958,benchtop,
+MgSO4,0.3323,-1,272.15,1.355,benchtop,
+MgSO4,0.6646,-1,272.15,2.142,benchtop,
+MgSO4,0.9970,-1,272.15,2.617,benchtop,
+MgSO4,1.4124,-1,272.15,2.92,benchtop,
+MgSO4,1.6616,-1,272.15,2.87,benchtop,
+MgSO4,0.0249,-3,270.15,0.119,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,-3,270.15,1.31,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,-3,270.15,1.98,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,-3,270.15,2.452,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,-3,270.15,2.78,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,-3,270.15,2.775,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,-3,270.15,0.1753,benchtop,
+MgSO4,0.3323,-3,270.15,1.257,benchtop,
+MgSO4,0.6646,-3,270.15,1.86,benchtop,
+MgSO4,0.9970,-3,270.15,2.473,benchtop,
+MgSO4,1.4124,-3,270.15,2.663,benchtop,
+MgSO4,1.6616,-3,270.15,2.77,benchtop,
+MgSO4,0.0249,-3,270.15,0.2106,benchtop,
+MgSO4,0.3323,-3,270.15,1.272,benchtop,
+MgSO4,0.6646,-3,270.15,1.962,benchtop,
+MgSO4,0.9970,-3,270.15,2.489,benchtop,
+MgSO4,1.4124,-3,270.15,2.869,benchtop,
+MgSO4,1.6616,-3,270.15,2.785,benchtop,
+MgSO4,0.0249,-6,267.15,0.1843,benchtop,3 g/kg / 120.366
+MgSO4,0.3323,-6,267.15,1.205,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,-6,267.15,1.812,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,-6,267.15,2.275,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,-6,267.15,2.442,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,-6,267.15,2.401,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,-6,267.15,0.1737,benchtop,
+MgSO4,0.3323,-6,267.15,1.165,benchtop,
+MgSO4,0.6646,-6,267.15,1.847,benchtop,
+MgSO4,0.9970,-6,267.15,2.22,benchtop,
+MgSO4,1.4124,-6,267.15,2.387,benchtop,
+MgSO4,1.6616,-6,267.15,2.508,benchtop,
+MgSO4,0.0249,-6,267.15,0.2086,benchtop,
+MgSO4,0.3323,-6,267.15,1.147,benchtop,
+MgSO4,0.6646,-6,267.15,1.804,benchtop,
+MgSO4,0.9970,-6,267.15,2.184,benchtop,
+MgSO4,1.4124,-6,267.15,2.488,benchtop,
+MgSO4,1.6616,-6,267.15,2.505,benchtop,
+MgSO4,0.0249,-10,263.15,0,benchtop,Frozen (below eutectic point)
+MgSO4,0.3323,-10,263.15,1.109,benchtop,40 g/kg / 120.366
+MgSO4,0.6646,-10,263.15,1.55,benchtop,80 g/kg / 120.366
+MgSO4,0.9970,-10,263.15,2.037,benchtop,120 g/kg / 120.366
+MgSO4,1.4124,-10,263.15,2.188,benchtop,170 g/kg / 120.366
+MgSO4,1.6616,-10,263.15,2.231,benchtop,200 g/kg / 120.366
+MgSO4,0.0249,-10,263.15,0,benchtop,
+MgSO4,0.3323,-10,263.15,1.109,benchtop,
+MgSO4,0.6646,-10,263.15,1.55,benchtop,
+MgSO4,0.9970,-10,263.15,2.037,benchtop,
+MgSO4,1.4124,-10,263.15,2.187,benchtop,
+MgSO4,1.6616,-10,263.15,2.198,benchtop,
+MgSO4,0.0249,-10,263.15,0,benchtop,
+MgSO4,0.3323,-10,263.15,1.109,benchtop,
+MgSO4,0.6646,-10,263.15,1.55,benchtop,
+MgSO4,0.9970,-10,263.15,2.037,benchtop,
+MgSO4,1.4124,-10,263.15,2.161,benchtop,
+MgSO4,1.6616,-10,263.15,2.277,benchtop,
+# NH4Cl benchtop data
+NH4Cl,0.1869,25,298.15,2.333,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,25,298.15,10.35,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,25,298.15,14.94,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,25,298.15,19.26,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,25,298.15,2.318,benchtop,
+NH4Cl,0.9347,25,298.15,10.36,benchtop,
+NH4Cl,1.4021,25,298.15,14.89,benchtop,
+NH4Cl,1.8695,25,298.15,19.03,benchtop,
+NH4Cl,0.1869,25,298.15,2.332,benchtop,
+NH4Cl,0.9347,25,298.15,10.42,benchtop,
+NH4Cl,1.4021,25,298.15,14.72,benchtop,
+NH4Cl,1.8695,25,298.15,19.09,benchtop,
+NH4Cl,0.1869,20,293.15,2.121,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,20,293.15,9.406,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,20,293.15,13.58,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,20,293.15,17.51,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,20,293.15,2.107,benchtop,
+NH4Cl,0.9347,20,293.15,9.422,benchtop,
+NH4Cl,1.4021,20,293.15,13.54,benchtop,
+NH4Cl,1.8695,20,293.15,17.3,benchtop,
+NH4Cl,0.1869,20,293.15,2.12,benchtop,
+NH4Cl,0.9347,20,293.15,9.47,benchtop,
+NH4Cl,1.4021,20,293.15,13.38,benchtop,
+NH4Cl,1.8695,20,293.15,17.35,benchtop,
+NH4Cl,0.1869,5,278.15,1.535,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,5,278.15,6.843,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,5,278.15,10,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,5,278.15,13.13,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,5,278.15,1.537,benchtop,
+NH4Cl,0.9347,5,278.15,6.979,benchtop,
+NH4Cl,1.4021,5,278.15,9.993,benchtop,
+NH4Cl,1.8695,5,278.15,13.09,benchtop,
+NH4Cl,0.1869,5,278.15,1.576,benchtop,
+NH4Cl,0.9347,5,278.15,6.904,benchtop,
+NH4Cl,1.4021,5,278.15,9.921,benchtop,
+NH4Cl,1.8695,5,278.15,12.94,benchtop,
+NH4Cl,0.1869,-1,272.15,1.355,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,-1,272.15,5.897,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,-1,272.15,8.656,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,-1,272.15,11.54,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,-1,272.15,1.312,benchtop,
+NH4Cl,0.9347,-1,272.15,6.068,benchtop,
+NH4Cl,1.4021,-1,272.15,8.568,benchtop,
+NH4Cl,1.8695,-1,272.15,11.33,benchtop,
+NH4Cl,0.1869,-1,272.15,1.336,benchtop,
+NH4Cl,0.9347,-1,272.15,5.983,benchtop,
+NH4Cl,1.4021,-1,272.15,8.584,benchtop,
+NH4Cl,1.8695,-1,272.15,10.92,benchtop,
+NH4Cl,0.1869,-3,270.15,1.253,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,-3,270.15,5.491,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,-3,270.15,8.188,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,-3,270.15,10.79,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,-3,270.15,1.258,benchtop,
+NH4Cl,0.9347,-3,270.15,5.664,benchtop,
+NH4Cl,1.4021,-3,270.15,8.293,benchtop,
+NH4Cl,1.8695,-3,270.15,10.46,benchtop,
+NH4Cl,0.1869,-3,270.15,1.27,benchtop,
+NH4Cl,0.9347,-3,270.15,5.602,benchtop,
+NH4Cl,1.4021,-3,270.15,8.203,benchtop,
+NH4Cl,1.8695,-3,270.15,10.67,benchtop,
+NH4Cl,0.1869,-6,267.15,1.224,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,-6,267.15,5.207,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,-6,267.15,7.713,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,-6,267.15,10.04,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,-6,267.15,1.14,benchtop,
+NH4Cl,0.9347,-6,267.15,5.428,benchtop,
+NH4Cl,1.4021,-6,267.15,7.653,benchtop,
+NH4Cl,1.8695,-6,267.15,9.849,benchtop,
+NH4Cl,0.1869,-6,267.15,1.199,benchtop,
+NH4Cl,0.9347,-6,267.15,5.178,benchtop,
+NH4Cl,1.4021,-6,267.15,7.55,benchtop,
+NH4Cl,1.8695,-6,267.15,9.877,benchtop,
+NH4Cl,0.1869,-10,263.15,1.068,benchtop,10 g/kg / 53.491
+NH4Cl,0.9347,-10,263.15,4.7,benchtop,50 g/kg / 53.491
+NH4Cl,1.4021,-10,263.15,6.978,benchtop,75 g/kg / 53.491
+NH4Cl,1.8695,-10,263.15,8.852,benchtop,100 g/kg / 53.491
+NH4Cl,0.1869,-10,263.15,0.8184,benchtop,
+NH4Cl,0.9347,-10,263.15,4.86,benchtop,
+NH4Cl,1.4021,-10,263.15,7.018,benchtop,
+NH4Cl,1.8695,-10,263.15,8.949,benchtop,
+NH4Cl,0.1869,-10,263.15,1.036,benchtop,
+NH4Cl,0.9347,-10,263.15,4.695,benchtop,
+NH4Cl,1.4021,-10,263.15,6.83,benchtop,
+NH4Cl,1.8695,-10,263.15,9.301,benchtop,
+# Na2CO3 benchtop data
+Na2CO3,0.0472,25,298.15,0.8153,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,25,298.15,1.472,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,25,298.15,3.055,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,25,298.15,4.452,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,25,298.15,5.468,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,25,298.15,0.8197,benchtop,
+Na2CO3,0.0943,25,298.15,1.469,benchtop,
+Na2CO3,0.2359,25,298.15,3.101,benchtop,
+Na2CO3,0.3774,25,298.15,4.37,benchtop,
+Na2CO3,0.5189,25,298.15,5.474,benchtop,
+Na2CO3,0.0472,25,298.15,0.8316,benchtop,
+Na2CO3,0.0943,25,298.15,1.456,benchtop,
+Na2CO3,0.2359,25,298.15,3.071,benchtop,
+Na2CO3,0.3774,25,298.15,4.344,benchtop,
+Na2CO3,0.5189,25,298.15,5.412,benchtop,
+Na2CO3,0.0472,20,293.15,0.7412,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,20,293.15,1.338,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,20,293.15,2.777,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,20,293.15,4.047,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,20,293.15,4.971,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,20,293.15,0.7452,benchtop,
+Na2CO3,0.0943,20,293.15,1.335,benchtop,
+Na2CO3,0.2359,20,293.15,2.819,benchtop,
+Na2CO3,0.3774,20,293.15,3.973,benchtop,
+Na2CO3,0.5189,20,293.15,4.976,benchtop,
+Na2CO3,0.0472,20,293.15,0.756,benchtop,
+Na2CO3,0.0943,20,293.15,1.324,benchtop,
+Na2CO3,0.2359,20,293.15,2.792,benchtop,
+Na2CO3,0.3774,20,293.15,3.949,benchtop,
+Na2CO3,0.5189,20,293.15,4.92,benchtop,
+Na2CO3,0.0472,5,278.15,0.521,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,5,278.15,0.9306,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,5,278.15,1.894,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,5,278.15,2.691,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,5,278.15,3.379,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,5,278.15,0.5123,benchtop,
+Na2CO3,0.0943,5,278.15,0.9099,benchtop,
+Na2CO3,0.2359,5,278.15,1.9,benchtop,
+Na2CO3,0.3774,5,278.15,2.67,benchtop,
+Na2CO3,0.5189,5,278.15,3.397,benchtop,
+Na2CO3,0.0472,5,278.15,0.5095,benchtop,
+Na2CO3,0.0943,5,278.15,0.9031,benchtop,
+Na2CO3,0.2359,5,278.15,1.898,benchtop,
+Na2CO3,0.3774,5,278.15,2.67,benchtop,
+Na2CO3,0.5189,5,278.15,3.384,benchtop,
+Na2CO3,0.0472,-1,272.15,0.6495,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,-1,272.15,1.172,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,-1,272.15,2.434,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,-1,272.15,3.544,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,-1,272.15,4.356,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,-1,272.15,0.6531,benchtop,
+Na2CO3,0.0943,-1,272.15,1.169,benchtop,
+Na2CO3,0.2359,-1,272.15,2.472,benchtop,
+Na2CO3,0.3774,-1,272.15,3.478,benchtop,
+Na2CO3,0.5189,-1,272.15,4.361,benchtop,
+Na2CO3,0.0472,-1,272.15,0.6624,benchtop,
+Na2CO3,0.0943,-1,272.15,1.159,benchtop,
+Na2CO3,0.2359,-1,272.15,2.446,benchtop,
+Na2CO3,0.3774,-1,272.15,3.457,benchtop,
+Na2CO3,0.5189,-1,272.15,4.304,benchtop,
+Na2CO3,0.0472,-3,270.15,0.6142,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,-3,270.15,1.109,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,-3,270.15,2.303,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,-3,270.15,3.357,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,-3,270.15,4.126,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,-3,270.15,0.6176,benchtop,
+Na2CO3,0.0943,-3,270.15,1.106,benchtop,
+Na2CO3,0.2359,-3,270.15,2.339,benchtop,
+Na2CO3,0.3774,-3,270.15,3.295,benchtop,
+Na2CO3,0.5189,-3,270.15,4.131,benchtop,
+Na2CO3,0.0472,-3,270.15,0.6262,benchtop,
+Na2CO3,0.0943,-3,270.15,1.097,benchtop,
+Na2CO3,0.2359,-3,270.15,2.314,benchtop,
+Na2CO3,0.3774,-3,270.15,3.274,benchtop,
+Na2CO3,0.5189,-3,270.15,4.077,benchtop,
+Na2CO3,0.0472,-6,267.15,0.3971,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,-6,267.15,0.6548,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,-6,267.15,1.399,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,-6,267.15,1.959,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,-6,267.15,2.434,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,-6,267.15,0.3785,benchtop,
+Na2CO3,0.0943,-6,267.15,0.6521,benchtop,
+Na2CO3,0.2359,-6,267.15,1.431,benchtop,
+Na2CO3,0.3774,-6,267.15,1.981,benchtop,
+Na2CO3,0.5189,-6,267.15,2.411,benchtop,
+Na2CO3,0.0472,-6,267.15,0.3602,benchtop,
+Na2CO3,0.0943,-6,267.15,0.6574,benchtop,
+Na2CO3,0.2359,-6,267.15,1.387,benchtop,
+Na2CO3,0.3774,-6,267.15,1.93,benchtop,
+Na2CO3,0.5189,-6,267.15,2.409,benchtop,
+Na2CO3,0.0472,-10,263.15,0.2965,benchtop,5 g/kg / 105.9888
+Na2CO3,0.0943,-10,263.15,0.5352,benchtop,10 g/kg / 105.9888
+Na2CO3,0.2359,-10,263.15,1.111,benchtop,25 g/kg / 105.9888
+Na2CO3,0.3774,-10,263.15,1.619,benchtop,40 g/kg / 105.9888
+Na2CO3,0.5189,-10,263.15,1.988,benchtop,55 g/kg / 105.9888
+Na2CO3,0.0472,-10,263.15,0.2981,benchtop,
+Na2CO3,0.0943,-10,263.15,0.534,benchtop,
+Na2CO3,0.2359,-10,263.15,1.128,benchtop,
+Na2CO3,0.3774,-10,263.15,1.589,benchtop,
+Na2CO3,0.5189,-10,263.15,1.99,benchtop,
+Na2CO3,0.0472,-10,263.15,0.3024,benchtop,
+Na2CO3,0.0943,-10,263.15,0.5296,benchtop,
+Na2CO3,0.2359,-10,263.15,1.117,benchtop,
+Na2CO3,0.3774,-10,263.15,1.58,benchtop,
+Na2CO3,0.5189,-10,263.15,1.968,benchtop,
+# Mixture data (1:1:1 MgSO4:NaCl:Na2CO3 by molality)
+Mixture,0.05,25,298.15,1.516,benchtop,
+Mixture,0.10,25,298.15,2.802,benchtop,
+Mixture,0.40,25,298.15,7.269,benchtop,
+Mixture,0.70,25,298.15,6.246,benchtop,
+Mixture,0.05,25,298.15,1.502,benchtop,
+Mixture,0.10,25,298.15,2.673,benchtop,
+Mixture,0.40,25,298.15,7.371,benchtop,
+Mixture,0.70,25,298.15,6.642,benchtop,
+Mixture,0.05,25,298.15,1.519,benchtop,
+Mixture,0.10,25,298.15,2.639,benchtop,
+Mixture,0.40,25,298.15,7.413,benchtop,
+Mixture,0.70,25,298.15,6.523,benchtop,
+Mixture,0.05,20,293.15,1.378,benchtop,
+Mixture,0.10,20,293.15,2.547,benchtop,
+Mixture,0.40,20,293.15,6.608,benchtop,
+Mixture,0.70,20,293.15,5.678,benchtop,
+Mixture,0.05,20,293.15,1.365,benchtop,
+Mixture,0.10,20,293.15,2.43,benchtop,
+Mixture,0.40,20,293.15,6.701,benchtop,
+Mixture,0.70,20,293.15,6.038,benchtop,
+Mixture,0.05,20,293.15,1.381,benchtop,
+Mixture,0.10,20,293.15,2.399,benchtop,
+Mixture,0.40,20,293.15,6.739,benchtop,
+Mixture,0.70,20,293.15,5.93,benchtop,
+Mixture,0.05,-1,272.15,0.8364,benchtop,
+Mixture,0.10,-1,272.15,1.524,benchtop,
+Mixture,0.40,-1,272.15,3.984,benchtop,
+Mixture,0.70,-1,272.15,3.569,benchtop,
+Mixture,0.05,-1,272.15,0.8526,benchtop,
+Mixture,0.10,-1,272.15,1.576,benchtop,
+Mixture,0.40,-1,272.15,4.061,benchtop,
+Mixture,0.70,-1,272.15,3.517,benchtop,
+Mixture,0.05,-1,272.15,0.8433,benchtop,
+Mixture,0.10,-1,272.15,1.468,benchtop,
+Mixture,0.40,-1,272.15,4.021,benchtop,
+Mixture,0.70,-1,272.15,3.64,benchtop,
+Mixture,0.05,-10,263.15,0.6665,benchtop,
+Mixture,0.10,-10,263.15,1.181,benchtop,
+Mixture,0.40,-10,263.15,3.222,benchtop,
+Mixture,0.70,-10,263.15,3.156,benchtop,
+Mixture,0.05,-10,263.15,0.6665,benchtop,
+Mixture,0.10,-10,263.15,1.09,benchtop,
+Mixture,0.40,-10,263.15,3.313,benchtop,
+Mixture,0.70,-10,263.15,2.842,benchtop,
+Mixture,0.05,-10,263.15,0.6665,benchtop,
+Mixture,0.10,-10,263.15,1.135,benchtop,
+Mixture,0.40,-10,263.15,3.331,benchtop,
+Mixture,0.70,-10,263.15,3.263,benchtop,

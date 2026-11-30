@@ -1,0 +1,43 @@
+group_name,filename,P_MPa,T_K,type,Z_Ohm,Z_unc_Ohm,conductivity_Sm,S_unc_pct,comp,w_ppt,w_molal,exclude,notes
+Group 1,Default_20261105_113548_P_1_T_298.txt,,,standard,,,8.0,,,,,,"8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+Group 1,Default_20261105_113642_P_1_T_298.txt,,,standard,,,8.0,,,,,,"8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+Group 1,Default_20261105_113735_P_1_T_298.txt,,,standard,,,8.0,,,,,,"8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+Group 1,Default_20261105_120001_P_25_T_298.txt,,,measurement,,,8.13727752092375,,,,,,solution not yet identified
+Group 1,Default_20261105_120055_P_25_T_298.txt,,,measurement,,,8.137401438978703,,,,,,solution not yet identified
+Group 1,Default_20261105_120148_P_25_T_298.txt,,,measurement,,,8.137207204190641,,,,,,solution not yet identified
+Group 1,Default_20261105_122339_P_50_T_298.txt,,,measurement,,,8.255385058725249,,,,,,solution not yet identified
+Group 1,Default_20261105_122433_P_50_T_298.txt,,,measurement,,,8.255560003384078,,,,,,solution not yet identified
+Group 1,Default_20261105_122526_P_50_T_298.txt,,,measurement,,,8.255512567841667,,,,,,solution not yet identified
+Group 1,Default_20261105_124752_P_73_T_298.txt,,,measurement,,,8.345612337996629,,,,,,solution not yet identified
+Group 1,Default_20261105_124846_P_73_T_298.txt,,,measurement,,,8.344274437963108,,,,,,solution not yet identified
+Group 1,Default_20261105_124939_P_73_T_298.txt,,,measurement,,,8.343931602889919,,,,,,solution not yet identified
+Group 1,Default_20261105_131426_P_101_T_298.txt,,,measurement,,,8.436284353281845,,,,,,solution not yet identified
+Group 1,Default_20261105_131520_P_101_T_298.txt,,,measurement,,,8.435979165367543,,,,,,solution not yet identified
+Group 1,Default_20261105_131613_P_101_T_298.txt,,,measurement,,,8.43586920291488,,,,,,solution not yet identified
+Group 1,Default_20261105_132924_P_126_T_298.txt,,,measurement,,,8.509007409023301,,,,,,solution not yet identified
+Group 1,Default_20261105_133018_P_126_T_298.txt,,,measurement,,,8.507525586202071,,,,,,solution not yet identified
+Group 1,Default_20261105_133112_P_126_T_298.txt,,,measurement,,,8.5063885426622,,,,,,solution not yet identified
+Group 1,Default_20261105_134317_P_150_T_298.txt,,,measurement,,,8.561743328582876,,,,,,solution not yet identified
+Group 1,Default_20261105_134412_P_150_T_298.txt,,,measurement,,,8.559409535169703,,,,,,solution not yet identified
+Group 1,Default_20261105_134505_P_150_T_298.txt,,,measurement,,,8.557506669834696,,,,,,solution not yet identified
+Group 1,Default_20261105_135710_P_176_T_298.txt,,,measurement,,,8.599973748195877,,,,,,solution not yet identified
+Group 1,Default_20261105_135804_P_175_T_298.txt,,,measurement,,,8.597671829514521,,,,,,solution not yet identified
+Group 1,Default_20261105_135858_P_175_T_298.txt,,,measurement,,,8.59578143895063,,,,,,solution not yet identified
+Group 1,Default_20261105_141100_P_200_T_298.txt,,,measurement,,,8.624692353783015,,,,,,solution not yet identified
+Group 1,Default_20261105_141154_P_200_T_298.txt,,,measurement,,,8.623105852276485,,,,,,solution not yet identified
+Group 1,Default_20261105_141248_P_200_T_298.txt,,,measurement,,,8.620214275247315,,,,,,solution not yet identified
+Group 1,Default_20261105_142414_P_177_T_298.txt,,,measurement,,,8.580472603735423,,,,,,solution not yet identified
+Group 1,Default_20261105_142508_P_177_T_298.txt,,,measurement,,,8.77391124271446,,,,,,solution not yet identified
+Group 1,Default_20261105_142602_P_177_T_298.txt,,,measurement,,,8.775859896743926,,,,,,solution not yet identified
+Group 1,Default_20261105_144918_P_153_T_298.txt,,,measurement,,,8.759894652529827,,,,,,solution not yet identified
+Group 1,Default_20261105_145012_P_153_T_298.txt,,,measurement,,,8.760404206360487,,,,,,solution not yet identified
+Group 1,Default_20261105_145105_P_152_T_298.txt,,,measurement,,,8.760901596091225,,,,,,solution not yet identified
+Group 1,Default_20261105_150351_P_126_T_298.txt,,,measurement,,,8.498012104571083,,,,,,solution not yet identified
+Group 1,Default_20261105_150445_P_126_T_298.txt,,,measurement,,,8.500250720808733,,,,,,solution not yet identified
+Group 1,Default_20261105_150539_P_126_T_298.txt,,,measurement,,,8.502358235887256,,,,,,solution not yet identified
+Group 1,Default_20261105_151726_P_99_T_298.txt,,,measurement,,,8.429521402716288,,,,,,solution not yet identified
+Group 1,Default_20261105_151820_P_99_T_298.txt,,,measurement,,,8.431788695900211,,,,,,solution not yet identified
+Group 1,Default_20261105_151913_P_100_T_298.txt,,,measurement,,,8.433482089297582,,,,,,solution not yet identified
+Group 1,Default_20261105_153949_P_76_T_298.txt,,,measurement,,,8.367795957173046,,,,,,solution not yet identified
+Group 1,Default_20261105_154043_P_76_T_298.txt,,,measurement,,,8.368632729895731,,,,,,solution not yet identified
+Group 1,Default_20261105_154137_P_77_T_298.txt,,,measurement,,,8.36892809301225,,,,,,solution not yet identified

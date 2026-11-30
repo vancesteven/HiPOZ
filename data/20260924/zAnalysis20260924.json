@@ -1,0 +1,288 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "Default_20260924_122927_P_2_T_295.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 8.0,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20260924_144535_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.767,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_144629_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.765,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_144724_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.765,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_145624_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.759,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_145719_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.759,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_145813_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.759,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_151740_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.131,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_151833_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.128,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_151927_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.125,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_152857_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.114,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_152950_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.114,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_153043_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.112,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_161154_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.942,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_161246_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.94,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_161339_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.939,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_162307_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.935,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_162400_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.935,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_162453_P_4_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.934,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_165319_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.499,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_165412_P_1_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.498,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_165505_P_1_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.496,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_170433_P_1_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.493,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_170526_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.493,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_170619_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 2.493,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_172854_P_3_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.919,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_172947_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.921,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        },
+        {
+          "filename": "Default_20260924_173040_P_2_T_296.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.923,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.24 0.5 m NaCl Trial 3 Conductivity vs Temperature (Post Gamry Calibration).xlsx)"
+        }
+      ]
+    }
+  ]
+}

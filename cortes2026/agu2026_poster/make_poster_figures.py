@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AGU 2026 poster figures (A: sigma vs P, 3 panels; B: relative sigma vs P for 0.9 mol/kg
+AGU 2026 poster figures (A: sigma vs P, 4 panels; B: relative sigma vs P for 0.9 mol/kg
 NaCl; C: percent increase to 200 MPa vs T).
 
 Same data, run selection, exclusions and anchoring as plot_sigma_P_main.py (it is
@@ -31,7 +31,7 @@ pm, src = pf.pm, pf.src
 FS_AXLAB, FS_TICK, FS_TITLE, FS_LABEL, FS_NOTE = 22, 18, 24, 18, 16   # points at print size
 LW, MS, MEW, ELW = 3.0, 10.5, 2.4, 2.0
 PAPER = 'white'
-SIZES = {'A': (20.0, 7.5), 'B': (9.0, 7.5), 'C': (7.0, 6.0)}   # inches, print size
+SIZES = {'A': (26.5, 7.5), 'B': (9.0, 7.5), 'C': (7.0, 6.0)}   # inches, print size
 FLAG_10C = True   # annotate the 9.85 C Aug-2025 isotherm whose 1-bar step looks unsettled (facts h)
 
 # Colour = temperature, continuous, cold = blue ... warm = red. NOT the main figure's
@@ -127,9 +127,10 @@ def draw_points(ax, g, xcol, ycol, col, lo=None, hi=None, fill_desc=True):
 # ---------------------------------------------------------------- Fig A
 def fig_A(res):
     d = res['d']
-    fig, axs = plt.subplots(1, 3, figsize=SIZES['A'])
+    fig, axs = plt.subplots(1, 4, figsize=SIZES['A'])
     panels = [('NaCl 0.5 mol/kg, 0-700 MPa', 'NaCl', 0.5, (-18, 930), np.arange(0, 701, 200)),
               ('NaCl 0.9 mol/kg, 0-200 MPa', 'NaCl', 0.9, (-6, 300), np.arange(0, 201, 50)),
+              ('NaCl 1.9 mol/kg, 0-200 MPa', 'NaCl', 1.9, (-6, 300), np.arange(0, 201, 50)),
               ('KCl 0.70 mol/kg, 0-200 MPa', 'KCl', 0.70, (-6, 300), np.arange(0, 201, 50))]
     for ax, (title, sol, m, xl, xt) in zip(axs, panels):
         sub = d[(d.solute == sol) & (abs(d.molality - m) < 0.05)]
@@ -162,7 +163,7 @@ def fig_A(res):
         ax.set_axisbelow(True)
     axs[0].set_ylabel(r'Conductivity $\sigma$ (S/m)')
     fig.text(0.5, 0.012, 'Colour = temperature.  Filled = compression, open = decompression.  '
-             '1-bar values anchored to McCleskey (2011, 2012).',
+             '1-bar values anchored to McCleskey (2011, 2012); 1.9 mol/kg: lab KCl standard.',
              ha='center', va='bottom', fontsize=FS_NOTE, color='#333333')
     fig.subplots_adjust(left=0.055, right=0.992, top=0.90, bottom=0.2, wspace=0.27)
     return fig
@@ -223,7 +224,7 @@ def fig_C(res):
     t, ah = res['tab'], res['ah']
     fig, ax = plt.subplots(figsize=SIZES['C'])
     spec = [('NaCl 0.5', 'D', '-', 'NaCl 0.5 mol/kg'), ('NaCl 0.9', 's', '--', 'NaCl 0.9 mol/kg'),
-            ('KCl 0.70', '^', ':', 'KCl 0.70 mol/kg')]
+            ('NaCl 1.9', 'v', '-.', 'NaCl 1.9 mol/kg'), ('KCl 0.70', '^', ':', 'KCl 0.70 mol/kg')]
     for sol, mk, ls, lab in spec:
         s = t[(t.solution == sol) & t.pct_200.notna()].sort_values('T_C')
         err = s.pct_200_steprange if sol == 'NaCl 0.5' else s.ud_max_pp
@@ -232,23 +233,26 @@ def fig_C(res):
         for r, e in zip(s.itertuples(), err):
             ax.plot(r.T_C, r.pct_200, mk, ms=MS + 1.5, mfc=tcolor(r.T_C), mec='#111111', mew=1.6, zorder=3)
     ax.plot([25], [ah['pct_200']], '*', ms=24, mfc='k', mec='k', zorder=4)
-    ax.annotate('Adams & Hall (1931)\n0.5 mol/kg, 25\u00b0C', xy=(25, ah['pct_200']), xytext=(28.2, 0.4), fontsize=FS_LABEL - 4,
+    ax.annotate('Adams & Hall (1931)\n0.5 mol/kg, 25\u00b0C', xy=(25, ah['pct_200']), xytext=(29.8, -1.8), fontsize=FS_LABEL - 4,
                 ha='center', va='bottom', arrowprops=dict(arrowstyle='-', color='k', lw=1.8, shrinkA=2, shrinkB=14))
     ax.text(37.5, 17.0, 'NaCl 0.5 mol/kg', fontsize=FS_LABEL, ha='right', va='bottom', color='#222222', fontweight='bold')
-    ax.text(-0.5, 2.4, 'NaCl 0.9 mol/kg', fontsize=FS_LABEL, ha='left', va='bottom', color='#222222', fontweight='bold')
+    ax.annotate('NaCl 0.9 mol/kg', xy=(29.3, 6.3), xytext=(37.5, 8.9), fontsize=FS_LABEL, ha='right', va='bottom',
+                color='#222222', fontweight='bold',
+                arrowprops=dict(arrowstyle='-', color='#222222', lw=1.5, shrinkA=2, shrinkB=10, relpos=(0.85, 0.0)))
+    ax.text(-0.5, -1.7, 'NaCl 1.9 mol/kg', fontsize=FS_LABEL, ha='left', va='bottom', color='#222222', fontweight='bold')
     ax.text(15.0, 14.6, 'KCl\n0.70 mol/kg', fontsize=FS_LABEL, ha='right', va='bottom', color='#222222', fontweight='bold')
     if FLAG_10C:
         r = t[(t.solution == 'NaCl 0.5') & (abs(t.T_C - 9.85) < 0.3)].iloc[0]
         ax.annotate('1-bar step\nunsettled?', xy=(r.T_C, r.pct_200), xytext=(r.T_C + 3.0, r.pct_200 - 1.5), fontsize=FS_LABEL - 2,
                     ha='left', va='center', arrowprops=dict(arrowstyle='-', color='#333333', lw=1.5, shrinkA=2, shrinkB=8))
     ax.set_xlim(-1.5, 38)
-    ax.set_ylim(0, 37)
+    ax.set_ylim(-2.2, 37)
     ax.set_xlabel('Temperature (\u00b0C)')
     ax.set_ylabel(r'$\sigma$ increase to 200 MPa (%)')
     ax.set_title('Increase to 200 MPa', pad=14)
     ax.grid(True, color='#dcdcdc', lw=1.2)
     ax.set_axisbelow(True)
-    fig.text(0.5, 0.012, 'Bars: |down - up| (NaCl 0.9, KCl);\nstep range (NaCl 0.5, no decompression kept).',
+    fig.text(0.5, 0.012, 'Bars: |down - up| (NaCl 0.9, 1.9, KCl);\nstep range (NaCl 0.5, no decompression kept).',
              ha='center', va='bottom', fontsize=FS_NOTE - 1.5, color='#333333')
     fig.subplots_adjust(left=0.15, right=0.975, top=0.91, bottom=0.25)
     return fig

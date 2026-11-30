@@ -1,0 +1,198 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "PointFivemolal_NaCl_20260917_172807_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 8.0,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "PointFivemolal_NaCl_20260917_112544_P_2_T_301.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.69,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_112639_P_2_T_301.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.692,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_112733_P_2_T_301.txt",
+          "P_MPa": 0,
+          "T_K": 298.15,
+          "conductivity_Sm": 4.692,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_134019_P_1_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.148,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_134113_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.15,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_134206_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.15,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_144602_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.963,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_144655_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.963,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_144748_P_1_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.963,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_153437_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 1.854,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_153530_P_3_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 1.849,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_153623_P_2_T_300.txt",
+          "P_MPa": 0,
+          "T_K": 272.15,
+          "conductivity_Sm": 1.845,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_160653_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.069,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_160746_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.068,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_160839_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 278.15,
+          "conductivity_Sm": 2.067,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_165720_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.134,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_165813_P_2_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.134,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        },
+        {
+          "filename": "PointFivemolal_NaCl_20260917_165906_P_1_T_299.txt",
+          "P_MPa": 0,
+          "T_K": 293.15,
+          "conductivity_Sm": 4.134,
+          "comp": "NaCl",
+          "w_ppt": 28.39,
+          "w_molal": 0.5,
+          "notes": "Z. Diaz analysis (2026.09.17 0.5 m NaCl Trial 1 Conductivity vs Temperature.xlsx)"
+        }
+      ]
+    }
+  ]
+}

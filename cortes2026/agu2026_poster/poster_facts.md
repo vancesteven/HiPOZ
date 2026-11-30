@@ -26,6 +26,13 @@ Anchoring independence check: the percent increase to 200 MPa was recomputed fro
 | NaCl 0.9 | 2026-11-18 | 11.51 | 5.809 | 6.321 | 8.81 | 0.04 | 0.28 | -0.24 | 1.0232 |
 | NaCl 0.9 | 2026-11-18 to 2026-11-19 | 6.98 | 5.227 | 5.782 | 10.62 | 0.05 | 0.27 | 0.33 | 1.0436 |
 | NaCl 0.9 | 2026-11-19 | 1.67 | 4.453 | 4.953 | 11.22 | 0.13 | 0.32 | -0.85 | 1.0306 |
+| NaCl 1.9 | 2026-11-20 | 1.05 | 7.662 | 8.143 | 6.28 | 0.09 | 0.68 | 0.07 | 1.0000 |
+| NaCl 1.9 | 2026-11-20 | 6.47 | 8.908 | 9.391 | 5.42 | 0.03 | 0.31 | -0.04 | 1.0000 |
+| NaCl 1.9 | 2026-11-20 to 2026-11-23 | 11.10 | 9.969 | 10.468 | 5.00 | 0.05 | 0.56 | -0.30 | 1.0000 |
+| NaCl 1.9 | 2026-11-23 | 15.74 | 11.016 | 11.506 | 4.45 | 0.05 | 0.31 | -0.13 | 1.0000 |
+| NaCl 1.9 | 2026-11-23 | 20.25 | 12.143 | 12.626 | 3.98 | 0.20 | 0.37 | -0.42 | 1.0000 |
+| NaCl 1.9 | 2026-11-24 | 24.87 | 12.931 | 13.423 | 3.80 | 0.03 | 0.46 | -0.13 | 1.0000 |
+| NaCl 1.9 | 2026-11-24 | 29.58 | 14.087 | 14.638 | 3.91 | 0.03 | 0.29 | 0.46 | 1.0000 |
 | KCl 0.70 | 2026-11-05 | 24.86 | 7.962 | 8.581 | 7.78 | 0.03 | 0.24 | 0.33 | 0.9945 |
 | KCl 0.70 | 2026-11-06 | 20.42 | 7.342 | 7.974 | 8.60 | 0.02 | 0.19 | 0.10 | 0.9989 |
 | KCl 0.70 | 2026-11-09 | 16.07 | 6.766 | 7.372 | 8.95 | 0.10 | 0.32 | -0.59 | 1.0033 |
@@ -33,7 +40,7 @@ Anchoring independence check: the percent increase to 200 MPa was recomputed fro
 | KCl 0.70 | 2026-11-11 | 6.35 | 5.425 | 6.115 | 12.71 | 0.04 | 0.29 | 0.01 | 1.0050 |
 | KCl 0.70 | 2026-11-11 to 2026-11-12 | 29.53 | 8.614 | 9.225 | 7.09 | 0.05 | 0.33 | 0.20 | 0.9805 |
 
-Run keys in the same order: NaCl 0.5 m, Aug 13, 20 C; NaCl 0.5 m, Aug 18, 20 C; NaCl 0.5 m, Aug 19, 0 C; NaCl 0.5 m, Aug 19, 10 C; NaCl 0.5 m, Aug 20, 20 C; NaCl 0.5 m, Aug 20, 35 C; NaCl 0.9 m, Oct 7-8, 30-min steps; NaCl 0.9 m, Nov 16; NaCl 0.9 m, Nov 17, 24.8 C; NaCl 0.9 m, Nov 17, 20.5 C; NaCl 0.9 m, Nov 17-18, 16.2 C; NaCl 0.9 m, Nov 18, 11.5 C; NaCl 0.9 m, Nov 18-19, 7.0 C; NaCl 0.9 m, Nov 19, 2 C; KCl 8 S/m std, Nov 5; KCl 8 S/m std, Nov 6; KCl 8 S/m std, Nov 9; KCl 8 S/m std, Nov 10; KCl 8 S/m std, Nov 11; KCl 8 S/m std, Nov 11-12.
+Run keys in the same order: NaCl 0.5 m, Aug 13, 20 C; NaCl 0.5 m, Aug 18, 20 C; NaCl 0.5 m, Aug 19, 0 C; NaCl 0.5 m, Aug 19, 10 C; NaCl 0.5 m, Aug 20, 20 C; NaCl 0.5 m, Aug 20, 35 C; NaCl 0.9 m, Oct 7-8, 30-min steps; NaCl 0.9 m, Nov 16; NaCl 0.9 m, Nov 17, 24.8 C; NaCl 0.9 m, Nov 17, 20.5 C; NaCl 0.9 m, Nov 17-18, 16.2 C; NaCl 0.9 m, Nov 18, 11.5 C; NaCl 0.9 m, Nov 18-19, 7.0 C; NaCl 0.9 m, Nov 19, 2 C; NaCl 1.9 m, Nov 20, 1.0 C; NaCl 1.9 m, Nov 20, 6.5 C; NaCl 1.9 m, Nov 20-23, 11.1 C; NaCl 1.9 m, Nov 23, 15.7 C; NaCl 1.9 m, Nov 23, 20.2 C; NaCl 1.9 m, Nov 24, 24.9 C; NaCl 1.9 m, Nov 24, 29.6 C; KCl 8 S/m std, Nov 5; KCl 8 S/m std, Nov 6; KCl 8 S/m std, Nov 9; KCl 8 S/m std, Nov 10; KCl 8 S/m std, Nov 11; KCl 8 S/m std, Nov 11-12.
 
 0.5 mol/kg NaCl only (maximum of sigma(P)); the pressure of the maximum is given three ways because the steps are 50 MPa apart: the highest-sigma compression step; a parabola through the compression steps within +/-100 MPa of it (needs >= 4 points); and the cubic guide polynomial of the main figure. "% at max" uses the highest-sigma step.
 
@@ -48,7 +55,7 @@ Run keys in the same order: NaCl 0.5 m, Aug 13, 20 C; NaCl 0.5 m, Aug 18, 20 C; 
 
 Aug 20 20 C has compression steps only at 0.1, 48, 100 and 607 MPa (the 607 MPa step belongs to it per the sigma_P_sources docstring), so it has no 200 MPa value and no maximum; the maximum is not bracketed there. No decompression step of any Aug 2025 isotherm is kept (the hasty Aug 19/20 decompression steps are excluded), so there is no up/down repeatability for 0.5 mol/kg: only the sweep-to-sweep step range is available.
 
-Up/down repeatability (2026 isotherms): max |down - up| over 20-190 MPa = 0.19 to 0.80 percentage points of the 1-bar value; return-to-1-bar drift (last decompression ambient step vs first) = -1.00 to 0.33 %.
+Up/down repeatability (2026 isotherms): max |down - up| over 20-190 MPa = 0.19 to 0.80 percentage points of the 1-bar value; return-to-1-bar drift (last decompression ambient step vs first) = -1.00 to 0.46 %.
 
 ## a. Temperature dependence of the percent increase to 200 MPa
 
@@ -56,6 +63,7 @@ Method: ordinary least-squares line of pct_200 vs isotherm mean T for each solut
 
 - **NaCl 0.5 mol/kg**: 21.9% at 0.8 C (coldest) to 12.9% at 34.9 C (warmest) over 5 isotherms; linear fit slope -0.414 +/- 0.264 pp per C (r^2 = 0.45, rms residual 5.19 pp); fit value at 25 C = 15.6%.
 - **NaCl 0.9 mol/kg**: 11.2% at 1.7 C (coldest) to 5.8% at 29.3 C (warmest) over 8 isotherms; linear fit slope -0.210 +/- 0.025 pp per C (r^2 = 0.92, rms residual 0.54 pp); fit value at 25 C = 6.2%.
+- **NaCl 1.9 mol/kg**: 6.3% at 1.1 C (coldest) to 3.9% at 29.6 C (warmest) over 7 isotherms; linear fit slope -0.087 +/- 0.012 pp per C (r^2 = 0.91, rms residual 0.26 pp); fit value at 25 C = 3.9%.
 - **KCl 0.70 mol/kg**: 12.7% at 6.3 C (coldest) to 7.1% at 29.5 C (warmest) over 6 isotherms; linear fit slope -0.239 +/- 0.030 pp per C (r^2 = 0.94, rms residual 0.48 pp); fit value at 25 C = 7.7%.
   - NaCl 0.5 without the 9.85 C isotherm (its 1-bar step looks unsettled, see h): slope -0.269 +/- 0.082 pp per C, r^2 = 0.84, n = 4, fit value at 25 C = 14.1%.
 
@@ -117,6 +125,13 @@ Method: pan.sigma_vs_P(m, T, [0.1, 200 MPa]) at the same molality (0.5 or 0.902)
 | NaCl 0.9 | 11.51 | 8.81 | -5.07 | 13.87 | -5.37 | -11.6 | 29.6 |
 | NaCl 0.9 | 6.98 | 10.62 | -7.33 | 17.95 | -7.75 | -9.9 | 32.6 |
 | NaCl 0.9 | 1.69 | 11.22 | -10.42 | 21.64 | -10.98 | -4.4 | 29.8 |
+| NaCl 1.9 | 1.23 | 6.28 | -10.71 | 16.99 | -11.29 | -3.9 | 115.9 |
+| NaCl 1.9 | 6.43 | 5.42 | -7.63 | 13.05 | -8.06 | -9.7 | 118.3 |
+| NaCl 1.9 | 11.01 | 5.00 | -5.30 | 10.30 | -5.61 | -11.4 | 117.2 |
+| NaCl 1.9 | 15.73 | 4.45 | -3.26 | 7.70 | -3.47 | -12.8 | 113.8 |
+| NaCl 1.9 | 20.33 | 3.98 | -1.58 | 5.56 | -1.70 | -14.2 | 112.6 |
+| NaCl 1.9 | 24.89 | 3.80 | -0.17 | 3.97 | -0.22 | -15.9 | 106.9 |
+| NaCl 1.9 | 29.56 | 3.91 | 1.06 | 2.86 | 1.07 | -17.8 | 108.2 |
 
 Numbers: for 0.9 mol/kg the model predicts -10.4% to +1.0% between 1 bar and 200 MPa (more negative with cooling), where we measure +5.8% to +11.2% (larger with cooling); ours minus Pan grows from 4.8 pp (29.3 C) to 21.6 pp (1.7 C). At 24.8 C ours exceeds Pan by 6.4 pp; at the coldest isotherm (1.7 C) the model gives -10.4% against our +11.2%. The model's own pressure of maximum over 0.1-1700 MPa for 0.902 mol/kg is 0 MPa at 2 C and 74 MPa at 25 C.
 
@@ -152,7 +167,7 @@ Our KCl 0.70 mol/kg at 24.9 C: +7.8% (vs +7.84% for 0.02 M Fisher and Fox): -0.0
 
 ## g. Data-quality caveats
 
-Plain summary. Absolute conductivities are anchored: each run is rescaled so its first 1-bar step equals prior 1-bar data (McCleskey 2011/2012), which keeps the measured pressure dependence but replaces the run's own calibration; the rescaling factors range from -9.8% to +5.5% (Aug 2025 0.5 mol/kg: -9.8% to +5.5%; Nov 17-19: +0.0% to +4.4%; KCl: -1.9% to +0.5%). After the Nov 2026 connection repair the cell constant changed (KCl standard 120.62 -> 115.21 1/m, QUOTED) and the 1-bar NaCl readings sit below McCleskey (2011) by an amount that grows on cooling (QUOTED -2.7% to -6.8% with Diaz's K; recomputed below); its cause is not established. The 16.2 C anchor step may not have been thermally settled. The percent increase to 200 MPa does not depend on the anchoring, but could depend on the offset's cause (bound below). Details:
+Plain summary. Absolute conductivities are anchored: each run is rescaled so its first 1-bar step equals prior 1-bar data (McCleskey 2011/2012), which keeps the measured pressure dependence but replaces the run's own calibration; the rescaling factors range from -9.8% to +17.6% (Aug 2025 0.5 mol/kg: -9.8% to +5.5%; Nov 17-19: +0.0% to +4.4%; KCl: -1.9% to +0.5%). After the Nov 2026 connection repair the cell constant changed (KCl standard 120.62 -> 115.21 1/m, QUOTED) and the 1-bar NaCl readings sit below McCleskey (2011) by an amount that grows on cooling (QUOTED -2.7% to -6.8% with Diaz's K; recomputed below); its cause is not established. The 16.2 C anchor step may not have been thermally settled. The percent increase to 200 MPa does not depend on the anchoring, but could depend on the offset's cause (bound below). Details:
 
 **Anchoring.** Every run is multiplied by one factor so its first ascending 1-bar step equals McCleskey (2011), or McCleskey et al. (2012) where T < 5 C. The factors (reference/measured) are: Aug 2025 0.5 mol/kg 0.902 to 1.055 (-9.8% to +5.5%); Oct 7-8 and Nov 16 exactly 1 by construction of their cell constants (K = 122.56 and 120.36 1/m; Oct 7-8 uses the Oct 14 KCl estimate); Nov 17-19 1.000 to 1.044 (+0.0% to +4.4%) with ONE K = 120.093 1/m (Nov 17 24.8 C = 1 by construction); KCl 0.70 mol/kg 0.981 to 1.005 (-1.9% to +0.5%, pre-repair K = 120.62 1/m). The measured pressure dependence is kept; the ratio is unchanged. The anchor uncertainty used in error bars (1% MC2011, 2% MC12) is an assumption, not derived. **Post-repair 1-bar offset (QUOTED from open-questions 2026-11-20 and recomputed here with Diaz's K = 116.84):** with that K the Nov 17-19 NaCl readings fall below McCleskey (2011) by -2.7% at 24.8 C growing to -6.8% at 7.0 C (recomputed: 24.8 C: -2.7%, 20.6 C: -3.5%, 16.3 C: -3.7%, 11.5 C: -4.9%, 7.0 C: -6.8%, 1.7 C: -5.6%). With the Nov 19 KCl standard K = 115.21 (QUOTED) the offsets would be -4.1 to -8.1%. **Cell constant across the repair:** KCl standard K = 120.62 1/m before (Nov 5-12, computed from the CSV) vs 115.21 after (QUOTED) a change of -4.5%; the Nov 17-19 NaCl series uses K = 120.093 (self-calibrated on the 24.8 C 1-bar step vs McCleskey), +4.2% away from the post-repair standard value, so the absolute scale of the Nov 17-19 data rests on that choice and on the anchoring. If the offset were a series resistance rather than a scale factor it would dilute the measured pressure effect: under that hypothesis (K = 120.093 taken as right) the 200 MPa increases would be 6.2, 7.0, 6.9, 9.0, 11.1, 11.6 instead of 6.2, 6.9, 6.8, 8.8, 10.6, 11.2 (percent, 24.8 to 2 C respectively); this is a bound, not a result. **16.2 C anchor:** the notebook (2026-11-23 entry) says the first 1-bar step of that isotherm was taken before temperature settled; anchored instead on its closing 1-bar step the 200 MPa increase would be 8.0% rather than 6.8% (the closing step is -1.05% relative to the first step). **Exclusions:** Aug 2025 steps are excluded for bench checks, drifts and hasty decompressions (EXCLUDED in plot_nacl_sigma_P.py; Aug 14 entirely); the 2026 Nov 12 +/-12 ohm CPE-fit steps and Nov 19 out-of-vessel sweeps are excluded; Oct 6, Oct 9, Oct 14-15 are not in the figure. Nothing is removed from the configs.
 
@@ -174,6 +189,13 @@ Anchoring factor table (main figure):
 | NaCl 0.9 m, Nov 18, 11.5 C | 11.51 | 5.6778 | 5.8092 | McCleskey (2011) | 1.0232 | 2.32 |
 | NaCl 0.9 m, Nov 18-19, 7.0 C | 6.98 | 5.0081 | 5.2266 | McCleskey (2011) | 1.0436 | 4.36 |
 | NaCl 0.9 m, Nov 19, 2 C | 1.69 | 4.3214 | 4.4535 | McCleskey et al. (2012) | 1.0306 | 3.06 |
+| NaCl 1.9 m, Nov 20, 1.0 C | 1.23 | 7.6618 | 8.6890 | McCleskey et al. (2012) | 1.1341 | 13.41 |
+| NaCl 1.9 m, Nov 20, 6.5 C | 6.43 | 8.9077 | 10.0270 | McCleskey et al. (2012) | 1.1257 | 12.57 |
+| NaCl 1.9 m, Nov 20-23, 11.1 C | 11.01 | 9.9694 | 11.2473 | McCleskey et al. (2012) | 1.1282 | 12.82 |
+| NaCl 1.9 m, Nov 23, 15.7 C | 15.73 | 11.0163 | 12.5415 | McCleskey et al. (2012) | 1.1385 | 13.85 |
+| NaCl 1.9 m, Nov 23, 20.2 C | 20.33 | 12.1430 | 13.8431 | McCleskey et al. (2012) | 1.1400 | 14.00 |
+| NaCl 1.9 m, Nov 24, 24.9 C | 24.89 | 12.9311 | 15.1688 | McCleskey et al. (2012) | 1.1730 | 17.30 |
+| NaCl 1.9 m, Nov 24, 29.6 C | 29.56 | 14.0872 | 16.5661 | McCleskey et al. (2012) | 1.1760 | 17.60 |
 | KCl 8 S/m std, Nov 5 | 24.85 | 8.0054 | 7.9616 | McCleskey (2011) | 0.9945 | -0.55 |
 | KCl 8 S/m std, Nov 6 | 20.43 | 7.3502 | 7.3424 | McCleskey (2011) | 0.9989 | -0.11 |
 | KCl 8 S/m std, Nov 9 | 16.26 | 6.7438 | 6.7662 | McCleskey (2011) | 1.0033 | 0.33 |

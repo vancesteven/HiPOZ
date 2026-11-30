@@ -1,0 +1,224 @@
+{
+  "generated_by": "HiPOZ headless analysis",
+  "timestamp": "20261105_161640",
+  "source": "data/20261105/zAnalysis20261105.csv",
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "Default_20261105_113548_P_1_T_298.txt",
+          "conductivity_Sm": 8.0,
+          "notes": "8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+        },
+        {
+          "filename": "Default_20261105_113642_P_1_T_298.txt",
+          "conductivity_Sm": 8.0,
+          "notes": "8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+        },
+        {
+          "filename": "Default_20261105_113735_P_1_T_298.txt",
+          "conductivity_Sm": 8.0,
+          "notes": "8 S/m standard at ~1 MPa (Steve, 2026-11-05)"
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20261105_120001_P_25_T_298.txt",
+          "conductivity_Sm": 8.13727752092375,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_120055_P_25_T_298.txt",
+          "conductivity_Sm": 8.137401438978703,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_120148_P_25_T_298.txt",
+          "conductivity_Sm": 8.137207204190641,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_122339_P_50_T_298.txt",
+          "conductivity_Sm": 8.255385058725249,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_122433_P_50_T_298.txt",
+          "conductivity_Sm": 8.255560003384078,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_122526_P_50_T_298.txt",
+          "conductivity_Sm": 8.255512567841667,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_124752_P_73_T_298.txt",
+          "conductivity_Sm": 8.345612337996629,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_124846_P_73_T_298.txt",
+          "conductivity_Sm": 8.344274437963108,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_124939_P_73_T_298.txt",
+          "conductivity_Sm": 8.343931602889919,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_131426_P_101_T_298.txt",
+          "conductivity_Sm": 8.436284353281845,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_131520_P_101_T_298.txt",
+          "conductivity_Sm": 8.435979165367543,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_131613_P_101_T_298.txt",
+          "conductivity_Sm": 8.43586920291488,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_132924_P_126_T_298.txt",
+          "conductivity_Sm": 8.509007409023301,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_133018_P_126_T_298.txt",
+          "conductivity_Sm": 8.507525586202071,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_133112_P_126_T_298.txt",
+          "conductivity_Sm": 8.5063885426622,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_134317_P_150_T_298.txt",
+          "conductivity_Sm": 8.561743328582876,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_134412_P_150_T_298.txt",
+          "conductivity_Sm": 8.559409535169703,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_134505_P_150_T_298.txt",
+          "conductivity_Sm": 8.557506669834696,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_135710_P_176_T_298.txt",
+          "conductivity_Sm": 8.599973748195877,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_135804_P_175_T_298.txt",
+          "conductivity_Sm": 8.597671829514521,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_135858_P_175_T_298.txt",
+          "conductivity_Sm": 8.59578143895063,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_141100_P_200_T_298.txt",
+          "conductivity_Sm": 8.624692353783015,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_141154_P_200_T_298.txt",
+          "conductivity_Sm": 8.623105852276485,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_141248_P_200_T_298.txt",
+          "conductivity_Sm": 8.620214275247315,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_142414_P_177_T_298.txt",
+          "conductivity_Sm": 8.580472603735423,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_142508_P_177_T_298.txt",
+          "conductivity_Sm": 8.77391124271446,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_142602_P_177_T_298.txt",
+          "conductivity_Sm": 8.775859896743926,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_144918_P_153_T_298.txt",
+          "conductivity_Sm": 8.759894652529827,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_145012_P_153_T_298.txt",
+          "conductivity_Sm": 8.760404206360487,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_145105_P_152_T_298.txt",
+          "conductivity_Sm": 8.760901596091225,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_150351_P_126_T_298.txt",
+          "conductivity_Sm": 8.498012104571083,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_150445_P_126_T_298.txt",
+          "conductivity_Sm": 8.500250720808733,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_150539_P_126_T_298.txt",
+          "conductivity_Sm": 8.502358235887256,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_151726_P_99_T_298.txt",
+          "conductivity_Sm": 8.429521402716288,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_151820_P_99_T_298.txt",
+          "conductivity_Sm": 8.431788695900211,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_151913_P_100_T_298.txt",
+          "conductivity_Sm": 8.433482089297582,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_153949_P_76_T_298.txt",
+          "conductivity_Sm": 8.367795957173046,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_154043_P_76_T_298.txt",
+          "conductivity_Sm": 8.368632729895731,
+          "notes": "solution not yet identified"
+        },
+        {
+          "filename": "Default_20261105_154137_P_77_T_298.txt",
+          "conductivity_Sm": 8.36892809301225,
+          "notes": "solution not yet identified"
+        }
+      ]
+    }
+  ]
+}

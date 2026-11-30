@@ -1,0 +1,367 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "Default_20250813_111634_P_0_T_0.txt",
+          "conductivity_Sm": 8.0
+        },
+        {
+          "filename": "Default_20250813_111727_P_0_T_0.txt",
+          "conductivity_Sm": 8.0
+        },
+        {
+          "filename": "Default_20250813_111820_P_0_T_0.txt",
+          "conductivity_Sm": 8.0
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20250813_113012_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.0701397536462355
+        },
+        {
+          "filename": "Default_20250813_113104_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.07003578776854169
+        },
+        {
+          "filename": "Default_20250813_113156_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.06998904153083624
+        },
+        {
+          "filename": "Default_20250813_115907_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 8.281044254910597
+        },
+        {
+          "filename": "Default_20250813_120000_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 8.283221973852282
+        },
+        {
+          "filename": "Default_20250813_120053_P_0_T_0.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 8.277765854877192
+        },
+        {
+          "filename": "Default_20250813_124016_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.02873442162214789
+        },
+        {
+          "filename": "Default_20250813_124113_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.028836871614771525
+        },
+        {
+          "filename": "Default_20250813_124211_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.028886567609222327
+        },
+        {
+          "filename": "Default_20250813_124659_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009121821495525205
+        },
+        {
+          "filename": "Default_20250813_124756_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009075422244061207
+        },
+        {
+          "filename": "Default_20250813_124853_P_126_T_297.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009185586470594994
+        },
+        {
+          "filename": "Default_20250813_125239_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009990705766030587
+        },
+        {
+          "filename": "Default_20250813_125336_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009877358968815652
+        },
+        {
+          "filename": "Default_20250813_125432_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.009880883857864089
+        },
+        {
+          "filename": "Default_20250813_125800_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.013223559125807272
+        },
+        {
+          "filename": "Default_20250813_125856_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.013188243375440367
+        },
+        {
+          "filename": "Default_20250813_125953_P_202_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.013159537962887068
+        },
+        {
+          "filename": "Default_20250813_130352_P_199_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.01013348861082068
+        },
+        {
+          "filename": "Default_20250813_130455_P_199_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 0.014258525183416132
+        },
+        {
+          "filename": "Default_20250813_130558_P_199_T_293.txt",
+          "comp": "NaCl"
+        },
+        {
+          "filename": "Default_20250813_131431_P_12_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.864416535359127
+        },
+        {
+          "filename": "Default_20250813_131526_P_10_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.862870604974974
+        },
+        {
+          "filename": "Default_20250813_131622_P_17_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.857213405736985
+        },
+        {
+          "filename": "Default_20250813_133324_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.77435588542248
+        },
+        {
+          "filename": "Default_20250813_133417_P_2_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.769317405907429
+        },
+        {
+          "filename": "Default_20250813_133511_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.767997214574314
+        },
+        {
+          "filename": "Default_20250813_135054_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.7003604625635615
+        },
+        {
+          "filename": "Default_20250813_135147_P_2_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.695503014192209
+        },
+        {
+          "filename": "Default_20250813_135241_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.690147801950006
+        },
+        {
+          "filename": "Default_20250813_135406_P_3_T_293.txt",
+          "comp": "NaCl"
+        },
+        {
+          "filename": "Default_20250813_135511_P_2_T_293.txt",
+          "comp": "NaCl"
+        },
+        {
+          "filename": "Default_20250813_135615_P_3_T_293.txt",
+          "comp": "NaCl"
+        },
+        {
+          "filename": "Default_20250813_140351_P_2_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.530595840135001
+        },
+        {
+          "filename": "Default_20250813_140445_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.520274323529102
+        },
+        {
+          "filename": "Default_20250813_140539_P_3_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.5108931256148495
+        },
+        {
+          "filename": "Default_20250813_141045_P_49_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.895106384555106
+        },
+        {
+          "filename": "Default_20250813_141139_P_49_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.867987060873651
+        },
+        {
+          "filename": "Default_20250813_141233_P_49_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.843701132667688
+        },
+        {
+          "filename": "Default_20250813_141553_P_99_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.034897191155758
+        },
+        {
+          "filename": "Default_20250813_141656_P_98_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.005007924297858
+        },
+        {
+          "filename": "Default_20250813_141759_P_97_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.974934375637739
+        },
+        {
+          "filename": "Default_20250813_142016_P_150_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.169957874505583
+        },
+        {
+          "filename": "Default_20250813_142117_P_148_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.136919803635074
+        },
+        {
+          "filename": "Default_20250813_142221_P_147_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.10279168460844
+        },
+        {
+          "filename": "Default_20250813_142436_P_199_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.219261484526647
+        },
+        {
+          "filename": "Default_20250813_142539_P_198_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.202893884793211
+        },
+        {
+          "filename": "Default_20250813_142642_P_197_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.145672757207543
+        },
+        {
+          "filename": "Default_20250813_142909_P_250_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.224278902031113
+        },
+        {
+          "filename": "Default_20250813_143011_P_249_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.184022614776823
+        },
+        {
+          "filename": "Default_20250813_143114_P_248_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.146241331247275
+        },
+        {
+          "filename": "Default_20250813_143712_P_300_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.097970470870669
+        },
+        {
+          "filename": "Default_20250813_143814_P_300_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.068002804276357
+        },
+        {
+          "filename": "Default_20250813_143915_P_299_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.04093380794543
+        },
+        {
+          "filename": "Default_20250813_144206_P_351_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.077494992374518
+        },
+        {
+          "filename": "Default_20250813_144310_P_350_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.044512007144
+        },
+        {
+          "filename": "Default_20250813_144413_P_349_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.041442824591715
+        },
+        {
+          "filename": "Default_20250813_144622_P_400_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.062547538594376
+        },
+        {
+          "filename": "Default_20250813_144725_P_398_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 5.043351180179038
+        },
+        {
+          "filename": "Default_20250813_144828_P_396_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.99181249813803
+        },
+        {
+          "filename": "Default_20250813_145441_P_616_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.965808712040736
+        },
+        {
+          "filename": "Default_20250813_145544_P_613_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.8762038080769585
+        },
+        {
+          "filename": "Default_20250813_145646_P_612_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.798952375134155
+        },
+        {
+          "filename": "Default_20250813_160547_P_606_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.452962736977708
+        },
+        {
+          "filename": "Default_20250813_160640_P_606_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.476174265344824
+        },
+        {
+          "filename": "Default_20250813_160734_P_607_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.452895603958761
+        },
+        {
+          "filename": "Default_20250813_160936_P_606_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.477226657322867
+        },
+        {
+          "filename": "Default_20250813_161040_P_607_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.453398140560545
+        },
+        {
+          "filename": "Default_20250813_161142_P_606_T_293.txt",
+          "comp": "NaCl",
+          "conductivity_Sm": 4.477346237136256
+        }
+      ]
+    }
+  ],
+  "generated_by": "HiPOZ headless analysis",
+  "timestamp": "20260320_155724",
+  "source_csv": "data/20250813/zAnalysis20250813.csv"
+}

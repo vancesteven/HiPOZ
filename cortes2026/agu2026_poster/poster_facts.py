@@ -33,7 +33,7 @@ import pan2021_nacl as pan  # noqa: E402
 
 P_TARGET = 200.0            # MPa
 UD_PRESSURES = (20.0, 190.0)  # window (MPa) for up/down comparison
-SOLUTIONS = {'NaCl 0.5': ('NaCl', 0.5), 'NaCl 0.9': ('NaCl', 0.9), 'KCl 0.70': ('KCl', 0.70)}
+SOLUTIONS = {'NaCl 0.5': ('NaCl', 0.5), 'NaCl 0.9': ('NaCl', 0.9), 'NaCl 1.9': ('NaCl', 1.9), 'KCl 0.70': ('KCl', 0.70)}
 
 
 # ------------------------------------------------------------------ helpers
@@ -216,7 +216,7 @@ def compute():
             check.append(abs(r['pct_200'] - r['pct_200_unanchored']))
     tab = pd.DataFrame(rows)
     # Pan 2021 at each isotherm's T and molality
-    mol = {'NaCl 0.5': 0.5, 'NaCl 0.9': 0.902, 'KCl 0.70': None}
+    mol = {'NaCl 0.5': 0.5, 'NaCl 0.9': 0.902, 'NaCl 1.9': 1.900, 'KCl 0.70': None}
     pr, pin = [], []
     for r in tab.itertuples():
         m = mol[r.solution]

@@ -1,0 +1,728 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [],
+      "measurements": [
+        {
+          "filename": "Default_20260829_100127_P_96_T_303.txt",
+          "P_MPa": 96,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_100231_P_95_T_303.txt",
+          "P_MPa": 95,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_100334_P_97_T_303.txt",
+          "P_MPa": 97,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_110629_P_93_T_299.txt",
+          "P_MPa": 93,
+          "T_K": 299,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_110732_P_93_T_299.txt",
+          "P_MPa": 93,
+          "T_K": 299,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_110835_P_92_T_299.txt",
+          "P_MPa": 92,
+          "T_K": 299,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_121130_P_90_T_294.txt",
+          "P_MPa": 90,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_121233_P_88_T_294.txt",
+          "P_MPa": 88,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_121336_P_89_T_294.txt",
+          "P_MPa": 89,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_131631_P_85_T_289.txt",
+          "P_MPa": 85,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_131735_P_86_T_289.txt",
+          "P_MPa": 86,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_131838_P_85_T_289.txt",
+          "P_MPa": 85,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_142133_P_81_T_285.txt",
+          "P_MPa": 81,
+          "T_K": 285,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_142236_P_81_T_285.txt",
+          "P_MPa": 81,
+          "T_K": 285,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_142339_P_82_T_285.txt",
+          "P_MPa": 82,
+          "T_K": 285,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_152634_P_77_T_280.txt",
+          "P_MPa": 77,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_152736_P_77_T_280.txt",
+          "P_MPa": 77,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_152839_P_78_T_280.txt",
+          "P_MPa": 78,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_163135_P_74_T_276.txt",
+          "P_MPa": 74,
+          "T_K": 276,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_163239_P_74_T_276.txt",
+          "P_MPa": 74,
+          "T_K": 276,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_163342_P_73_T_276.txt",
+          "P_MPa": 73,
+          "T_K": 276,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_173637_P_78_T_280.txt",
+          "P_MPa": 78,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_173740_P_76_T_280.txt",
+          "P_MPa": 76,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_173843_P_78_T_280.txt",
+          "P_MPa": 78,
+          "T_K": 280,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_184138_P_80_T_284.txt",
+          "P_MPa": 80,
+          "T_K": 284,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_184241_P_81_T_284.txt",
+          "P_MPa": 81,
+          "T_K": 284,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_184344_P_80_T_284.txt",
+          "P_MPa": 80,
+          "T_K": 284,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_194639_P_84_T_289.txt",
+          "P_MPa": 84,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_194743_P_84_T_289.txt",
+          "P_MPa": 84,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_194846_P_83_T_289.txt",
+          "P_MPa": 83,
+          "T_K": 289,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_205141_P_88_T_294.txt",
+          "P_MPa": 88,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_205244_P_87_T_294.txt",
+          "P_MPa": 87,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_205347_P_88_T_294.txt",
+          "P_MPa": 88,
+          "T_K": 294,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_215642_P_91_T_298.txt",
+          "P_MPa": 91,
+          "T_K": 298,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_215745_P_92_T_298.txt",
+          "P_MPa": 92,
+          "T_K": 298,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_215848_P_92_T_298.txt",
+          "P_MPa": 92,
+          "T_K": 298,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_230144_P_95_T_303.txt",
+          "P_MPa": 95,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_230247_P_95_T_303.txt",
+          "P_MPa": 95,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        },
+        {
+          "filename": "Default_20260829_230350_P_94_T_303.txt",
+          "P_MPa": 94,
+          "T_K": 303,
+          "notes": "Add comp (e.g., NaCl) and w_ppt (e.g., 1000)"
+        }
+      ]
+    }
+  ],
+  "calibrations": [
+    {
+      "name": "Default group",
+      "standards": [],
+      "measurements": [
+        {
+          "filename": "Default_20260829_100127_P_96_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 95.0,
+          "T_K": 303.19,
+          "Z_Ohm": 15.15,
+          "Z_unc_Ohm": 0.215,
+          "S_unc_pct": 0.1701,
+          "conductivity_Sm": 8.475
+        },
+        {
+          "filename": "Default_20260829_100231_P_95_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 95.0,
+          "T_K": 303.19,
+          "Z_Ohm": 15.14,
+          "Z_unc_Ohm": 0.2195,
+          "S_unc_pct": 0.1739,
+          "conductivity_Sm": 8.481
+        },
+        {
+          "filename": "Default_20260829_100334_P_97_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 96.0,
+          "T_K": 303.2,
+          "Z_Ohm": 15.14,
+          "Z_unc_Ohm": 0.2202,
+          "S_unc_pct": 0.1744,
+          "conductivity_Sm": 8.481
+        },
+        {
+          "filename": "Default_20260829_110629_P_93_T_299.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 92.0,
+          "T_K": 298.56,
+          "Z_Ohm": 16.23,
+          "Z_unc_Ohm": 0.1958,
+          "S_unc_pct": 0.135,
+          "conductivity_Sm": 7.911
+        },
+        {
+          "filename": "Default_20260829_110732_P_93_T_299.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 92.0,
+          "T_K": 298.56,
+          "Z_Ohm": 16.24,
+          "Z_unc_Ohm": 0.194,
+          "S_unc_pct": 0.1336,
+          "conductivity_Sm": 7.906
+        },
+        {
+          "filename": "Default_20260829_110835_P_92_T_299.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 92.0,
+          "T_K": 298.56,
+          "Z_Ohm": 16.23,
+          "Z_unc_Ohm": 0.1975,
+          "S_unc_pct": 0.1361,
+          "conductivity_Sm": 7.911
+        },
+        {
+          "filename": "Default_20260829_121130_P_90_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 90.0,
+          "T_K": 294.04,
+          "Z_Ohm": 17.46,
+          "Z_unc_Ohm": 0.1815,
+          "S_unc_pct": 0.1081,
+          "conductivity_Sm": 7.354
+        },
+        {
+          "filename": "Default_20260829_121233_P_88_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 88.0,
+          "T_K": 294.04,
+          "Z_Ohm": 17.46,
+          "Z_unc_Ohm": 0.1792,
+          "S_unc_pct": 0.1067,
+          "conductivity_Sm": 7.354
+        },
+        {
+          "filename": "Default_20260829_121336_P_89_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 89.0,
+          "T_K": 294.04,
+          "Z_Ohm": 17.47,
+          "Z_unc_Ohm": 0.1783,
+          "S_unc_pct": 0.1061,
+          "conductivity_Sm": 7.35
+        },
+        {
+          "filename": "Default_20260829_131631_P_85_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 85.0,
+          "T_K": 289.33,
+          "Z_Ohm": 18.98,
+          "Z_unc_Ohm": 0.1567,
+          "S_unc_pct": 0.07899,
+          "conductivity_Sm": 6.765
+        },
+        {
+          "filename": "Default_20260829_131735_P_86_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 85.0,
+          "T_K": 289.32,
+          "Z_Ohm": 18.99,
+          "Z_unc_Ohm": 0.1565,
+          "S_unc_pct": 0.0788,
+          "conductivity_Sm": 6.761
+        },
+        {
+          "filename": "Default_20260829_131838_P_85_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 85.0,
+          "T_K": 289.32,
+          "Z_Ohm": 18.99,
+          "Z_unc_Ohm": 0.1581,
+          "S_unc_pct": 0.07961,
+          "conductivity_Sm": 6.761
+        },
+        {
+          "filename": "Default_20260829_142133_P_81_T_285.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 81.0,
+          "T_K": 284.74,
+          "Z_Ohm": 20.74,
+          "Z_unc_Ohm": 0.133,
+          "S_unc_pct": 0.05615,
+          "conductivity_Sm": 6.191
+        },
+        {
+          "filename": "Default_20260829_142236_P_81_T_285.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 80.0,
+          "T_K": 284.76,
+          "Z_Ohm": 20.74,
+          "Z_unc_Ohm": 0.1334,
+          "S_unc_pct": 0.05631,
+          "conductivity_Sm": 6.191
+        },
+        {
+          "filename": "Default_20260829_142339_P_82_T_285.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 81.0,
+          "T_K": 284.76,
+          "Z_Ohm": 20.74,
+          "Z_unc_Ohm": 0.1398,
+          "S_unc_pct": 0.05902,
+          "conductivity_Sm": 6.191
+        },
+        {
+          "filename": "Default_20260829_152634_P_77_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 77.0,
+          "T_K": 280.22,
+          "Z_Ohm": 22.79,
+          "Z_unc_Ohm": 0.1268,
+          "S_unc_pct": 0.04433,
+          "conductivity_Sm": 5.634
+        },
+        {
+          "filename": "Default_20260829_152736_P_77_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 77.0,
+          "T_K": 280.22,
+          "Z_Ohm": 22.76,
+          "Z_unc_Ohm": 0.1446,
+          "S_unc_pct": 0.05069,
+          "conductivity_Sm": 5.641
+        },
+        {
+          "filename": "Default_20260829_152839_P_78_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 77.0,
+          "T_K": 280.22,
+          "Z_Ohm": 22.76,
+          "Z_unc_Ohm": 0.1504,
+          "S_unc_pct": 0.05272,
+          "conductivity_Sm": 5.641
+        },
+        {
+          "filename": "Default_20260829_163135_P_74_T_276.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 73.0,
+          "T_K": 275.59,
+          "Z_Ohm": 25.43,
+          "Z_unc_Ohm": 0.1611,
+          "S_unc_pct": 0.04524,
+          "conductivity_Sm": 5.049
+        },
+        {
+          "filename": "Default_20260829_163239_P_74_T_276.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 73.0,
+          "T_K": 275.54,
+          "Z_Ohm": 25.44,
+          "Z_unc_Ohm": 0.1556,
+          "S_unc_pct": 0.04366,
+          "conductivity_Sm": 5.047
+        },
+        {
+          "filename": "Default_20260829_163342_P_73_T_276.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 73.0,
+          "T_K": 275.52,
+          "Z_Ohm": 25.43,
+          "Z_unc_Ohm": 0.1624,
+          "S_unc_pct": 0.0456,
+          "conductivity_Sm": 5.049
+        },
+        {
+          "filename": "Default_20260829_173637_P_78_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 77.0,
+          "T_K": 279.53,
+          "Z_Ohm": 23.11,
+          "Z_unc_Ohm": 0.1433,
+          "S_unc_pct": 0.04872,
+          "conductivity_Sm": 5.556
+        },
+        {
+          "filename": "Default_20260829_173740_P_76_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 76.0,
+          "T_K": 279.52,
+          "Z_Ohm": 23.14,
+          "Z_unc_Ohm": 0.1286,
+          "S_unc_pct": 0.04361,
+          "conductivity_Sm": 5.549
+        },
+        {
+          "filename": "Default_20260829_173843_P_78_T_280.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 77.0,
+          "T_K": 279.52,
+          "Z_Ohm": 23.1,
+          "Z_unc_Ohm": 0.1529,
+          "S_unc_pct": 0.05203,
+          "conductivity_Sm": 5.558
+        },
+        {
+          "filename": "Default_20260829_184138_P_80_T_284.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 80.0,
+          "T_K": 284.24,
+          "Z_Ohm": 20.98,
+          "Z_unc_Ohm": 0.1302,
+          "S_unc_pct": 0.05371,
+          "conductivity_Sm": 6.12
+        },
+        {
+          "filename": "Default_20260829_184241_P_81_T_284.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 80.0,
+          "T_K": 284.23,
+          "Z_Ohm": 20.98,
+          "Z_unc_Ohm": 0.1354,
+          "S_unc_pct": 0.05586,
+          "conductivity_Sm": 6.12
+        },
+        {
+          "filename": "Default_20260829_184344_P_80_T_284.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 80.0,
+          "T_K": 284.23,
+          "Z_Ohm": 20.97,
+          "Z_unc_Ohm": 0.1315,
+          "S_unc_pct": 0.0543,
+          "conductivity_Sm": 6.123
+        },
+        {
+          "filename": "Default_20260829_194639_P_84_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 84.0,
+          "T_K": 288.92,
+          "Z_Ohm": 19.2,
+          "Z_unc_Ohm": 0.1545,
+          "S_unc_pct": 0.0761,
+          "conductivity_Sm": 6.688
+        },
+        {
+          "filename": "Default_20260829_194743_P_84_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 83.0,
+          "T_K": 288.93,
+          "Z_Ohm": 19.2,
+          "Z_unc_Ohm": 0.1521,
+          "S_unc_pct": 0.07492,
+          "conductivity_Sm": 6.688
+        },
+        {
+          "filename": "Default_20260829_194846_P_83_T_289.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 83.0,
+          "T_K": 288.93,
+          "Z_Ohm": 19.2,
+          "Z_unc_Ohm": 0.1568,
+          "S_unc_pct": 0.07724,
+          "conductivity_Sm": 6.688
+        },
+        {
+          "filename": "Default_20260829_205141_P_88_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 88.0,
+          "T_K": 293.64,
+          "Z_Ohm": 17.68,
+          "Z_unc_Ohm": 0.1746,
+          "S_unc_pct": 0.1014,
+          "conductivity_Sm": 7.262
+        },
+        {
+          "filename": "Default_20260829_205244_P_87_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 87.0,
+          "T_K": 293.64,
+          "Z_Ohm": 17.68,
+          "Z_unc_Ohm": 0.177,
+          "S_unc_pct": 0.1028,
+          "conductivity_Sm": 7.262
+        },
+        {
+          "filename": "Default_20260829_205347_P_88_T_294.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 88.0,
+          "T_K": 293.64,
+          "Z_Ohm": 17.68,
+          "Z_unc_Ohm": 0.1743,
+          "S_unc_pct": 0.1013,
+          "conductivity_Sm": 7.262
+        },
+        {
+          "filename": "Default_20260829_215642_P_91_T_298.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 91.0,
+          "T_K": 298.36,
+          "Z_Ohm": 16.39,
+          "Z_unc_Ohm": 0.1966,
+          "S_unc_pct": 0.1329,
+          "conductivity_Sm": 7.834
+        },
+        {
+          "filename": "Default_20260829_215745_P_92_T_298.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 91.0,
+          "T_K": 298.37,
+          "Z_Ohm": 16.39,
+          "Z_unc_Ohm": 0.1964,
+          "S_unc_pct": 0.1328,
+          "conductivity_Sm": 7.834
+        },
+        {
+          "filename": "Default_20260829_215848_P_92_T_298.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 91.0,
+          "T_K": 298.36,
+          "Z_Ohm": 16.38,
+          "Z_unc_Ohm": 0.1963,
+          "S_unc_pct": 0.1329,
+          "conductivity_Sm": 7.839
+        },
+        {
+          "filename": "Default_20260829_230144_P_95_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 94.0,
+          "T_K": 303.1,
+          "Z_Ohm": 15.28,
+          "Z_unc_Ohm": 0.2117,
+          "S_unc_pct": 0.1646,
+          "conductivity_Sm": 8.403
+        },
+        {
+          "filename": "Default_20260829_230247_P_95_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 95.0,
+          "T_K": 303.11,
+          "Z_Ohm": 15.28,
+          "Z_unc_Ohm": 0.2157,
+          "S_unc_pct": 0.1678,
+          "conductivity_Sm": 8.403
+        },
+        {
+          "filename": "Default_20260829_230350_P_94_T_303.txt",
+          "comp": "KCl",
+          "w_ppt": 52.168,
+          "w_molal": 0.738286917,
+          "P_MPa": 94.0,
+          "T_K": 303.11,
+          "Z_Ohm": 15.28,
+          "Z_unc_Ohm": 0.2132,
+          "S_unc_pct": 0.1658,
+          "conductivity_Sm": 8.403
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Updated from GUI at 2026-09-14 15:48:26",
+    "Updated from GUI at 2026-09-14 15:49:48",
+    "Updated from GUI at 2026-09-14 15:49:53",
+    "Updated from GUI at 2026-09-14 15:49:56",
+    "Updated from GUI at 2026-09-14 15:52:41",
+    "Updated from GUI at 2026-09-14 15:53:06"
+  ]
+}

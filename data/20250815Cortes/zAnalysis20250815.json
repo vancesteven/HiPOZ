@@ -1,0 +1,146 @@
+{
+  "calibration_groups": [
+    {
+      "name": "Group 1",
+      "standards": [
+        {
+          "filename": "Default_20250815_133521_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "conductivity_Sm": 8.0
+        }
+      ],
+      "measurements": [
+        {
+          "filename": "Default_20250815_145921_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_150015_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_150109_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_160519_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.75,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_160613_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.75,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_160705_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 0.75,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_161947_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.0,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_162040_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.0,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_162133_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.0,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_162742_P_597_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_162835_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        },
+        {
+          "filename": "Default_20250815_162928_P_596_T_292.txt",
+          "P_MPa": 0.1,
+          "T_K": 292,
+          "comp": "MgSO4",
+          "w_molal": 1.5,
+          "notes": "outside pressure vessel but software was reading P and T from that system"
+        }
+      ]
+    }
+  ],
+  "calibrations": [
+    {
+      "name": "Default group",
+      "standards": [],
+      "measurements": []
+    }
+  ],
+  "notes": [
+    "Updated from GUI at 2026-04-01 21:48:15",
+    "Updated from GUI at 2026-04-01 21:49:32",
+    "Updated from GUI at 2026-04-01 21:49:33",
+    "Updated from GUI at 2026-04-01 21:49:34",
+    "Updated from GUI at 2026-04-01 21:49:36",
+    "Updated from GUI at 2026-04-01 21:49:54",
+    "Updated from GUI at 2026-04-01 21:50:04",
+    "Updated from GUI at 2026-04-01 21:55:24",
+    "Updated from GUI at 2026-04-01 21:55:40",
+    "Updated from GUI at 2026-04-01 23:53:25",
+    "Updated from GUI at 2026-04-01 23:53:40",
+    "Updated from GUI at 2026-04-04 21:13:09",
+    "Updated from GUI at 2026-04-04 21:34:19",
+    "Updated from GUI at 2026-07-13 15:28:22",
+    "Updated from GUI at 2026-07-13 15:28:42",
+    "Updated from GUI at 2026-07-13 15:28:43",
+    "Updated from GUI at 2026-07-13 15:28:44",
+    "Updated from GUI at 2026-07-13 15:28:47",
+    "Updated from GUI at 2026-07-13 15:28:56",
+    "Updated from GUI at 2026-07-13 15:29:07",
+    "Updated from GUI at 2026-07-13 15:29:21",
+    "Updated from GUI at 2026-07-13 15:29:35",
+    "Updated from GUI at 2026-07-13 15:30:08",
+    "Updated from GUI at 2026-07-13 15:30:41"
+  ]
+}

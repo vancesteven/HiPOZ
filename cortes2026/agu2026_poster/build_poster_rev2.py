@@ -64,8 +64,8 @@ TAKEAWAY = [
     'The Pan et al. (2021) fit to data at 212–1713 MPa, extrapolated down, gives +1% to −10% instead.',
 ]
 HEAD_NEW = 'New high-pressure measurements (Aug 2025 – Nov 2026)'
-SUB_NEW = ('NaCl 0.5 mol/kg to 700 MPa (0.8–35 °C); NaCl 0.9 mol/kg (1.7–29 °C) and KCl 0.70 mol/kg (6–30 °C) '
-           'to 200 MPa')
+SUB_NEW = ('NaCl 0.5 mol/kg to 700 MPa (0.8–35 °C); NaCl 0.9 mol/kg (1.7–29 °C), NaCl 1.9 mol/kg (1.0–29.6 °C) '
+           'and KCl 0.70 mol/kg (6–30 °C) to 200 MPa')
 CAP_C = 'Rise in conductivity from 1 bar to 200 MPa'
 FIND_HEAD = 'What we find'
 FINDINGS = [
@@ -74,14 +74,17 @@ FINDINGS = [
     'In 0.5 mol/kg NaCl, conductivity peaks near 200–250 MPa and then declines to 700 MPa, as in Adams & Hall (1931).',
     'Preliminary: the 0.5 mol/kg rise (13–22% by 200 MPa) is about twice that at 0.9 mol/kg and in Adams & Hall '
     '(+6.6% at 25 °C). Cause under investigation.',
+    'In 1.9 mol/kg NaCl (10 wt%, the top of Pan et al.’s fitted concentration range) the rise is 4–6%: the pressure '
+    'effect weakens with concentration (13–22% at 0.5 mol/kg, 6–11% at 0.9 mol/kg).',
     '→ Magnetic induction studies for Europa and Ganymede need careful assessment of the pressure effect on '
     'conductivity for relevant solutions.',
 ]
 METH_HEAD = 'Method'
 METHOD = ('Two-electrode impedance spectroscopy (Gamry 600+) in the Simulator for Icy World Interiors, a hydraulic '
           'high-pressure system. Each run’s 1-bar value is anchored to McCleskey (2011); the measured pressure '
-          'dependence is kept. Compression and decompression agree within 0.34 percentage points (20–190 MPa; '
-          '0.9 mol/kg NaCl and 0.70 mol/kg KCl, Nov 2026).')
+          'dependence is kept. The 1.9 mol/kg series instead keeps its own calibration against the lab’s 8 S/m KCl '
+          'standard (1.9 mol/kg is beyond McCleskey’s validated range). Compression and decompression agree within '
+          '0.68 percentage points (20–190 MPa; 0.9 and 1.9 mol/kg NaCl and 0.70 mol/kg KCl, Nov 2026).')
 FOOT = ('*Reference herein to any specific commercial product, process, or service by trade name, trademark, '
         'manufacturer, or otherwise, does not constitute or imply its endorsement by the United States Government or '
         'the Jet Propulsion Laboratory, California Institute of Technology.')
@@ -541,7 +544,8 @@ def build(title):
     r2h = measure(r2p, LEFT_W) / 0.85
     new_box(slide, 0.5, Y2, LEFT_W, r2h, 'Rev2 heading new measurements', r2p)
     fa_w = LEFT_W
-    fa_h = fa_w * 7.5 / 20.0
+    with Image.open(FIG_A) as _im:
+        fa_h = fa_w * _im.size[1] / _im.size[0]   # true aspect from the PNG
     pa = slide.shapes.add_picture(FIG_A, Inches(0.5), Inches(Y2 + r2h + 0.1), Inches(fa_w), Inches(fa_h))
     pa.name = 'Rev2 Fig A sigma vs P'
     row2_bottom = Y2 + r2h + 0.1 + fa_h
@@ -554,15 +558,16 @@ def build(title):
     pc.name = 'Rev2 Fig C pct increase vs T'
     cap = [P(CAP_C, 22)]
     new_box(slide, 0.5, Y3 + ch + 0.05, 7.6, 0.55, 'Rev2 Fig C caption', cap)
-    row3_h = ch + 0.6
     fx, fw_ = 8.5, 11.2
     fpar = [P(FIND_HEAD, 28, True, after=6)] + [
         {'runs': [(t_, {'sz': 24, 'b': t_.startswith('→')})], 'after': 8, **({} if t_.startswith('→') else {'bullet': '•', 'marL': 0.35})}
         for t_ in FINDINGS]
-    new_box(slide, fx, Y3, fw_, row3_h, 'Rev2 What we find box', fpar, fill='F3F3F3', line='B0B0B0', inset=(0.2, 0.15, 0.2, 0.15))
     mx = fx + fw_ + 0.4
     mw = 26.0 - mx
     mpar = [P(METH_HEAD, 28, True, after=6), P(METHOD, 22)]
+    _ins = (0.2, 0.15, 0.2, 0.15)
+    row3_h = max(ch + 0.6, measure(fpar, fw_, _ins) / 0.85, measure(mpar, mw, _ins) / 0.85)   # grow to fit the text
+    new_box(slide, fx, Y3, fw_, row3_h, 'Rev2 What we find box', fpar, fill='F3F3F3', line='B0B0B0', inset=(0.2, 0.15, 0.2, 0.15))
     new_box(slide, mx, Y3, mw, row3_h, 'Rev2 Method box', mpar, fill='F3F3F3', line='B0B0B0', inset=(0.2, 0.15, 0.2, 0.15))
     row3_bottom = Y3 + row3_h
 
