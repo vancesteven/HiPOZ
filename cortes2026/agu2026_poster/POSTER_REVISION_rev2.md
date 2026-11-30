@@ -117,3 +117,15 @@ Supersedes "Fig B unchanged" above.
 - Figure PNG: verified — fig_B_relative_sigma.png viewed at full size: both panels render on the shared y-axis (0.88-1.155), isotherm labels spread without overlap, Pan labels clear of curves and data, footnote intact; hero placement checked in poster_rev2_top.png and poster_rev2_middle.png (figure 12.0 x 6.92 in, takeaway box directly below, nothing off-slide; verify pass: no shape outside 0-44 in or in the 0.4 in margin).
 - Text fit: no FAIL; "Rev2 takeaway box" est 3.99 / box 4.69 in = 85%.
 - pptx: implemented, unverified (2026AGU_Vance_Electrical_rev2.pptx rebuilt but not opened in real PowerPoint; preview uses the DejaVu substitute font).
+
+### 2026-11-30 (evening) — Steve's PowerPoint edits recovered and folded into the script
+Steve's hand edits survived (PowerPoint saved his open session, based on the latest scripted
+build, over the rebuild at 20:42). Inventory of the saved pptx confirmed all scripted content
+intact (two-panel hero, takeaway, findings, method) plus his four edits, now encoded in
+build_poster_rev2.py so a rebuild converges to his version: TITLE = the official title
+("Laboratory measurements of electrical properties of ocean world materials"); HEAD_NEW =
+"New high-pressure measurements in aqueous solutions"; SUB_NEW (solutions/ranges subtitle)
+removed; two new labels, 'Rev2 published label' (29.0, 7.6) and 'Rev2 resistivity ratio label'
+(26.2, 38.3). Status: script change `implemented, unverified` — not rebuilt, deliberately: the
+pptx on disk is Steve's file (open in PowerPoint, protected by the .build-md5 guard), and the
+next rebuild needs --force after he closes it. The on-disk pptx itself needs no action.

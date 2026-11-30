@@ -29,7 +29,8 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 # --------------------------------------------------------------------------- constants
-TITLE = "[PASTE AGU TITLE HERE]"          # the author pastes the official AGU title here (or --title)
+# Steve pasted the official title in PowerPoint on 2026-11-30 (folded back; --title still overrides).
+TITLE = "Laboratory measurements of electrical properties of ocean world materials"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -96,9 +97,9 @@ TAKEAWAY = [
     'The Pan et al. (2021) fit to data at 212–1713 MPa, extrapolated down in pressure, gives +1% to −10% at '
     '0.9 mol/kg and −11% to +0.5% at 1.9 mol/kg — the top of its fitted concentration range.',
 ]
-HEAD_NEW = 'New high-pressure measurements (Aug 2025 – Nov 2026)'
-SUB_NEW = ('NaCl 0.5 mol/kg to 700 MPa (0.8–35 °C); NaCl 0.9 mol/kg (1.7–29 °C), NaCl 1.9 mol/kg (1.0–29.6 °C) '
-           'and KCl 0.70 mol/kg (6–30 °C) to 200 MPa')
+# Steve 2026-11-30 (hand edits in PowerPoint, folded back into the script): heading reworded
+# and the solutions/ranges subtitle removed.
+HEAD_NEW = 'New high-pressure measurements in aqueous solutions'
 CAP_C = 'Rise in conductivity from 1 bar to 200 MPa'
 FIND_HEAD = 'What we find'
 FINDINGS = [
@@ -553,6 +554,11 @@ def build(title):
     px, py, pw, ph = geom(photo)
     # asterisk next to the photo and the disclaimer footnote beside it
     ast = new_box(slide, px - 0.42, py + ph - 1.0, 0.4, 0.6, 'Rev2 photo asterisk', [P('*', 32)], inset=(0.02, 0.0, 0.02, 0.0))
+    # Steve's 2026-11-30 PowerPoint annotations, folded back into the script at his positions:
+    new_box(slide, 29.0, 7.6, 1.3, 0.4, 'Rev2 published label', [P('published', 18)],
+            inset=(0.02, 0.0, 0.02, 0.0))
+    new_box(slide, 26.2, 38.3, 3.1, 0.7, 'Rev2 resistivity ratio label',
+            [P('Resistivity Ratio (σ0.1MPa / σ)', 18)], inset=(0.02, 0.0, 0.02, 0.0))
     fp2 = [{'runs': [(FOOT, {'sz': 14, 'color': '32373B'})]}]
     fw = (px - 0.45) - RC_X
     fh2 = measure(fp2, fw) / 0.85
@@ -576,7 +582,7 @@ def build(title):
     # ---------------------------------------------------------------- 5. Row 2
     Y2 = row1_bottom + 0.55
     LEFT_W = 26.0 - 0.5
-    r2p = [P(HEAD_NEW, 40, True), P(SUB_NEW, 26)]
+    r2p = [P(HEAD_NEW, 40, True)]
     r2h = measure(r2p, LEFT_W) / 0.85
     new_box(slide, 0.5, Y2, LEFT_W, r2h, 'Rev2 heading new measurements', r2p)
     fa_w = LEFT_W
