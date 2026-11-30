@@ -6,6 +6,12 @@
 
 Shapes of the draft are matched by NAME + TEXT (+ position check), never by index alone.
 Numbers on the poster come only from poster_facts.md; see POSTER_REVISION_rev2.md.
+
+The output pptx is a build product, but the author may hand-edit it in PowerPoint.
+To avoid destroying such edits (it happened on 2026-11-30), the script writes an md5
+fingerprint of what it built (<output>.build-md5) and REFUSES to overwrite an output
+that no longer matches — or whose PowerPoint lock file (~$...) shows it is open —
+unless --force is given.  If it refuses: save a copy of the edited pptx first.
 """
 import argparse
 import copy
@@ -29,6 +35,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(ROOT, '2026AGU_Vance_Electrical.pptx')
 DST = os.path.join(ROOT, '2026AGU_Vance_Electrical_rev2.pptx')
+FPRINT = DST + '.build-md5'                # md5 of the last scripted build of DST
+LOCK = os.path.join(ROOT, '~$' + os.path.basename(DST))   # PowerPoint lock file
+
+
+def _md5(path):
+    with open(path, 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()
+
+
+def guard_dst(force=False):
+    """Refuse to overwrite a DST this script did not write (hand edits), or one open in PowerPoint."""
+    problems = []
+    if os.path.exists(LOCK):
+        problems.append('%s exists: the pptx looks open in PowerPoint' % os.path.basename(LOCK))
+    if os.path.exists(DST):
+        last = open(FPRINT).read().strip() if os.path.exists(FPRINT) else None
+        if last is None:
+            problems.append('no %s on record for the existing pptx (unknown provenance)'
+                            % os.path.basename(FPRINT))
+        elif _md5(DST) != last:
+            problems.append('the existing pptx does not match the last scripted build: it has been edited')
+    if problems and not force:
+        raise SystemExit('REFUSING to overwrite %s:\n  - %s\nSave a copy of any manual edits, '
+                         'then rerun with --force.' % (DST, '\n  - '.join(problems)))
+    for p in problems:
+        print('WARNING (--force): ' + p)
 FIG_A = os.path.join(HERE, 'fig_A_sigma_P.png')
 FIG_B = os.path.join(HERE, 'fig_B_relative_sigma.png')
 FIG_C = os.path.join(HERE, 'fig_C_pct_increase_vs_T.png')
@@ -788,9 +820,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--title', default=TITLE, help='official AGU title (default: placeholder)')
     ap.add_argument('--no-preview', action='store_true')
+    ap.add_argument('--force', action='store_true',
+                    help='overwrite the output even if it was hand-edited or is open in PowerPoint')
     args = ap.parse_args()
+    guard_dst(args.force)
     md5_before = hashlib.md5(open(SRC, 'rb').read()).hexdigest()
     removed, notes, geo = build(args.title)
+    with open(FPRINT, 'w') as f:
+        f.write(_md5(DST))
     print('saved', DST)
     for n in notes:
         print(' ', n)
