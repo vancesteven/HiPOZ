@@ -1,6 +1,6 @@
 # Status — hipozgenai
 
-Updated: 2026-11-30
+Updated: 2026-12-01
 
 Refresh the `Updated:` line and the affected sections in any session that
 pushes commits, integrates artifacts, or changes a queue.
@@ -35,7 +35,11 @@ PR #3 (hipozgenai -> main) and PR #5 (KCl water basis) are open, awaiting Steve.
 | AGU poster hero: Fig B two panels (0.9 m unchanged + 1.9 m with Pan at 1.900 mol/kg, its fitted concentration limit; file renamed fig_B_relative_sigma; TAKEAWAY extended) — per Steve 2026-11-30 | claude-code | verified | Steve's saved pptx (20:42) is based on this build with all content intact (python-pptx inventory); POSTER_REVISION_rev2.md "2026-11-30 (later)" |
 | Steve’s PowerPoint edits folded into build script — ALL of them (title, headings, references incl. Kivelson 2023 + completed McDougall, induction text, labels, ten-shape hand arrangement via STEVE_POS); pptx rebuilt with --force after backing up his copy | claude-code | verified | text convergence FULL across all 52 shapes vs his backup (2026AGU_Vance_Electrical_rev2_steve20261130.pptx); previews inspected; fingerprint recorded; POSTER_REVISION_rev2.md "2026-11-30 (night)"; not yet opened in real PowerPoint |
 | Consolidated 1-bar benchtop panels (NaCl: Mahboub + Cortes + Garrity probe + MC12 model solid/dashed at 0.7 m; MgSO4: Mahboub) swapped IN PLACE into Steve's draft v2 pptx; his new motivation-block shapes untouched and not yet in the build script (guard refuses rebuilds) | claude-code | implemented, unverified | figures + consolidated CSV + swap tool committed; 23 tests pass; post-swap pptx diffed vs backup (61 shapes identical, only 2 image payloads); not opened in real PowerPoint |
-| 1-bar corner extended: Picture 110 now fig_1bar_others (other single salts KCl/NH4Cl/Na2CO3/MgSO4 at warm+cold | mixtures vs total molality: Cortes ratios, Garrity 1.5+x RT-only, Mahboub 1:1:1); frozen MgSO4 point excluded; CSV 241 rows with molality_total | claude-code | implemented, unverified | 11 tests pass; swap geometry+payload verified; PNG inspected; not opened in real PowerPoint |
+| 1-bar corner extended: Picture 110 now fig_1bar_others (other single salts KCl/NH4Cl/Na2CO3/MgSO4 at warm+cold | mixtures vs total molality: Cortes ratios, Garrity 1.5+x RT-only, Mahboub 1:1:1); frozen MgSO4 point excluded; CSV 241 rows with molality_total | claude-code | verified | Steve opened the deck in PowerPoint 2026-12-01: "the ppt looked ok" |
+| 1-bar figures reworked: direct labels (no legends), png+pdf+svg with Illustrator-editable text, plain + _credited variants, Garrity date-based compensation split (Feb ≈25 C-equivalents; Mar 10/5 C mixture series added as in-situ) — swapped into the pptx after Steve's view | claude-code | implemented, unverified | 13 tests pass; swap verified (61 shapes identical, payload md5); PNGs inspected; post-rework state not yet seen in PowerPoint |
+| MC12 percent-deviation plots for the 1-bar benchtop data (Steve 2026-12-01) | claude-code | not implemented | launching: NaCl/KCl vs MC12 (exact, no speciation); Mahboub deviations CSV where speciation needed |
+| Garrity Gamry cell-constant resolution (15 mS vs 2764 µS standard, 3% apart) | claude-code | not implemented | launching: both standards checked against bottle table + MC11/MC12 at measured T |
+| Literature σ(c) transcriptions (ARPS 1953, Kraichman 1964, Tomsic 2002) | thermolit | not implemented | request in ~/src/coordination/inbox/claude-thermolit.md 2026-12-01 |
 | plot_sigma_PT.py CLI (map from curated/raw data) | claude-code | verified | tests/test_plot_sigma_PT.py (4 passing); full KCl run reproduces delivered figures in sigma_PT_plots/ |
 | 3D sigma(P,T) surface (function + CLI output) | claude-code | verified | tests/test_pt_map.py 15/15 passing; sigma_PT_surface.png delivered 2026-10-03 |
 | 3D sigma(P,T) GUI tab ("σ(P,T) 3D", drag-to-rotate) | claude-code | verified (Steve 2026-11-24) | needs GUI launch on macOS (no libEGL in container) |

@@ -2,38 +2,57 @@
 """
 AGU 2026 poster: consolidated 1-bar conductivity vs concentration figures.
 
-Two figures, each built at the EXACT print size of the poster slot it fills
+Three figures, each built at the EXACT print size of the poster slot it fills
 (read from 2026AGU_Vance_Electrical_rev2.pptx with python-pptx), so every font
-size in points is the size on the poster:
+size in points is the size on the poster. Each is written in TWO variants:
+without data-taker names (fig_1bar_<x>.*, these go on the poster; the names
+are credited in the poster's own text box) and with names
+(fig_1bar_<x>_credited.*). Output formats: png (300 dpi), pdf and svg, both
+vector formats with EDITABLE TEXT (svg.fonttype='none', pdf.fonttype=42) for
+Illustrator. No legend boxes anywhere: every series carries a direct label in
+its own colour.
 
-  fig_1bar_nacl.{png,pdf}   -> 'Picture 111'  NaCl, three benchtop datasets:
+  fig_1bar_nacl[_credited].{png,pdf,svg} -> 'Picture 111'  NaCl:
       - Mahboub et al. (2026): 6 molalities x 7 temperatures (-10..25 C),
         mean of 3 replicates per point, error bars = replicate range,
-        a line per temperature, filled circles.
+        a line per temperature, filled circles, T labels at line ends.
       - Cortes (2025): 20 C, 4 molalities x 6 replicates, all 24 raw points,
         open squares (replicates 1-3 and 4-6 are two sessions; not averaged).
       - Garrity (2026): probe readings 2026-02-05, 5 molalities x 3 readings,
-        all 15 raw points, open triangles. Probe temperature compensation was
-        probably ON (garrity/LABNOTES.md), so plotted as ~25 C.
+        all 15 raw points, open triangles. Taken BEFORE the probe temperature-
+        compensation fix (~2026-03-08, notebook p.4; see the compensation note
+        below), so they are ~25 C equivalents, plotted at ~25 C.
       - McCleskey et al. (2012) model curves at 5, 20, 25 C; solid to
-        m = 0.7 mol/kg (validated ionic strength), dashed above.
-  fig_1bar_mgso4.{png,pdf}  -> 'Picture 110'  MgSO4, Mahboub only (no model:
+        m = 0.7 mol/kg (validated ionic strength), dashed above (extrapolated).
+  fig_1bar_mgso4[_credited].{png,pdf,svg} -> MgSO4, Mahboub only (no model:
       MgSO4 associates, so total-molality MC12 would overestimate sigma).
-  fig_1bar_others.{png,pdf} -> 'Picture 110'  (replaces fig_1bar_mgso4 on the
-      poster; the MgSO4 files stay on disk). Two subpanels, shared y:
+  fig_1bar_others[_credited].{png,pdf,svg} -> 'Picture 110'. Two subpanels,
+      shared y:
       - 'Other single salts': sigma vs molality for MgSO4, NH4Cl, Na2CO3
         (Mahboub, 25 and -10 C) and KCl (Cortes, 20 and 5 C). Solute = colour,
-        warm = filled + solid, cold = open + dashed.
+        warm = filled + solid, cold = open + dashed; each solute+T pair is
+        labelled at its line end.
       - 'Mixtures': sigma vs TOTAL dissolved-salt molality for the Cortes
         NaCl:MgSO4 ratios (20 C), the Garrity 1.5 NaCl + x MgSO4 probe series
-        (room-temperature page only; her 5/10 C pages are excluded because
-        the probe temperature-compensation status is unresolved there), and
-        the Mahboub 1:1:1 NaCl:MgSO4:Na2CO3 mixture (25 and -10 C).
-        The lab's family plots (plot_mixture_families.py) use first-component
-        molality on x, but that is degenerate for the Garrity series (NaCl
-        fixed at 1.5), so this panel uses total molality for every series;
-        both are in the CSV (molality = source first-/per-component value,
-        molality_total = sum over components).
+        (all three notebook pages: ~25 C-equivalent RT page plus the in-situ
+        10 C and 5 C pages), and the Mahboub 1:1:1 NaCl:MgSO4:Na2CO3 mixture
+        (25 and -10 C). The lab's family plots (plot_mixture_families.py) use
+        first-component molality on x, but that is degenerate for the Garrity
+        series (NaCl fixed at 1.5), so this panel uses total molality for
+        every series; both are in the CSV (molality = source first-/per-
+        component value, molality_total = sum over components).
+
+Garrity probe temperature compensation (date-based split; notebook finding
+recorded in coordination/open-questions.md, '2026-10-19 Findings from
+labnotes/'): the notebook records discovering ~2026-03-08 that the probe's
+temperature compensation was ON and turning it OFF in settings. Readings taken
+BEFORE the fix -- the 2026-02-05 pure-NaCl page and the 2026-02-26 RT mixture
+page -- are compensated to ~25 C (the 2/5/26 NaCl readings at a written
+22.4-22.8 C match 25 C literature values: 47.0/86.4 mS/cm at 0.5/1.0 mol/kg vs
+~46.8/85.8 expected at 25 C), and are treated as ~25 C values here. Readings
+taken AFTER the fix -- the 2026-03-17 (10 C) and 2026-03-19 (5 C) mixture
+pages -- are genuine in-situ values and enter at their per-reading thermometer
+temperatures.
 
 Also writes benchtop_1bar_consolidated.csv (the per-(dataset, molality, T)
 aggregates used for the lines, plus the individual Cortes/Garrity points).
@@ -55,7 +74,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -65,7 +83,7 @@ sys.path.insert(0, REPO)
 import make_poster_figures as mp                      # noqa: E402
 from make_poster_figures import (                     # noqa: E402
     FS_AXLAB, FS_TICK, FS_TITLE, FS_LABEL, FS_NOTE, LW, MS, MEW, ELW, PAPER,
-    setup, deg, place_labels)
+    deg, place_labels)
 from sigmaElectricMcCleskey2012 import elecCondMcCleskey2012  # noqa: E402
 
 PPTX = os.path.join(REPO, '2026AGU_Vance_Electrical_rev2.pptx')
@@ -89,6 +107,13 @@ CMAP_EXT = LinearSegmentedColormap.from_list(
 def tcolor(T):
     """Temperature colour over -10..36 C; matches mp.tcolor for 0..36 C."""
     return CMAP_EXT((min(max(T, _TLO), _THI) - _TLO) / (_THI - _TLO))
+
+
+def setup():
+    """Poster style + editable-text vector output (Illustrator)."""
+    mp.setup()
+    plt.rcParams['svg.fonttype'] = 'none'   # SVG keeps <text> elements
+    plt.rcParams['pdf.fonttype'] = 42       # TrueType in PDF (also in mp.setup)
 
 
 # ---------------------------------------------------------------- pptx slots
@@ -191,8 +216,10 @@ def garrity_to_Sm(value, units):
 def load_garrity():
     """Garrity pure-NaCl probe readings (2026-02-05), converted to S/m.
 
-    Probe temperature compensation was probably ON (garrity/LABNOTES.md p.4
-    note), so these are treated as ~25 C values. Her Gamry fits are excluded
+    Taken BEFORE the temperature-compensation fix (~2026-03-08, notebook p.4):
+    compensation was ON, so the readings written at 22.4-22.8 C are
+    compensated to ~25 C (they match 25 C literature values; see the module
+    docstring) and are treated as 25 C here. Her Gamry fits are excluded
     (unresolved cell constant)."""
     d = pd.read_csv(os.path.join(REPO, 'cortes2026', 'garrity',
                                  'garrity_probe_readings.csv'), comment='#')
@@ -200,28 +227,33 @@ def load_garrity():
     d['concentration_molal'] = d.concentration.astype(float)
     d['conductivity_Sm'] = [garrity_to_Sm(v, u)
                             for v, u in zip(d.value, d.reading_units)]
-    d['temperature_C'] = 25.0   # probe-compensated reading
+    d['temperature_C'] = 25.0   # probe-compensated reading (pre-fix page)
     return d[['concentration_molal', 'temperature_C', 'conductivity_Sm',
               'reading']].reset_index(drop=True)
 
 
 def load_garrity_mixture():
-    """Garrity 1.5 NaCl + x MgSO4 probe series, ROOM-TEMPERATURE page only.
+    """Garrity 1.5 NaCl + x MgSO4 probe series, ALL THREE notebook pages.
 
-    Page 3 (2026-02-26, 'RT'); the 5 C and 10 C pages (pp. 5-6) are excluded
-    entirely: the probe temperature-compensation status is unresolved and the
-    correction would be large at those temperatures. The page-3 '1:2' and
-    '2:1' rows are ratio mixtures, not part of the 1.5 + x series. As for the
-    p.1 NaCl readings, compensation was probably ON, so treated as ~25 C."""
+    Date-based temperature-compensation split (fix found ~2026-03-08,
+    notebook p.4; coordination/open-questions.md '2026-10-19 Findings from
+    labnotes/'):
+      - p.3 (2026-02-26, 'RT'): BEFORE the fix, compensation ON -> readings
+        are ~25 C equivalents; temperature_C = 25.0.
+      - p.5 (2026-03-17, 10 C bath) and p.6 (2026-03-19, 5 C bath): AFTER the
+        fix -> genuine in-situ values at the per-reading thermometer T_C
+        written on the pages.
+    The '1:2' and '2:1' rows on each page are ratio mixtures, not part of the
+    1.5 + x series, and are excluded."""
     d = pd.read_csv(os.path.join(REPO, 'cortes2026', 'garrity',
                                  'garrity_probe_readings.csv'), comment='#')
-    d = d[(d.solute == 'NaCl:MgSO4') & (d.page == 3)
+    d = d[(d.solute == 'NaCl:MgSO4')
           & d.concentration.str.startswith('1.5:')].copy()
     d['m_MgSO4'] = d.concentration.str.split(':').str[1].astype(float)
     d['conductivity_Sm'] = [garrity_to_Sm(v, u)
                             for v, u in zip(d.value, d.reading_units)]
-    d['temperature_C'] = 25.0   # probe-compensated reading
-    return d[['m_MgSO4', 'temperature_C', 'conductivity_Sm',
+    d['temperature_C'] = np.where(d.page == 3, 25.0, d.T_C.astype(float))
+    return d[['page', 'm_MgSO4', 'temperature_C', 'conductivity_Sm',
               'reading']].reset_index(drop=True)
 
 
@@ -234,7 +266,9 @@ def consolidate():
     holds the mixture system label for mixtures; 'molality' keeps the source
     convention (single-salt, first-component or per-component molality) and
     'molality_total' sums over components (equal to 'molality' for single
-    salts)."""
+    salts). Garrity-mixture aggregates are per (notebook page, x): T_C is
+    25.0 on the probe-compensated RT page and the mean of the per-reading
+    thermometer values on the in-situ 10 C / 5 C pages."""
     rows = []
 
     def add(dataset, solute, m, T, sigma, n, lo, hi, m_total=None):
@@ -264,11 +298,10 @@ def consolidate():
     for _, r in load_garrity().iterrows():
         add('Garrity2026', 'NaCl', r.concentration_molal, r.temperature_C,
             r.conductivity_Sm, 1, r.conductivity_Sm, r.conductivity_Sm)
-    for (x, T), g in load_garrity_mixture().groupby(['m_MgSO4',
-                                                     'temperature_C']):
+    for (page, x), g in load_garrity_mixture().groupby(['page', 'm_MgSO4']):
         s = g.conductivity_Sm
-        add('Garrity2026', GARRITY_MIX, 1.5, T, s.mean(), len(s), s.min(),
-            s.max(), m_total=1.5 + x)
+        add('Garrity2026', GARRITY_MIX, 1.5, g.temperature_C.mean(), s.mean(),
+            len(s), s.min(), s.max(), m_total=1.5 + x)
     return pd.DataFrame(rows, columns=['dataset', 'solute', 'molality', 'T_C',
                                        'sigma_Sm', 'n_readings', 'sigma_min',
                                        'sigma_max', 'molality_total'])
@@ -304,7 +337,7 @@ def _mahboub_lines(ax, agg, solute, label_nd=0):
     return items
 
 
-def fig_nacl(agg, size_in):
+def fig_nacl(agg, size_in, credited=False):
     fig, ax = plt.subplots(figsize=size_in)
 
     # McCleskey et al. (2012) model, under the data: solid in the validated
@@ -342,24 +375,47 @@ def fig_nacl(agg, size_in):
     fig.subplots_adjust(left=0.105, right=0.865, top=0.965, bottom=0.16)
     place_labels(ax, items, fs=FS_LABEL - 2)
 
-    grey = '#444444'
-    handles = [
-        Line2D([], [], ls='-', lw=LW, color=grey, marker='o', ms=MS - 1.5,
-               mfc=grey, mec=PAPER, mew=1.6, label='Mahboub et al. (2026)'),
-        Line2D([], [], ls='none', marker='s', ms=MS - 1.5, mfc='none',
-               mec=grey, mew=MEW, label='Cortes (2025), 20°C'),
-        Line2D([], [], ls='none', marker='^', ms=MS - 0.5, mfc='none',
-               mec=grey, mew=MEW, label='Garrity (2026), ≈25°C'),
-        Line2D([], [], ls='--', lw=1.6, color=grey, dashes=(5, 3),
-               label='McCleskey et al. (2012) model\n(dashed: beyond validity)'),
-    ]
-    ax.legend(handles=handles, loc='upper left', fontsize=FS_NOTE - 2,
-              frameon=False, borderaxespad=0.4, handlelength=2.2,
-              labelspacing=0.45)
+    # Direct labels instead of a legend box (no legend anywhere). At this
+    # print size 13 pt of text is about 0.8 S/m tall and a character is about
+    # 0.04 mol/kg wide, so clearances below are >= one text height.
+    # Cortes 20 C squares: label below-right of the last (1.5 mol/kg) cluster,
+    # in the open wedge between the 20 C and 5 C Mahboub lines.
+    co_end = co[co.molality == co.molality.max()]
+    ax.annotate('20°C', (co_end.molality.iloc[0], co_end.sigma_Sm.min()),
+                xytext=(14, -18), textcoords='offset points', ha='left',
+                va='top', color=tcolor(20), fontsize=FS_NOTE - 2,
+                fontweight='bold', zorder=4)
+    # Garrity ~25 C triangles: label just right of the last (2.0 mol/kg)
+    # triangle, in the gap between the 25 C and 20 C Mahboub lines.
+    ga_end = ga[ga.molality == ga.molality.max()]
+    ax.annotate('≈25°C', (ga_end.molality.iloc[0],
+                                    ga_end.sigma_Sm.min()),
+                xytext=(10, -6), textcoords='offset points', ha='left',
+                va='center', color=tcolor(25), fontsize=FS_NOTE - 2,
+                fontweight='bold', zorder=4)
+    # McCleskey model: once, small grey italic by the 25 C dashed (extra-
+    # polated) climb at top centre, clear of the data lines.
+    ax.text(0.86, 0.945 * ytop,
+            'McCleskey et al. (2012) model\n(dashed: extrapolated)',
+            color='#777777', fontsize=FS_NOTE - 3, style='italic',
+            ha='left', va='top', zorder=4)
+    if credited:
+        # Names go in a stacked attribution block in the empty lower right
+        # (between the -10 C Mahboub line and the x axis): the marker
+        # clusters themselves have no room for long labels. Right-aligned at
+        # x = 2.59; the Mahboub line is short enough to clear the -10 C curve.
+        for y_frac, txt, col in (
+                (0.200, 'Mahboub et al. (2026)', tcolor(-10)),
+                (0.145, 'Cortes (2025): open squares, 20°C', tcolor(20)),
+                (0.070, 'Garrity (2026): open triangles\n'
+                        '≈25°C (probe-compensated)', tcolor(25))):
+            ax.text(0.96 * 2.7, y_frac * ytop, txt, color=col,
+                    fontsize=FS_NOTE - 3, fontweight='bold', ha='right',
+                    va='center', zorder=4)
     return fig
 
 
-def fig_mgso4(agg, size_in):
+def fig_mgso4(agg, size_in, credited=False):
     fig, ax = plt.subplots(figsize=size_in)
     items = _mahboub_lines(ax, agg, 'MgSO4')
     ax.set_xlim(0, 1.8)
@@ -370,12 +426,10 @@ def fig_mgso4(agg, size_in):
     ax.set_axisbelow(True)
     fig.subplots_adjust(left=0.115, right=0.86, top=0.96, bottom=0.17)
     place_labels(ax, items, fs=FS_LABEL - 2)
-    grey = '#444444'
-    handles = [Line2D([], [], ls='-', lw=LW, color=grey, marker='o',
-                      ms=MS - 1.5, mfc=grey, mec=PAPER, mew=1.6,
-                      label='Mahboub et al. (2026)')]
-    ax.legend(handles=handles, loc='upper left', fontsize=FS_NOTE - 2,
-              frameon=False, borderaxespad=0.4)
+    if credited:
+        ax.text(0.03, 0.96, 'Mahboub et al. (2026)', transform=ax.transAxes,
+                ha='left', va='top', color='#444444', fontsize=FS_NOTE - 2,
+                style='italic')
     return fig
 
 
@@ -383,7 +437,8 @@ def fig_mgso4(agg, size_in):
 # each other AND from the temperature colormap of the NaCl/MgSO4 figures
 # (no blues/cyans/yellows/reds on the single-salt panel; matplotlib tab
 # colours). Temperature on this figure is carried by marker fill + line
-# style instead: warm = filled + solid, cold = open + dashed.
+# style instead: warm = filled + solid, cold = open + dashed; every line
+# carries a direct solute+T label, so no legend is needed.
 SALT_COLORS = {'KCl': '#2ca02c',      # tab:green
                'NH4Cl': '#9467bd',    # tab:purple
                'Na2CO3': '#e377c2',   # tab:pink
@@ -409,77 +464,125 @@ def _series(ax, g, xcol, col, warm, lw, ms, marker='o'):
                 capsize=0, elinewidth=ELW, zorder=3)
 
 
-def fig_others(agg, size_in):
-    """Two subpanels at slot print size: other single salts | mixtures."""
+def _end_label(ax, g, xcol, text, col, dx=0.035, dy=0.0, ha='left',
+               va='center', fs=None):
+    """Direct label at the high-x end of series g, nudged by (dx, dy) data
+    units. Every line is labelled, so filled/open needs no key."""
+    g = g.sort_values(xcol)
+    ax.text(g[xcol].iloc[-1] + dx, g.sigma_Sm.iloc[-1] + dy, text, color=col,
+            fontsize=fs if fs is not None else FS_NOTE - 3, fontweight='bold',
+            ha=ha, va=va, zorder=4)
+
+
+def fig_others(agg, size_in, credited=False):
+    """Two subpanels at slot print size: other single salts | mixtures.
+    All series are direct-labelled; there is no legend and no key stack."""
     fig, (axL, axR) = plt.subplots(1, 2, figsize=size_in, sharey=True)
     lw, ms = LW - 0.8, MS - 3.0
     grey = '#444444'
 
-    # ---- left: other single salts, warm + coldest-available isotherms
+    # ---- left: other single salts, warm + coldest-available isotherms,
+    # each line labelled '<solute> <T>' at its line end in the solute colour.
+    # (dx, dy, ha, va) per (solute, T), tuned visually against the data; at
+    # this print size 13 pt of text is ~1 S/m tall and ~0.05 mol/kg per char.
+    off = {('MgSO4', 25): (0.33, 0.76, 'right', 'center'),
+           ('MgSO4', -10): (-0.02, 0.65, 'right', 'bottom'),
+           ('NH4Cl', 25): (-0.17, 0.2, 'right', 'center'),
+           ('NH4Cl', -10): (-0.17, 1.17, 'center', 'center'),
+           ('Na2CO3', 25): (-0.49, 2.0, 'left', 'center'),
+           ('Na2CO3', -10): (-0.12, -1.26, 'left', 'center'),
+           ('KCl', 20): (0.045, 0.45, 'left', 'center'),
+           ('KCl', 5): (0.07, -0.04, 'left', 'center')}
     for solute, (Tw, Tc) in (('MgSO4', (25, -10)), ('NH4Cl', (25, -10)),
                              ('Na2CO3', (25, -10)), ('KCl', (20, 5))):
         col = SALT_COLORS[solute]
         sub = agg[agg.solute == solute]
         for T, warm in ((Tw, True), (Tc, False)):
-            _series(axL, sub[sub.T_C == T], 'molality', col, warm, lw, ms)
+            g = sub[sub.T_C == T]
+            _series(axL, g, 'molality', col, warm, lw, ms)
+            dx, dy, ha, va = off[(solute, T)]
+            _end_label(axL, g, 'molality', f'{SALT_TEX[solute]} {deg(T, 0)}',
+                       col, dx=dx, dy=dy, ha=ha, va=va)
     axL.set_xlim(0, 2.0)
     axL.set_xticks([0, 0.5, 1.0, 1.5])   # no 2.0: keeps the panel gap clear
     axL.set_xlabel('Molality (mol/kg)')
     axL.set_ylabel(r'Conductivity $\sigma$ (S/m)')
-    handles = [Line2D([], [], ls='-', lw=lw, color=SALT_COLORS[s], marker='o',
-                      ms=ms, mfc=SALT_COLORS[s], mec=PAPER, mew=1.4,
-                      label=f'{SALT_TEX[s]}  {deg(tw, 0)} / {deg(tc, 0)}')
-               for s, tw, tc in (('KCl', 20, 5), ('NH4Cl', 25, -10),
-                                 ('Na2CO3', 25, -10), ('MgSO4', 25, -10))]
-    handles += [
-        Line2D([], [], ls='-', lw=lw, color=grey, marker='o', ms=ms, mfc=grey,
-               mec=PAPER, mew=1.4, label='filled, solid: warm'),
-        Line2D([], [], ls='--', lw=lw, color=grey, dashes=(5, 3), marker='o',
-               ms=ms, mfc='none', mec=grey, mew=MEW - 0.4,
-               label='open, dashed: cold')]
-    axL.legend(handles=handles, loc='upper left', fontsize=FS_NOTE - 3,
-               frameon=False, borderaxespad=0.25, handlelength=1.9,
-               labelspacing=0.32, handletextpad=0.5)
+    if credited:
+        axL.text(0.03, 0.875, 'KCl: Cortes (2025)\nothers: Mahboub et al. (2026)',
+                 transform=axL.transAxes, ha='left', va='top', color=grey,
+                 fontsize=FS_NOTE - 5, style='italic')
 
-    # ---- right: mixtures vs total dissolved-salt molality
+    # ---- right: mixtures vs total dissolved-salt molality. Direct labels
+    # only; placements are absolute data coordinates chosen against the
+    # series endpoints (see the endpoint printout in tests / git history):
+    # blue 1:1 ends (3.0, 9.76), 1:2 point (2.25, 7.74), 2:1 point
+    # (2.25, 11.39); Garrity RT ends (2.5, 13.31) peaking 13.62, 10 C ends
+    # (2.5, 9.01) peaking 9.71, 5 C ends (2.5, 7.77); Mahboub 1:1:1 ends
+    # (2.1, 6.47) and (2.1, 3.09). 13 pt of text is ~1 S/m tall here.
     co = agg[(agg.dataset == 'Cortes2025') & (agg.T_C == 20)
              & agg.solute.str.startswith('NaCl:MgSO4_')]
     c_col = MIX_COLORS['cortes']
     _series(axR, co[co.solute == 'NaCl:MgSO4_1:1'], 'molality_total',
             c_col, True, lw, ms)
-    for ratio, dx, dy in (('1:1', -0.02, -1.15), ('1:2', 0.07, -0.9),
-                          ('2:1', 0.07, 0.55)):
+
+    def rtext(x, y, text, col, ha='left', va='center', fs=None, style=None):
+        axR.text(x, y, text, color=col, fontsize=fs or FS_NOTE - 3,
+                 fontweight='bold' if style is None else 'normal', ha=ha,
+                 va=va, style=style, zorder=4)
+
+    for ratio, x, y, ha, va in (('1:1', 3.05, 9.76, 'left', 'center'),
+                                ('1:2', 2.25, 7.25, 'center', 'top'),
+                                ('2:1', 2.17, 11.39, 'right', 'center')):
         r = co[co.solute == f'NaCl:MgSO4_{ratio}'].sort_values('molality_total')
         if ratio != '1:1':
             axR.plot(r.molality_total, r.sigma_Sm, 'o', ms=ms, mfc=c_col,
                      mec=PAPER, mew=1.4, zorder=3)
-        axR.text(r.molality_total.iloc[-1] + dx, r.sigma_Sm.iloc[-1] + dy,
-                 ratio, color=c_col, fontsize=FS_NOTE - 3, fontweight='bold',
-                 va='center', zorder=4)
+        rtext(x, y, ratio, c_col, ha=ha, va=va)
+    # System label for the ratio family: stacked in the open band between
+    # the 1:1 line end and the Garrity RT line.
+    blue_label = ('NaCl:MgSO$_4$\n20°C\n(Cortes 2025)' if credited
+                  else 'NaCl:MgSO$_4$\n20°C')
+    rtext(2.7 if credited else 2.78, 11.6, blue_label, c_col, ha='center',
+          fs=FS_NOTE - 4 if credited else FS_NOTE - 3)
 
+    # Garrity 1.5 NaCl + x MgSO4: probe-compensated ~25 C RT page (filled,
+    # solid) plus the in-situ 10 C and 5 C pages (open, dashed), all in the
+    # same system colour; each line gets its T at the line end.
+    g_col = MIX_COLORS['garrity']
     ga = agg[agg.solute == GARRITY_MIX]
-    _series(axR, ga, 'molality_total', MIX_COLORS['garrity'], True, lw, ms,
-            marker='^')
+    g_rt = ga[ga.T_C > 20]
+    g_10 = ga[(ga.T_C > 8) & (ga.T_C < 12)]
+    g_5 = ga[ga.T_C < 8]
+    _series(axR, g_rt, 'molality_total', g_col, True, lw, ms, marker='^')
+    _series(axR, g_10, 'molality_total', g_col, False, lw, ms, marker='^')
+    _series(axR, g_5, 'molality_total', g_col, False, lw, ms, marker='^')
+    rtext(2.58, 13.4, '≈25°C', g_col)
+    rtext(2.58, 8.75, '10°C', g_col)
+    rtext(2.62, 7.45, '5°C', g_col)
+    # System label above the RT line (plenty of headroom: RT peaks at 13.62).
+    rtext(1.65, 14.3, '1.5 NaCl + $x$ MgSO$_4$'
+          + (' (Garrity 2026)' if credited else ''), g_col, ha='center',
+          va='bottom', fs=FS_NOTE - 4 if credited else None)
+    if credited:
+        # Compensation caveat for the ~25 C (pre-fix) Garrity series, in the
+        # empty bottom band left of the panel title, below the red dashed run.
+        rtext(0.38, 0.55, '(≈25°C: probe-compensated)', g_col,
+              fs=FS_NOTE - 5, style='italic')
 
+    m_col = MIX_COLORS['mahboub']
     ma = agg[agg.solute == MAHBOUB_MIX]
     for T, warm in ((25, True), (-10, False)):
-        _series(axR, ma[ma.T_C == T], 'molality_total', MIX_COLORS['mahboub'],
-                warm, lw, ms, marker='s')
+        _series(axR, ma[ma.T_C == T], 'molality_total', m_col, warm, lw, ms,
+                marker='s')
+    rtext(2.1, 5.9, '25°C', m_col, ha='center', va='top')
+    rtext(2.2, 3.09, '−10°C', m_col)
+    rtext(0.12, 10.2, '1:1:1 (+Na$_2$CO$_3$)'
+          + ('\n(Mahboub 2026)' if credited else ''), m_col,
+          fs=FS_NOTE - 4 if credited else None)
 
     axR.set_xlim(0, 3.3)
     axR.set_xticks([0, 1, 2, 3])
     axR.set_xlabel('Total molality (mol/kg)')
-    # Key as a colour-coded text stack in the empty top band (a legend box
-    # with marker handles would collide with the Garrity points).
-    key = [('NaCl:MgSO$_4$ ratios (Cortes, 20°C)', c_col, 0.0),
-           ('1.5 NaCl + $x$ MgSO$_4$ (Garrity, ≈25°C)',
-            MIX_COLORS['garrity'], 0.0),
-           ('NaCl:MgSO$_4$:Na$_2$CO$_3$ 1:1:1', MIX_COLORS['mahboub'], 0.0),
-           ('(Mahboub, 25 / -10°C)', MIX_COLORS['mahboub'], 0.04)]
-    for i, (text, col, indent) in enumerate(key):
-        axR.text(0.012 + indent, 0.978 - 0.068 * i, text, color=col,
-                 transform=axR.transAxes, ha='left', va='top',
-                 fontsize=FS_NOTE - 3)
 
     ymax = max(agg[agg.solute.isin(SALT_COLORS)].sigma_max.max(),
                co.sigma_Sm.max(), ga.sigma_max.max(), ma.sigma_max.max())
@@ -496,10 +599,11 @@ def fig_others(agg, size_in):
 
 
 def save(fig, name):
-    for ext in ('png', 'pdf'):
+    for ext in ('png', 'pdf', 'svg'):
         path = os.path.join(HERE, f'{name}.{ext}')
         fig.savefig(path, dpi=300)
         print('wrote', path)
+    plt.close(fig)
 
 
 def main():
@@ -509,9 +613,10 @@ def main():
     agg.to_csv(os.path.join(HERE, 'benchtop_1bar_consolidated.csv'), index=False)
     print('wrote', os.path.join(HERE, 'benchtop_1bar_consolidated.csv'),
           f'({len(agg)} rows)')
-    save(fig_nacl(agg, sizes['NaCl']), 'fig_1bar_nacl')
-    save(fig_mgso4(agg, sizes['MgSO4']), 'fig_1bar_mgso4')
-    save(fig_others(agg, sizes['Others']), 'fig_1bar_others')
+    for credited, suffix in ((False, ''), (True, '_credited')):
+        save(fig_nacl(agg, sizes['NaCl'], credited), f'fig_1bar_nacl{suffix}')
+        save(fig_mgso4(agg, sizes['MgSO4'], credited), f'fig_1bar_mgso4{suffix}')
+        save(fig_others(agg, sizes['Others'], credited), f'fig_1bar_others{suffix}')
 
 
 if __name__ == '__main__':
