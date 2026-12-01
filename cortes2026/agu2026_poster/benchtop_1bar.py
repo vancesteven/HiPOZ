@@ -2,32 +2,47 @@
 """
 AGU 2026 poster: consolidated 1-bar conductivity vs concentration figures.
 
-Three figures, each built at the EXACT print size of the poster slot it fills
-(read from 2026AGU_Vance_Electrical_rev2.pptx with python-pptx), so every font
-size in points is the size on the poster. Each is written in TWO variants:
-without data-taker names (fig_1bar_<x>.*, these go on the poster; the names
-are credited in the poster's own text box) and with names
-(fig_1bar_<x>_credited.*). Output formats: png (300 dpi), pdf and svg, both
-vector formats with EDITABLE TEXT (svg.fonttype='none', pdf.fonttype=42) for
-Illustrator. No legend boxes anywhere: every series carries a direct label in
-its own colour.
+This module docstring is the canonical, self-contained record of the 1-bar
+benchtop consolidation: every dataset, calibration, exclusion, flag, unit
+convention and model choice behind the figures and CSVs is documented here.
 
-  fig_1bar_nacl[_credited].{png,pdf,svg} -> 'Picture 111'  NaCl:
+FIGURES
+=======
+Four figures, each built at the EXACT print size of the poster slot it fills
+(read from 2026AGU_Vance_Electrical_rev2.pptx with python-pptx; hard-coded
+fallback sizes if the pptx is absent), so every font size in points is the
+size on the poster. Each is written in TWO variants: without data-taker names
+(fig_1bar_<x>.*, these go on the poster; the names are credited in the
+poster's own text box) and with names (fig_1bar_<x>_credited.*). Output
+formats: png (300 dpi), pdf and svg, both vector formats with EDITABLE TEXT
+(svg.fonttype='none', pdf.fonttype=42) for Illustrator. No legend boxes
+anywhere: every series carries a direct label in its own colour.
+
+  fig_1bar_nacl[_credited].{png,pdf,svg} -> ON the poster, 'Picture 111'.
+      NaCl sigma vs molality:
       - Mahboub et al. (2026): 6 molalities x 7 temperatures (-10..25 C),
         mean of 3 replicates per point, error bars = replicate range,
         a line per temperature, filled circles, T labels at line ends.
       - Cortes (2025): 20 C, 4 molalities x 6 replicates, all 24 raw points,
         open squares (replicates 1-3 and 4-6 are two sessions; not averaged).
-      - Garrity (2026): probe readings 2026-02-05, 5 molalities x 3 readings,
+      - Garrity (2026) probe: readings 2026-02-05, 5 molalities x 3 readings,
         all 15 raw points, open triangles. Taken BEFORE the probe temperature-
-        compensation fix (~2026-03-08, notebook p.4; see the compensation note
-        below), so they are ~25 C equivalents, plotted at ~25 C.
+        compensation fix (see DATASETS), so they are ~25 C equivalents,
+        plotted at ~25 C.
+      - Garrity (2026) Gamry: 2026-02-19 impedance triplets, 5 molalities,
+        open diamonds at the triplet mean (error bars = triplet range,
+        smaller than the markers), at the in-situ Gamry ~22.7 C, sigma from
+        the APPROVED cell constant K = 101.4 m^-1 (see DATASETS). The
+        flagged 2.0 mol/kg point is drawn half-tone with a 'prep?' tag
+        (see EXCLUSIONS AND FLAGS).
       - McCleskey et al. (2012) model curves at 5, 20, 25 C; solid to
         m = 0.7 mol/kg (validated ionic strength), dashed above (extrapolated).
-  fig_1bar_mgso4[_credited].{png,pdf,svg} -> MgSO4, Mahboub only (no model:
-      MgSO4 associates, so total-molality MC12 would overestimate sigma).
-  fig_1bar_others[_credited].{png,pdf,svg} -> 'Picture 110'. Two subpanels,
-      shared y:
+  fig_1bar_mgso4[_credited].{png,pdf,svg} -> NOT placed on the poster (its
+      'Picture 110' slot is filled by fig_1bar_others; kept available).
+      MgSO4, Mahboub only (no model curve: MgSO4 associates, so
+      total-molality MC12 would overestimate sigma).
+  fig_1bar_others[_credited].{png,pdf,svg} -> ON the poster, 'Picture 110'.
+      Two subpanels, shared y:
       - 'Other single salts': sigma vs molality for MgSO4, NH4Cl, Na2CO3
         (Mahboub, 25 and -10 C) and KCl (Cortes, 20 and 5 C). Solute = colour,
         warm = filled + solid, cold = open + dashed; each solute+T pair is
@@ -36,38 +51,153 @@ its own colour.
         NaCl:MgSO4 ratios (20 C), the Garrity 1.5 NaCl + x MgSO4 probe series
         (all three notebook pages: ~25 C-equivalent RT page plus the in-situ
         10 C and 5 C pages), and the Mahboub 1:1:1 NaCl:MgSO4:Na2CO3 mixture
-        (25 and -10 C). The lab's family plots (plot_mixture_families.py) use
-        first-component molality on x, but that is degenerate for the Garrity
-        series (NaCl fixed at 1.5), so this panel uses total molality for
-        every series; both are in the CSV (molality = source first-/per-
-        component value, molality_total = sum over components).
+        (25 and -10 C). See MIXTURE MOLALITY CONVENTION.
+  fig_1bar_mc12dev[_credited].{png,pdf,svg} -> AWAITS PLACEMENT (same slot
+      size as fig_1bar_others, 'Picture 110', so it fits either slot).
+      Percent deviation 100*(sigma_measured/sigma_MC12 - 1) vs molality, two
+      subpanels: NaCl + KCl (Mahboub isotherms, Cortes squares, Garrity probe
+      triangles, Garrity Gamry diamonds) against the directly computed (fully
+      dissociated) MC12 model, and the associating Mahboub salts (MgSO4,
+      NH4Cl, Na2CO3 at 25 / -10 C) against the WATEQ4F-speciation MC12 values
+      of mahboub2026/mahboub_mc12_deviations.csv. Zero line, +-2% band
+      (MC12's stated accuracy), grey shading beyond the validated ionic
+      strength (m > 0.7 mol/kg, 1:1 salts).
 
-  fig_1bar_mc12dev[_credited].{png,pdf,svg} -> same slot size as
-      fig_1bar_others ('Picture 110', fits either slot). Percent deviation
-      100*(sigma_measured/sigma_MC12 - 1) vs molality, two subpanels:
-      NaCl + KCl against the directly computed (fully dissociated) MC12
-      model, and the associating Mahboub salts (MgSO4, NH4Cl, Na2CO3 at
-      25 / -10 C) against the WATEQ4F-speciation MC12 values of
-      mahboub2026/mahboub_mc12_deviations.csv. Zero line, +-2% band (MC12's
-      stated accuracy), grey shading beyond the validated ionic strength
-      (m > 0.7 mol/kg, 1:1 salts). Also writes benchtop_1bar_mc12dev.csv
-      (the plotted deviations; MC12DEV_COLS).
+DATASETS (who, instrument, when, calibration)
+=============================================
+* Mahboub et al. (2026) -- benchtop probe (Thermo Scientific Orion Star A329
+  conductivity meter), calibrated against Fisher KCl conductivity standards,
+  temperature compensation OFF throughout, so every reading is an in-situ
+  value at the stated bath temperature. Single salts NaCl, MgSO4, NH4Cl,
+  Na2CO3 and the 1:1:1 NaCl:MgSO4:Na2CO3 mixture, 3 replicates per
+  (molality, T), T = -10..25 C.
+* Cortes (2025) -- benchtop probe calibrated with the 15 mS/cm and 80 mS/cm
+  conductivity standards. NaCl at 20 C was measured in TWO sessions
+  (replicates 1-3 and 4-6) that disagree by 2.5-5%; both are plotted as-is
+  (raw points, not averaged), so the session spread stays visible. Also KCl
+  (5/10/20 C) and the NaCl:MgSO4 ratio mixtures (1:1, 1:2, 2:1).
+* Garrity (2026) probe -- benchtop meter, with a temperature-compensation
+  TIMELINE (notebook p.4; coordination/open-questions.md, '2026-10-19
+  Findings from labnotes/'): compensation was ON until she found and fixed
+  the setting ~2026-03-08. Readings BEFORE the fix -- the 2026-02-05
+  pure-NaCl page and the 2026-02-26 RT mixture page -- are therefore
+  compensated to ~25 C and are treated as ~25 C equivalents here (confirmed
+  against 25 C literature: the 2/5 NaCl readings written at 22.4-22.8 C give
+  47.0/86.4 mS/cm at 0.5/1.0 mol/kg vs ~46.8/85.8 expected at 25 C).
+  Readings AFTER the fix -- the 2026-03-17 (10 C) and 2026-03-19 (5 C)
+  mixture pages -- are genuine in-situ values and enter at their per-reading
+  thermometer temperatures.
+* Garrity (2026) Gamry -- 2026-02-19 impedance sweeps in the HiPOZ cell at
+  ambient pressure (data/RoseData/Conductivity), CPE circuit fits over
+  10-100 kHz (cortes2026/garrity/fit_rosedata.py). NaCl triplets at
+  0.5/0.75/1.0/1.5/2.0 mol/kg at the in-situ Gamry temperature
+  (295.81-295.90 K = ~22.7 C; no probe, no compensation question).
+  sigma = K_cell / Z with K_cell = 101.4 m^-1 from her 15 mS/cm KCl
+  standard: the two standards of that run imply cell constants 3% apart
+  (101.4 vs 98.4 m^-1), and cortes2026/garrity/K_resolution.md adjudicates
+  for the 15 mS value on four independent lines (approved by Steve
+  2026-12-01); the 2764 uS-based K = 98.4 is discarded there as a Feb 19
+  carryover artifact. Residual sigma uncertainty ~1% beyond the fits.
 
-Garrity probe temperature compensation (date-based split; notebook finding
-recorded in coordination/open-questions.md, '2026-10-19 Findings from
-labnotes/'): the notebook records discovering ~2026-03-08 that the probe's
-temperature compensation was ON and turning it OFF in settings. Readings taken
-BEFORE the fix -- the 2026-02-05 pure-NaCl page and the 2026-02-26 RT mixture
-page -- are compensated to ~25 C (the 2/5/26 NaCl readings at a written
-22.4-22.8 C match 25 C literature values: 47.0/86.4 mS/cm at 0.5/1.0 mol/kg vs
-~46.8/85.8 expected at 25 C), and are treated as ~25 C values here. Readings
-taken AFTER the fix -- the 2026-03-17 (10 C) and 2026-03-19 (5 C) mixture
-pages -- are genuine in-situ values and enter at their per-reading thermometer
-temperatures.
+EXCLUSIONS AND FLAGS
+====================
+* Mahboub 0.0249 mol/kg MgSO4 at -10 C: frozen (below the eutectic; the
+  meter reads 0). Not a liquid conductivity; dropped everywhere.
+* Garrity Gamry 'Default' triplet (2026-02-19): content unidentified (not in
+  her notebook); excluded.
+* Garrity Gamry 2.0 mol/kg: INCLUDED but flagged ('flagged' = True in both
+  CSVs; drawn half-tone with a small 'prep?' tag on the figures). It reads
+  -3.6% below her own 0.5-1.5 mol/kg molar-conductivity trend under ANY
+  cell constant, while her probe agrees with the Gamry at 2.0 as well as at
+  every other molality -- so the instrument measured the beaker correctly
+  and the solution preparation is the suspect (K_resolution.md, 'The
+  2 mol/kg oddity').
+* Garrity probe '1:2' and '2:1' rows (mixture pages): ratio mixtures, not
+  part of the 1.5 NaCl + x MgSO4 series; excluded from that series.
+* Error bars throughout are the REPLICATE RANGE (min..max of the 3
+  readings), not a standard deviation; raw single readings (Cortes NaCl/KCl,
+  Garrity probe NaCl) carry no bars.
 
-Also writes benchtop_1bar_consolidated.csv (the per-(dataset, molality, T)
-aggregates used for the lines, plus the individual Cortes/Garrity points).
+UNIT CONVERSIONS
+================
+Probe readings are converted as mS/cm / 10 -> S/m and uS/cm / 10000 -> S/m
+(garrity_to_Sm; the Mahboub and Cortes CSVs are already in S/m). Gamry:
+sigma (S/m) = K_cell (m^-1) / Z (Ohm), already applied in
+rosedata_20260219_fits.csv (sigma_Sm_K15mS column). Molalities are mol/kg
+(solutes labelled 'M' in Garrity's notebook are molal: the lab prepares only
+molal solutions; Steve, 2026-11-07).
 
+McCLESKEY MODEL USAGE
+=====================
+* MC12 = McCleskey et al. (2012), via sigmaElectricMcCleskey2012.
+  elecCondMcCleskey2012. For NaCl and KCl it is computed DIRECTLY here with
+  fully dissociated ions (exact for these salts: WATEQ4F speciation leaves
+  both fully dissociated) -- the fig_nacl model curves and the left
+  fig_mc12dev panel (mc12_source = 'direct').
+* Associating salts (MgSO4, NH4Cl, Na2CO3): total-molality MC12 would be
+  wrong, so the right fig_mc12dev panel uses the WATEQ4F-speciation model
+  values (shared effective ionic strength, model_corrected_Sm) of
+  mahboub2026/mahboub_mc12_deviations.csv, built by
+  mahboub2026/mahboub_mc12_deviations.py with Reaktoro (mc12_source =
+  'mahboub_csv').
+* Validity: effective ionic strength <= 0.7 mol/kg (= molality for the 1:1
+  salts), 0-95 C. Drawn as: solid-to-dashed transition at m = 0.7 on the
+  fig_nacl model curves; grey background shading for m > 0.7 on the left
+  fig_mc12dev panel; a text note on the right panel (there the limit is
+  solute-dependent in m -- I_eff up to 3-4x m -- and -10 C is below the
+  valid T range entirely).
+* MC11 = McCleskey (2011) Table 3 NaCl sigma(m, T): NOT used in this script.
+  It arbitrates the Garrity Gamry cell constant in K_resolution.md (via
+  vessel_1bar_check.sigma_prior_nacl), which is where the K = 101.4 m^-1
+  used here comes from.
+
+MIXTURE MOLALITY CONVENTION
+===========================
+The lab's family plots (plot_mixture_families.py) put FIRST-COMPONENT
+molality on x. That is degenerate for the Garrity 1.5 NaCl + x MgSO4 series
+(NaCl fixed at 1.5 mol/kg for every x), so the Mixtures panel of
+fig_1bar_others deviates deliberately and uses TOTAL dissolved-salt molality
+for every mixture series. Both conventions are in the consolidated CSV:
+'molality' keeps the source convention (single-salt, first-component or
+per-component value; the Mahboub mixture is 1:1:1 by molality, so its
+'molality' is per-component and molality_total = 3x) and 'molality_total'
+sums over components (equal to 'molality' for single salts).
+
+OUTPUTS
+=======
+* benchtop_1bar_consolidated.csv -- every plotted sigma point: per-(dataset,
+  solute, molality, T) aggregates (mean, n_readings, replicate min/max) for
+  Mahboub, the Garrity mixture pages and the Garrity Gamry triplets
+  (dataset = 'garrity_gamry'), raw single readings (n_readings = 1) for
+  Cortes and Garrity probe NaCl; 'flagged' column (True only for the
+  Garrity Gamry 2.0 mol/kg aggregate).
+* benchtop_1bar_mc12dev.csv -- the plotted MC12 deviations (MC12DEV_COLS,
+  including 'flagged'), one row per point of fig_1bar_mc12dev.
+* Figures, two variants each, as above. On the poster: fig_1bar_others.png
+  -> 'Picture 110' and fig_1bar_nacl.png -> 'Picture 111' (swapped in with
+  swap_poster_images.py). fig_1bar_mc12dev awaits placement;
+  fig_1bar_mgso4 was superseded on the poster by fig_1bar_others.
+
+PROVENANCE (one line per source file)
+=====================================
+* mahboub2026/Mahboub2026BenchtopData.csv -- Mahboub benchtop readings
+  (Orion Star A329; provenance header in the file).
+* mahboub2026/mahboub_mc12_deviations.csv -- per-replicate speciated-MC12
+  deviations, built by mahboub2026/mahboub_mc12_deviations.py (Reaktoro,
+  WATEQ4F).
+* cortes2026/Cortes2026BenchtopData.csv -- Cortes benchtop probe readings
+  (NaCl, KCl, NaCl:MgSO4 ratio mixtures).
+* cortes2026/garrity/garrity_probe_readings.csv -- Garrity notebook probe
+  readings, transcribed 2026-11-08 from labnotes/ photos (LABNOTES.md).
+* cortes2026/garrity/rosedata_20260219_fits.csv -- CPE fits of her
+  2026-02-19 Gamry sweeps, by cortes2026/garrity/fit_rosedata.py.
+* cortes2026/garrity/K_resolution.md (+ K_resolution.csv) -- cell-constant
+  adjudication: K = 101.4 m^-1 adopted, approved 2026-12-01.
+* 2026AGU_Vance_Electrical_rev2.pptx -- poster slot geometry only (never
+  written by this script).
+
+STYLE
+=====
 Style comes from make_poster_figures.py (setup(), FS_* constants, line/marker
 weights). Its tcolor() clamps below 0 C, so the temperature colormap here is a
 LOCAL extension over -10..36 C: the same anchors (identical colours for
@@ -230,8 +360,8 @@ def load_garrity():
     Taken BEFORE the temperature-compensation fix (~2026-03-08, notebook p.4):
     compensation was ON, so the readings written at 22.4-22.8 C are
     compensated to ~25 C (they match 25 C literature values; see the module
-    docstring) and are treated as 25 C here. Her Gamry fits are excluded
-    (unresolved cell constant)."""
+    docstring) and are treated as 25 C here. Her Gamry fits enter separately
+    via load_garrity_gamry() (cell constant resolved 2026-12-01)."""
     d = pd.read_csv(os.path.join(REPO, 'cortes2026', 'garrity',
                                  'garrity_probe_readings.csv'), comment='#')
     d = d[(d.solute == 'NaCl') & (d.date == '2026-02-05')].copy()
@@ -241,6 +371,33 @@ def load_garrity():
     d['temperature_C'] = 25.0   # probe-compensated reading (pre-fix page)
     return d[['concentration_molal', 'temperature_C', 'conductivity_Sm',
               'reading']].reset_index(drop=True)
+
+
+def load_garrity_gamry():
+    """Garrity Gamry NaCl triplets (2026-02-19), sigma under K = 101.4 m^-1.
+
+    Reads cortes2026/garrity/rosedata_20260219_fits.csv (CPE fits of her
+    2026-02-19 HiPOZ-cell sweeps, fit_rosedata.py): NaCl triplets at
+    0.5/0.75/1.0/1.5/2.0 mol/kg at the in-situ Gamry temperature
+    (T_K 295.81-295.90 = ~22.7 C; no probe compensation involved). sigma is
+    the file's sigma_Sm_K15mS column = K_cell / Z with K_cell = 101.4 m^-1,
+    the cell constant from her 15 mS/cm KCl standard ADOPTED in
+    cortes2026/garrity/K_resolution.md (approved 2026-12-01; the competing
+    2764 uS-based K = 98.4 is discarded there as a Feb 19 carryover
+    artifact). The unidentified 'Default' triplet (not in her notebook) is
+    excluded. The 2.0 mol/kg triplet is kept but flagged (flagged = True):
+    it reads -3.6% below her own 0.5-1.5 mol/kg trend under ANY cell
+    constant and her probe agrees with the Gamry there, so the solution
+    prep is the suspect (K_resolution.md, 'The 2 mol/kg oddity')."""
+    d = pd.read_csv(os.path.join(REPO, 'cortes2026', 'garrity',
+                                 'rosedata_20260219_fits.csv'))
+    d = d[(d.type == 'measurement') & (d.comp == 'NaCl')].copy()
+    d['concentration_molal'] = d.w_molal_nominal.astype(float)
+    d['temperature_C'] = d.T_K - 273.15
+    d['conductivity_Sm'] = d.sigma_Sm_K15mS
+    d['flagged'] = d.concentration_molal == 2.0
+    return d[['concentration_molal', 'temperature_C', 'conductivity_Sm',
+              'flagged']].reset_index(drop=True)
 
 
 def load_garrity_mixture():
@@ -279,12 +436,17 @@ def consolidate():
     'molality_total' sums over components (equal to 'molality' for single
     salts). Garrity-mixture aggregates are per (notebook page, x): T_C is
     25.0 on the probe-compensated RT page and the mean of the per-reading
-    thermometer values on the in-situ 10 C / 5 C pages."""
+    thermometer values on the in-situ 10 C / 5 C pages. Garrity Gamry
+    triplets enter as per-molality aggregates with dataset = 'garrity_gamry'
+    at the mean in-situ Gamry T (~22.7 C). 'flagged' is True only for the
+    Garrity Gamry 2.0 mol/kg aggregate (solution-prep suspect; module
+    docstring, EXCLUSIONS AND FLAGS)."""
     rows = []
 
-    def add(dataset, solute, m, T, sigma, n, lo, hi, m_total=None):
+    def add(dataset, solute, m, T, sigma, n, lo, hi, m_total=None,
+            flagged=False):
         rows.append((dataset, solute, m, float(T), sigma, n, lo, hi,
-                     m if m_total is None else m_total))
+                     m if m_total is None else m_total, flagged))
 
     mah = load_mahboub()
     for (comp, m, T), g in mah.groupby(['compound', 'concentration_molal',
@@ -313,9 +475,14 @@ def consolidate():
         s = g.conductivity_Sm
         add('Garrity2026', GARRITY_MIX, 1.5, g.temperature_C.mean(), s.mean(),
             len(s), s.min(), s.max(), m_total=1.5 + x)
+    for m, g in load_garrity_gamry().groupby('concentration_molal'):
+        s = g.conductivity_Sm
+        add('garrity_gamry', 'NaCl', m, g.temperature_C.mean(), s.mean(),
+            len(s), s.min(), s.max(), flagged=bool(g.flagged.iloc[0]))
     return pd.DataFrame(rows, columns=['dataset', 'solute', 'molality', 'T_C',
                                        'sigma_Sm', 'n_readings', 'sigma_min',
-                                       'sigma_max', 'molality_total'])
+                                       'sigma_max', 'molality_total',
+                                       'flagged'])
 
 
 # ---------------------------------------------------------------- model
@@ -368,20 +535,24 @@ def mc12dev_table(agg):
     dev_pct = 100 * (sigma_measured / sigma_MC12 - 1). One row per plotted
     point of fig_mc12dev: Mahboub NaCl per-(m, T) aggregates at all 7
     temperatures, every raw Cortes NaCl (20 C) / Garrity NaCl (~25 C
-    probe-compensated, evaluated against MC12 at 25 C) reading, Cortes KCl at
-    20 and 5 C -- all with MC12 computed directly (fully dissociated) -- and
-    the Mahboub MgSO4/NH4Cl/Na2CO3 aggregates at 25 and -10 C with the
+    probe-compensated, evaluated against MC12 at 25 C) reading, the Garrity
+    Gamry triplet aggregates (evaluated against MC12 at their mean in-situ
+    ~22.7 C; flagged = True for the 2.0 mol/kg prep-suspect point), Cortes
+    KCl at 20 and 5 C -- all with MC12 computed directly (fully dissociated)
+    -- and the Mahboub MgSO4/NH4Cl/Na2CO3 aggregates at 25 and -10 C with the
     speciation-based MC12 from mahboub_mc12_deviations.csv (mc12_source =
     'mahboub_csv'). dev_lo/dev_hi map the replicate range into deviation
     space (equal to dev_pct for single readings); they feed the figure's
     error bars and are not written to the CSV."""
     rows = []
 
-    def add(dataset, solute, m, T, meas, mc12, src, lo=None, hi=None):
+    def add(dataset, solute, m, T, meas, mc12, src, lo=None, hi=None,
+            flagged=False):
         rows.append(dict(
             dataset=dataset, solute=solute, molality=float(m), T_C=float(T),
             sigma_meas_Sm=meas, sigma_mc12_Sm=mc12,
             dev_pct=100.0 * (meas / mc12 - 1.0), mc12_source=src,
+            flagged=flagged,
             dev_lo=100.0 * ((meas if lo is None else lo) / mc12 - 1.0),
             dev_hi=100.0 * ((meas if hi is None else hi) / mc12 - 1.0)))
 
@@ -394,6 +565,10 @@ def mc12dev_table(agg):
         for _, r in agg[(agg.dataset == ds) & (agg.solute == 'NaCl')].iterrows():
             mc = float(mc12_dissoc('NaCl', [r.T_C], [r.molality])[0, 0])
             add(ds, 'NaCl', r.molality, r.T_C, r.sigma_Sm, mc, 'direct')
+    for _, r in agg[agg.dataset == 'garrity_gamry'].iterrows():
+        mc = float(mc12_dissoc('NaCl', [r.T_C], [r.molality])[0, 0])
+        add('garrity_gamry', 'NaCl', r.molality, r.T_C, r.sigma_Sm, mc,
+            'direct', r.sigma_min, r.sigma_max, flagged=bool(r.flagged))
     kcl = agg[(agg.dataset == 'Cortes2025') & (agg.solute == 'KCl')
               & agg.T_C.isin([20.0, 5.0])]
     for _, r in kcl.iterrows():
@@ -448,6 +623,30 @@ def fig_nacl(agg, size_in, credited=False):
     ga = agg[(agg.dataset == 'Garrity2026') & (agg.solute == 'NaCl')]
     ax.plot(ga.molality, ga.sigma_Sm, '^', ms=MS - 0.5, mfc='none',
             mec=tcolor(25), mew=MEW, zorder=3.4)
+    # Garrity Gamry 22.7 C: triplet means as open diamonds, error bars =
+    # triplet range (smaller than the markers). The flagged 2.0 mol/kg
+    # aggregate (solution-prep suspect) is drawn half-tone with a small
+    # 'prep?' tag; see the module docstring, EXCLUSIONS AND FLAGS.
+    gg = agg[agg.dataset == 'garrity_gamry']
+    gg_col = tcolor(22.7)
+    for flag in (False, True):
+        sub = gg[gg.flagged == flag]
+        ax.errorbar(sub.molality, sub.sigma_Sm,
+                    yerr=[sub.sigma_Sm - sub.sigma_min,
+                          sub.sigma_max - sub.sigma_Sm],
+                    fmt='D', ms=MS - 2.0, mfc='none', mec=gg_col, mew=MEW,
+                    ecolor=gg_col, elinewidth=ELW, capsize=0, zorder=3.4,
+                    alpha=0.4 if flag else 1.0)
+    # 'prep?' tag for the flagged 2.0 mol/kg diamond: the point is hemmed in
+    # by the 20 C Mahboub line below and the ~25 C triangle above, so the tag
+    # sits in the empty wedge below-right, tied by a thin leader.
+    gg_fl = gg[gg.flagged]
+    ax.annotate('prep?', (gg_fl.molality.iloc[0], gg_fl.sigma_Sm.iloc[0]),
+                xytext=(2.17, 12.85), textcoords='data', ha='left',
+                va='center', color=gg_col, fontsize=FS_NOTE - 5,
+                style='italic', zorder=4,
+                arrowprops=dict(arrowstyle='-', color=gg_col, lw=1.2,
+                                shrinkA=2, shrinkB=3, alpha=0.6))
 
     ax.set_xlim(0, 2.7)
     # Cap y at just above the data so the extrapolated model curves (which
@@ -481,6 +680,17 @@ def fig_nacl(agg, size_in, credited=False):
                 xytext=(10, -6), textcoords='offset points', ha='left',
                 va='center', color=tcolor(25), fontsize=FS_NOTE - 2,
                 fontweight='bold', zorder=4)
+    # Garrity Gamry 22.7 C diamonds: label in the open band below the 1.5
+    # mol/kg diamond (between the 20 C data and the dashed 5 C model
+    # extrapolation), tied to the diamond by a thin leader.
+    gg_15 = gg[gg.molality == 1.5]
+    ax.annotate('22.7°C',
+                (gg_15.molality.iloc[0], gg_15.sigma_Sm.iloc[0]),
+                xytext=(1.92, 11.0), textcoords='data', ha='left',
+                va='center', color=gg_col, fontsize=FS_NOTE - 2,
+                fontweight='bold', zorder=4,
+                arrowprops=dict(arrowstyle='-', color=gg_col, lw=1.4,
+                                shrinkA=2, shrinkB=3))
     # McCleskey model: once, small grey italic by the 25 C dashed (extra-
     # polated) climb at top centre, clear of the data lines.
     ax.text(0.86, 0.945 * ytop,
@@ -493,10 +703,12 @@ def fig_nacl(agg, size_in, credited=False):
         # clusters themselves have no room for long labels. Right-aligned at
         # x = 2.59; the Mahboub line is short enough to clear the -10 C curve.
         for y_frac, txt, col in (
-                (0.200, 'Mahboub et al. (2026)', tcolor(-10)),
-                (0.145, 'Cortes (2025): open squares, 20°C', tcolor(20)),
-                (0.070, 'Garrity (2026): open triangles\n'
-                        '≈25°C (probe-compensated)', tcolor(25))):
+                (0.268, 'Mahboub et al. (2026)', tcolor(-10)),
+                (0.213, 'Cortes (2025): open squares, 20°C', tcolor(20)),
+                (0.140, 'Garrity (2026) probe: open triangles\n'
+                        '≈25°C (probe-compensated)', tcolor(25)),
+                (0.048, 'Garrity (2026) Gamry: open diamonds\n'
+                        '22.7°C (K = 101.4 m$^{-1}$)', gg_col)):
             ax.text(0.96 * 2.7, y_frac * ytop, txt, color=col,
                     fontsize=FS_NOTE - 3, fontweight='bold', ha='right',
                     va='center', zorder=4)
@@ -713,8 +925,10 @@ def fig_mc12dev(dev, size_in, credited=False):
       - left, 'NaCl & KCl': direct MC12 (fully dissociated). Mahboub NaCl
         isotherms at all 7 T (tcolor, T labels at line ends), Cortes NaCl
         20 C open squares, Garrity NaCl ~25 C open triangles (probe-
-        compensated, vs MC12 at 25 C), Cortes KCl at 20/5 C in the
-        fig_others KCl green.
+        compensated, vs MC12 at 25 C), Garrity Gamry 22.7 C open diamonds
+        (triplet means vs MC12 at ~22.7 C; the flagged 2.0 mol/kg point
+        half-tone + 'prep?'), Cortes KCl at 20/5 C in the fig_others KCl
+        green.
       - right, 'speciated salts': MgSO4, NH4Cl, Na2CO3 at 25 / -10 C with
         the WATEQ4F-speciation MC12 from mahboub_mc12_deviations.csv
         (associating salts: MC12 from total molality would be wrong).
@@ -743,6 +957,31 @@ def fig_mc12dev(dev, size_in, credited=False):
     ga = dev[(dev.dataset == 'Garrity2026') & (dev.solute == 'NaCl')]
     axL.plot(ga.molality, ga.dev_pct, '^', ms=ms + 1.0, mfc='none',
              mec=tcolor(25), mew=MEW - 0.4, zorder=3.4)
+    # Garrity Gamry 22.7 C triplet aggregates vs MC12 at ~22.7 C, open
+    # diamonds; the flagged 2.0 mol/kg (prep-suspect) point half-tone with
+    # a 'prep?' tag (module docstring, EXCLUSIONS AND FLAGS).
+    gg = dev[dev.dataset == 'garrity_gamry']
+    gg_col = tcolor(22.7)
+    for flag in (False, True):
+        sub = gg[gg.flagged == flag]
+        axL.plot(sub.molality, sub.dev_pct, 'D', ms=ms + 0.5, mfc='none',
+                 mec=gg_col, mew=MEW - 0.4, zorder=3.4,
+                 alpha=0.4 if flag else 1.0)
+    # Its label: the 0.5-1.5 clusters are dense, so the label sits in the
+    # empty band below the zero line with a thin leader to the 0.75 mol/kg
+    # diamond.
+    axL.annotate('22.7°C',
+                 (0.75, gg[gg.molality == 0.75].dev_pct.iloc[0]),
+                 xytext=(0.80, -5.0), textcoords='data', ha='center',
+                 va='top', color=gg_col, fontsize=FS_NOTE - 4,
+                 fontweight='bold', zorder=4,
+                 arrowprops=dict(arrowstyle='-', color=gg_col, lw=1.4,
+                                 shrinkA=2, shrinkB=2))
+    gg_fl = gg[gg.flagged]
+    axL.annotate('prep?', (gg_fl.molality.iloc[0], gg_fl.dev_pct.iloc[0]),
+                 xytext=(8, 2), textcoords='offset points', ha='left',
+                 va='bottom', color=gg_col, fontsize=FS_NOTE - 5,
+                 style='italic', zorder=4)
     kcl = dev[dev.solute == 'KCl']
     k_col = SALT_COLORS['KCl']
     for T, warm in ((20.0, True), (5.0, False)):
@@ -767,7 +1006,7 @@ def fig_mc12dev(dev, size_in, credited=False):
     # Garrity ~25 C triangles: label left of the isolated 2.0 mol/kg cluster
     # (below it would collide with the credited attribution block).
     axL.annotate('≈25°C', (2.0, ga[ga.molality == 2.0].dev_pct.mean()),
-                 xytext=(-14, 0), textcoords='offset points', ha='right',
+                 xytext=(-14, 10), textcoords='offset points', ha='right',
                  va='center', color=tcolor(25), fontsize=FS_NOTE - 3,
                  fontweight='bold', zorder=4)
     axL.set_xlim(0, xmaxL)
@@ -781,8 +1020,9 @@ def fig_mc12dev(dev, size_in, credited=False):
              ha='center', va='top', zorder=4)
     if credited:
         axL.text(0.03, 0.02, 'NaCl: Mahboub et al. (2026),\n'
-                 '  Cortes (2025) squares,\n  Garrity (2026) triangles\n'
-                 '  (≈25°C probe-comp.)\nKCl: Cortes (2025)',
+                 '  Cortes (2025) squares,\n  Garrity (2026) probe triangles\n'
+                 '  (≈25°C probe-comp.),\n  Gamry diamonds\n'
+                 'KCl: Cortes (2025)',
                  transform=axL.transAxes, ha='left', va='bottom', color=grey,
                  fontsize=FS_NOTE - 6, style='italic', zorder=4,
                  linespacing=1.0)
@@ -845,7 +1085,7 @@ def save(fig, name):
 
 
 MC12DEV_COLS = ['dataset', 'solute', 'molality', 'T_C', 'sigma_meas_Sm',
-                'sigma_mc12_Sm', 'dev_pct', 'mc12_source']
+                'sigma_mc12_Sm', 'dev_pct', 'mc12_source', 'flagged']
 
 
 def main():

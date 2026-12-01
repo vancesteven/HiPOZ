@@ -2,6 +2,13 @@
 
 Updated: 2026-11-05 (lab notebook received; see LABNOTES.md)
 
+**2026-12-01: the cell-constant question (item 2 below) is resolved.**
+K = 101.4 m⁻¹ (the 15 mS/cm standard; use `sigma_Sm_K15mS` in
+`rosedata_20260219_fits.csv`); see `K_resolution.md`, approved by Steve
+2026-12-01. The Gamry NaCl series is now merged into the 1-bar consolidation
+(`cortes2026/agu2026_poster/benchtop_1bar.py`), with the `Default` triplet
+excluded and the 2.0 mol/kg triplet flagged (solution-prep suspect).
+
 Rose Garrity took the run in `data/RoseData/Conductivity` (2026-02-19, ~296 K,
 ambient pressure; 24 sweeps, triplets of each sample).
 

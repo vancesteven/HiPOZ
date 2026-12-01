@@ -2,8 +2,11 @@
 
 Checks the Garrity probe-reading unit conversion, the date-based
 temperature-compensation split (pre-fix pages ~25 C-equivalent, post-fix 10 C
-and 5 C mixture pages in situ), the consolidation counts for the three
-datasets, the McCleskey et al. (2012) percent-deviation table/CSV behind
+and 5 C mixture pages in situ), the consolidation counts for the four
+datasets, the Garrity Gamry merge (sigma = K/Z under the approved
+K = 101.4 m^-1 recomputed by hand for one triplet, the 2.0 mol/kg flag,
+'Default' exclusion), the McCleskey et al. (2012) percent-deviation
+table/CSV behind
 fig_1bar_mc12dev (one NaCl deviation recomputed by hand from the Table 1
 coefficients, speciated-salt rows traced back to
 mahboub2026/mahboub_mc12_deviations.csv), and that the generated PNG/PDF/SVG
@@ -82,9 +85,10 @@ def test_consolidation_counts_new_systems(agg):
         assert series.molality_total.max() == pytest.approx(2.5)   # x = 1.0
     # The '1:2' and '2:1' probe rows on pp.3/5/6 are ratio mixtures, not part
     # of the 1.5 + x series, and stay excluded.
-    # 241 rows before the cold pages + 20 new cold-mixture aggregates; the
-    # frozen (below-eutectic) 0.0249 m MgSO4 / -10 C point stays excluded.
-    assert len(agg) == 261
+    # 261 rows before the Garrity Gamry merge + 5 Gamry triplet aggregates;
+    # the frozen (below-eutectic) 0.0249 m MgSO4 / -10 C point and the
+    # unidentified Gamry 'Default' triplet stay excluded.
+    assert len(agg) == 266
 
 
 def test_garrity_cold_mixture_hand_checked(agg):
@@ -154,6 +158,42 @@ def test_consolidation_counts(agg):
     assert ((m.sigma_min <= m.sigma_Sm) & (m.sigma_Sm <= m.sigma_max)).all()
 
 
+def test_garrity_gamry_hand_checked(agg):
+    # K = 101.4 m^-1 from the 15 mS/cm standard, per
+    # cortes2026/garrity/K_resolution.md (approved 2026-12-01).
+    fits = pd.read_csv(os.path.join(REPO, 'cortes2026', 'garrity',
+                                    'rosedata_20260219_fits.csv'))
+    std = fits[(fits.type == 'standard') & (fits.label == '15mS')]
+    assert len(std) == 3
+    K = std.K_cell.mean()
+    assert K == pytest.approx(101.42, abs=0.01)
+    # 0.75 mol/kg triplet: the CSV's sigma_Sm_K15mS must equal K / Z_Ohm
+    # row by row, to the printed digits (sigma = K_cell / Z).
+    tri = fits[(fits.comp == 'NaCl') & (fits.w_molal_nominal == 0.75)]
+    assert len(tri) == 3
+    assert sorted(tri.Z_Ohm) == pytest.approx([16.198, 16.21, 16.2489])
+    for _, r in tri.iterrows():
+        assert r.sigma_Sm_K15mS == pytest.approx(K / r.Z_Ohm, rel=2e-5)
+    # Hand value: 101.419 / 16.2489 = 6.2416 S/m (first sweep of the triplet)
+    assert tri.sigma_Sm_K15mS.max() == pytest.approx(6.26124)
+    assert tri.sigma_Sm_K15mS.min() == pytest.approx(6.2416)
+    # Consolidated aggregates: 5 molalities, mean of 3, replicate range,
+    # in-situ Gamry T ~22.7 C; the unidentified 'Default' triplet excluded.
+    gg = agg[agg.dataset == 'garrity_gamry'].sort_values('molality')
+    assert gg.molality.tolist() == [0.5, 0.75, 1.0, 1.5, 2.0]
+    assert (gg.n_readings == 3).all()
+    assert (gg.solute == 'NaCl').all()
+    assert ((gg.T_C - 22.7).abs() < 0.1).all()
+    r = gg[gg.molality == 0.75].iloc[0]
+    assert r.sigma_Sm == pytest.approx((6.2416 + 6.2566 + 6.26124) / 3)
+    assert r.sigma_min == pytest.approx(6.2416)
+    assert r.sigma_max == pytest.approx(6.26124)
+    # Flag: exactly the 2.0 mol/kg aggregate (solution-prep suspect,
+    # -3.6% off her own trend; K_resolution.md 'The 2 mol/kg oddity').
+    assert gg.flagged.tolist() == [False, False, False, False, True]
+    assert agg.flagged.sum() == 1
+
+
 @pytest.fixture(scope='module')
 def dev_csv():
     return pd.read_csv(os.path.join(POSTER, 'benchtop_1bar_mc12dev.csv'))
@@ -214,11 +254,12 @@ def test_mc12dev_table_counts(agg, dev_csv):
     dev = b1.mc12dev_table(agg)
     # The CSV is the table minus the dev_lo/dev_hi error-bar helpers.
     assert list(dev_csv.columns) == b1.MC12DEV_COLS
-    assert len(dev) == len(dev_csv) == 118
+    assert len(dev) == len(dev_csv) == 123
     n = dev.groupby(['dataset', 'solute']).size()
     assert n[('Mahboub2026', 'NaCl')] == 42     # 6 molalities x 7 T, direct
     assert n[('Cortes2025', 'NaCl')] == 24      # raw readings, 20 C
     assert n[('Garrity2026', 'NaCl')] == 15     # raw readings, vs MC12 25 C
+    assert n[('garrity_gamry', 'NaCl')] == 5    # triplet means, vs MC12 22.7 C
     assert n[('Cortes2025', 'KCl')] == 8        # 4 molalities x (20, 5) C
     assert n[('Mahboub2026', 'MgSO4')] == 11    # 6 + 6 minus the frozen pt
     assert n[('Mahboub2026', 'NH4Cl')] == 8
@@ -226,6 +267,15 @@ def test_mc12dev_table_counts(agg, dev_csv):
     assert (dev[dev.solute.isin(['NaCl', 'KCl'])].mc12_source == 'direct').all()
     gar = dev[dev.dataset == 'Garrity2026']
     assert (gar.T_C == 25.0).all()              # probe-compensated readings
+    gg = dev[dev.dataset == 'garrity_gamry']
+    assert ((gg.T_C - 22.7).abs() < 0.1).all()  # in-situ Gamry temperatures
+    # flagged: exactly the Garrity Gamry 2.0 mol/kg (prep-suspect) row, in
+    # the table and in the written CSV
+    for d in (dev, dev_csv):
+        fl = d[d.flagged]
+        assert len(fl) == 1
+        assert fl.iloc[0].dataset == 'garrity_gamry'
+        assert fl.iloc[0].molality == 2.0
     assert sorted(dev[dev.solute == 'KCl'].T_C.unique()) == [5.0, 20.0]
     # replicate-range helpers bracket the mean deviation
     assert ((dev.dev_lo <= dev.dev_pct + 1e-12)
