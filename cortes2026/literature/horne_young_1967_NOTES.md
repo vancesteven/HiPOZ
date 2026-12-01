@@ -123,3 +123,85 @@ None outstanding: all curve labels were legible at 400 dpi and were read twice. 
 items flagged above (18.114°, 1.76 vs 1.65 °C, 24.74 vs 24.75 °C, the "ohm⁻¹ cm⁻¹"
 axis unit, and the scan's garbled y-axis endpoints on Fig 6, "0.090"/"1.070" for
 0.990/1.070) are printed inconsistencies in the source, not reading uncertainties.
+
+## Digitization (Figs 4, 5, 11)
+
+Added 2026-12-01 (Claude Code), after the inventory pass above. Three figures were
+digitized into CSVs; the paper has no tables, so these are graph readings, not
+transcriptions. Status: checked by re-reading (independent re-digitization at a
+different dpi); **not signed off**.
+
+| File | Figure | Series | Rows |
+|---|---|---|---|
+| `horne_young_1967_kcl_0p30M_ratio.csv` | Fig 4 (p. 3827, PDF p. 4) | 0.30 M KCl, 7 isotherms 0.21–24.75 °C, 9 stations to ~4470 kg/cm² | 66 (63 assigned + 3 unassigned extra fan circles) |
+| `horne_young_1967_kcl_1p00M_ratio.csv` | Fig 5 (p. 3827, PDF p. 4) | 1.00 M KCl, 8 isotherms 0.22–18.11 °C, 8 stations to 4000 kg/cm² | 58 (incl. 4 merged-pair rows, 2 curve samples, 3 unassigned) |
+| `horne_young_1967_kcl_fig11_ratio.csv` | Fig 11 (p. 3829, PDF p. 6) | KCl curves I (0.30 M, 24.74°), A (1.00 M, 18.114°), K (2.00 M, 19.92°) | 24 |
+
+Note on figure pages: the running journal page printed above Figs 4–6 is 3827 and
+above Fig 11 is 3829 (the inventory table above and some citations say 3826/3828;
+the printed page heads were used here).
+
+### Method
+
+Open-circle markers located as enclosed-white-interior centroids on 600-dpi PyMuPDF
+renderings; axes calibrated by least-squares fits to detected tick marks (fit
+residuals < 8 kg/cm² and < 0.0003 in the ratio on all three figures); curve
+assignment by vertical rank per pressure station (the isotherms do not cross), with
+every overlap adjudicated by eye on zoomed crops. Independent re-digitization at
+450 dpi reproduced every cleanly detected marker (123 across the three figures)
+within 18 kg/cm² (Fig 4; ≤2.5 kg/cm² on Figs 5/11) and ≤0.0007 in the ratio.
+
+### Honest-limits summary (details in each CSV header)
+
+- **Fig 4**: marker columns sit ~25–35 kg/cm² left of the round 500-kg/cm² stations
+  (drawing property; pressures reported as digitized). The lowest station has 10
+  circles for 7 isotherms: 3 assigned confidently, 4 probable (quadratic
+  back-extrapolation matched candidates within 3–10 px), 3 extra circles left
+  unassigned.
+- **Fig 5**: at ~500 kg/cm² the 1.93–5.93 °C curves merge into a solid ink mass —
+  3 legible circles there are reported unassigned and 2 are fully illegible. The
+  2.57/3.86 and 5.05/5.93 pairs are drawn merged at several stations (single circle
+  serving both isotherms; `marker_merged`). 11.12 and 18.11 lack markers at 2500 and
+  were curve-sampled at the tick. 4000-station markers sit on the frame line.
+- **Fig 11**: only the KCl curves I, A, K transcribed (per the brief); curves B
+  (3.00 M) and J (4.00 M, the paper's only 4.00 M data) and the literature curves
+  C–H were skipped. K's identity near 3000 kg/cm² was established by line style
+  (solid K vs dashed literature F/H). Cross-figure agreement: A vs Fig 5's 18.11 °C
+  within 0.0011 everywhere; I vs Fig 4's 24.75 °C within 0.0005 up to 3000 kg/cm²
+  but 0.0026–0.0034 higher at 3500–4000 (drafting discrepancy between figures, both
+  readings verified).
+
+### Observed maxima (for sanity-checking against the text's +17% → +3% claim)
+
+| Series | (K_P/K_1atm)_max | P_max (kg/cm², as digitized) |
+|---|---|---|
+| 0.30 M 0.21° | 1.162 | ~2475 |
+| 0.30 M 1.76° | 1.153 | ~2475 |
+| 0.30 M 5.50° | 1.139 | ~2475 |
+| 0.30 M 9.31° | 1.124 | ~2475 |
+| 0.30 M 11.11° | 1.118 | ~2475 |
+| 0.30 M 17.39° | 1.100 | ~2475 |
+| 0.30 M 24.75° | 1.082 | ~2475 |
+| 1.00 M 0.22° | 1.127 | ~2490 |
+| 1.00 M 1.93° | 1.119 | ~2490 |
+| 1.00 M 2.57° | 1.114 | ~2510 |
+| 1.00 M 3.86° | 1.112 | ~2515 |
+| 1.00 M 5.05/5.93° | 1.106 | ~2515 (merged pair) |
+| 1.00 M 11.12° | 1.095 | ~2505 (curve sample) |
+| 1.00 M 18.11° | 1.078 | ~2505 (curve sample) |
+| 2.00 M 19.92° (Fig 11 K) | 1.056 | ~1985 |
+| 0.30 M 24.74° (Fig 11 I) | 1.082 | ~2485 |
+| 1.00 M 18.114° (Fig 11 A) | 1.078 | ~2485 |
+
+These bracket the paper's stated range (max ≈ +17% at 0.10 M/0° down to ≈ +3% at
+3 M/20°) and show both trends the paper describes: maximum height and P_max fall
+with increasing concentration and temperature (P_max ≈ 2500 kg/cm² at 0.30–1.00 M,
+≈ 2000 kg/cm² at 2.00 M).
+
+### Relevance to the lab's ~0.7 mol/kg KCl σ(P) isotherms
+
+The 0.30 M and 1.00 M families bracket ~0.7 mol/kg, with temperatures (0.2–24.8 °C)
+covering the lab's 2–25 °C. All values are ratios to each run's own 1-atm value, so
+an absolute comparison requires anchoring to a 1-atm σ (their Fig 1 or an external
+model), and their pressure ceiling (~4000–4500 kg/cm² ≈ 390–440 MPa) is well below
+the lab's ~700 MPa.

@@ -1,0 +1,72 @@
+# Horne, R. A. and Young, R. P. (1967), The Electrical Conductivity of Aqueous 0.03 to
+# 4.0 M Potassium Chloride Solutions under Hydrostatic Pressure, J. Phys. Chem. 71(12),
+# 3824-3832.
+# Figure 11: K_P/K_1atm vs P 'in the 15-30 deg range', journal page 3829, PDF page 6.
+# Only the KCl curves I, A, K are transcribed here:
+#   I = 0.30 M KCl at 24.74 C (printed; the same series is labelled 24.75 C in Fig 4)
+#   A = 1.00 M KCl at 18.114 C (printed, sic; the same series is labelled 18.11 C in Fig 5)
+#   K = 2.00 M KCl at 19.92 C (the ONLY 2.00 M data in the paper)
+# Not transcribed: curve B (3.00 M KCl 14.91 C, replot of Fig 6), curve J (4.00 M KCl
+# 19.89 C, the only 4.00 M data in the paper), and the literature curves C-H
+# (Adams & Hall 1931 NaCl/dilute-KCl as R_1atm/R_P, dashed; Zisman 1932) -- per the
+# transcription brief.
+# Axis-calibration fit residuals: <5 kg/cm^2 in P, <0.0002 in the ratio.
+# 450-dpi re-check: all 21 cleanly detected markers reproduced within 1.4 kg/cm^2 and
+# 0.0001 in the ratio.
+# Estimated uncertainties: P +/- 10 kg/cm^2, ratio +/- 0.0005 (on-frame rows ~+/- 0.001).
+# Cross-figure consistency: curve A agrees with the Fig 5 18.11 C series within 0.0011
+# at every common station; curve I agrees with the Fig 4 24.75 C series within 0.0005
+# up to 3000 kg/cm^2 but reads 0.0026-0.0034 HIGHER at 3500-4000 (drafting discrepancy
+# between the two figures; both readings verified).
+# The y-axis labels printed at 0.940 ('0.900') and 0.920 are garbled/misprinted in the
+# scan; calibration uses the intact labels 1.100-0.920 spacing-checked.
+# K/H disambiguation near 3000: the circle at ratio ~1.0445 lies on the solid K curve;
+# the circles at ~1.0557/~1.0528 there lie on the dashed literature curves (F, H).
+# The paper contains NO data tables; these values are DIGITIZED FROM THE FIGURE
+# (a 1967 scan) in papers/horne1967electrical.pdf. Method: open-circle markers located
+# as enclosed-white-interior centroids on a 600 dpi rendering (PyMuPDF), axes calibrated
+# by least-squares fits to the detected tick marks; curve assignment by vertical order
+# per pressure station (curves do not cross), with every overlap region adjudicated by
+# eye on zoomed crops. Independently re-digitized at 450 dpi with freshly detected
+# ticks. Claude Code 2026-12-01.
+# Status: checked by re-reading (independent re-digitization at different dpi); not signed off.
+# columns:
+#   quantity       Kp_over_K1atm = relative specific conductance K_P/K_1atm
+#                  (dimensionless ratio, = 1 at 1 atm; the paper reports no absolute
+#                  conductivities under pressure)
+#   solute         KCl
+#   conc_molL      mol/L as printed
+#   T_label_degC   isotherm temperature exactly as printed on the figure
+#   P_kgcm2        pressure as digitized, kg/cm^2 (axis printed 'kgm/cm^2'), rounded to 5
+#   value          K_P/K_1atm as digitized
+#   unit           1 (dimensionless)
+#   evidence       marker | marker_merged | marker_partial | marker_onframe |
+#                  curve_sample | marker_unassigned
+#   journal_page   journal page of the figure
+#   pdf_page       page of papers/horne1967electrical.pdf (1-based)
+#   note           flags for ambiguous readings
+quantity,solute,conc_molL,T_label_degC,P_kgcm2,value,unit,evidence,journal_page,pdf_page,note
+Kp_over_K1atm,KCl,1.00,18.114,505,1.0302,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,985,1.0530,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,1495,1.0677,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,1990,1.0755,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,2485,1.0782,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,2985,1.0740,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,3490,1.0674,1,marker,3829,6,
+Kp_over_K1atm,KCl,1.00,18.114,3990,1.0569,1,marker_onframe,3829,6,marker centred on right frame line; approximate
+Kp_over_K1atm,KCl,2.00,19.92,500,1.0227,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,995,1.0418,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,1500,1.0524,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,1985,1.0559,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,2490,1.0534,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,2980,1.0443,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,3485,1.0307,1,marker,3829,6,
+Kp_over_K1atm,KCl,2.00,19.92,3990,1.0019,1,marker_onframe,3829,6,marker centred on right frame line; approximate
+Kp_over_K1atm,KCl,0.30,24.74,490,1.0330,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,980,1.0555,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,1485,1.0703,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,1990,1.0799,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,2485,1.0819,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,2980,1.0805,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,3480,1.0770,1,marker,3829,6,
+Kp_over_K1atm,KCl,0.30,24.74,3990,1.0650,1,marker_onframe,3829,6,marker centred on right frame line; approximate
