@@ -49,6 +49,100 @@ def test_garrity_unit_conversion_hand_checked():
     assert row.conductivity_Sm.iloc[0] == pytest.approx(4.702)
 
 
+def test_horne1966_loader_hand_checked():
+    # Horne & Johnson (1966) Table I: 0.10124 M, 14.193 C prints
+    # k = 0.008066 ohm^-1 cm^-1 (S/cm) -> 0.8066 S/m; the mol/L label is
+    # carried as molality (< 0.5% difference at these dilutions).
+    d = b1.load_horne1966()
+    assert len(d) == 98
+    r = d[(d.conc_label_molL == 0.10124) & (d.temp_C == 14.193)]
+    assert len(r) == 1
+    assert r.sigma_Sm.iloc[0] == pytest.approx(0.8066)
+    assert r.molality.iloc[0] == pytest.approx(0.10124)
+    assert not r.flagged.iloc[0] and not r.k_suspect.iloc[0]
+    # the five published-'misprint?' rows are flagged ('bold' rows are not)
+    assert d.flagged.sum() == 5
+    assert sorted(d[d.flagged].temp_C) == [-1.138, 5.720, 6.982, 13.300,
+                                           14.123]
+
+
+def test_horne1966_k_misprint_excluded_from_interpolation():
+    d = b1.load_horne1966()
+    # The 0.010124 M / 13.300 C row prints k with an extra zero (0.0001246
+    # for an implied 0.001236): k_suspect, and dropped from the
+    # interpolation support. With it gone the series tops out at 13.122 C,
+    # so asking for 13.300 C is extrapolation and must raise -- proof the
+    # misprinted row no longer feeds the interpolation.
+    bad = d[(d.conc_label_molL == 0.010124) & (d.temp_C == 13.300)]
+    assert len(bad) == 1
+    assert bad.k_suspect.iloc[0] and bad.flagged.iloc[0]
+    with pytest.raises(ValueError):
+        b1.horne1966_sigma_at([13.300], conc=0.010124)
+    # Just inside the cleaned range the interpolation works and sits on the
+    # true (not misprinted) k ~ 0.001236 S/cm level.
+    s = b1.horne1966_sigma_at([13.122], conc=0.010124)[0]
+    assert s == pytest.approx(0.1232, abs=1e-4)
+    # 0.001012 M / 6.982 C ('T or k likely misprinted') is the other
+    # k_suspect row; nothing in the plotted 0.10124 M series is excluded.
+    assert d.k_suspect.sum() == 2
+    assert not d[d.conc_label_molL == 0.10124].k_suspect.any()
+
+
+def test_horne1966_panel_interpolation_hand_checked():
+    # fig_mgso4 panel temperatures inside the 0.10124 M series range are
+    # -1 and 5 C (Mahboub isotherms at -10/-6/-3/-1/5/20/25 C). Linear
+    # interpolation by hand:
+    #   -1 C between (-1.190, 0.5239) and (-0.739, 0.5331 S/m) -> 0.52778
+    #    5 C between ( 4.996, 0.6405) and ( 5.140, 0.6431 S/m) -> 0.64057
+    s = b1.horne1966_sigma_at([-1.0, 5.0])
+    assert s[0] == pytest.approx(0.5239 + (0.190 / 0.451) * 0.0092, abs=2e-4)
+    assert s[0] == pytest.approx(0.52778, abs=2e-4)
+    assert s[1] == pytest.approx(0.64057, abs=2e-4)
+
+
+def test_horne1964_loader_and_interpolation_hand_checked():
+    # Horne & Courant (1964) Fig. 1 digitization: 25 rows, 0.100 M KCl.
+    # T = 2.50 C digitized kappa = 0.007679 ohm^-1 cm^-1 -> 0.7679 S/m.
+    d = b1.load_horne1964()
+    assert len(d) == 25
+    r = d[d.T_degC == 2.50]
+    assert len(r) == 1
+    assert r.sigma_Sm.iloc[0] == pytest.approx(0.7679)
+    assert r.molality.iloc[0] == pytest.approx(0.100)
+    assert not r.flagged.iloc[0]
+    # the six noted ambiguous digitizations are flagged and excluded from
+    # the interpolation support
+    assert d.flagged.sum() == 6
+    assert sorted(d[d.flagged].T_degC) == [-0.98, 3.77, 5.14, 5.38, 5.62,
+                                           8.30]
+    # 5 C (the one fig_others KCl panel temperature inside range) then
+    # interpolates the nearest CLEAN neighbours 4.96 and 6.76 C (5.14/5.38/
+    # 5.62 are flagged): by hand 0.8225 + (0.04/1.80)*(0.8632-0.8225)
+    s = b1.horne1964_sigma_at([5.0])[0]
+    assert s == pytest.approx(0.8225 + (0.04 / 1.80) * 0.0407, abs=1e-4)
+    assert s == pytest.approx(0.82340, abs=1e-4)
+    # 20 C (the warm panel KCl temperature) is outside the digitized range:
+    # no extrapolation, no point on the figure
+    with pytest.raises(ValueError):
+        b1.horne1964_sigma_at([20.0])
+
+
+def test_literature_labels_in_svgs():
+    # fig_mgso4 carries the Horne & Johnson (1966) comparison label and
+    # fig_others the Horne & Courant (1964, digitized) one, in both
+    # variants, as editable SVG text ('&' is XML-escaped, so match around
+    # it).
+    for stem in ('fig_1bar_mgso4', 'fig_1bar_mgso4_credited'):
+        with open(os.path.join(POSTER, stem + '.svg'), encoding='utf-8') as f:
+            content = f.read()
+        assert 'Horne' in content and 'Johnson 1966' in content, stem
+    for stem in ('fig_1bar_others', 'fig_1bar_others_credited'):
+        with open(os.path.join(POSTER, stem + '.svg'), encoding='utf-8') as f:
+            content = f.read()
+        assert 'Horne' in content and 'Courant 1964' in content, stem
+        assert '(digitized), KCl 5' in content, stem
+
+
 def test_consolidation_counts_new_systems(agg):
     # Mahboub single salts: aggregates of 3 replicates, molalities x 7 temps
     assert len(agg[(agg.dataset == 'Mahboub2026') & (agg.solute == 'NH4Cl')]) == 28   # 4 x 7

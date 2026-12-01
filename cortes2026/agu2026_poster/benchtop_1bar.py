@@ -39,14 +39,21 @@ anywhere: every series carries a direct label in its own colour.
         m = 0.7 mol/kg (validated ionic strength), dashed above (extrapolated).
   fig_1bar_mgso4[_credited].{png,pdf,svg} -> NOT placed on the poster (its
       'Picture 110' slot is filled by fig_1bar_others; kept available).
-      MgSO4, Mahboub only (no model curve: MgSO4 associates, so
-      total-molality MC12 would overestimate sigma).
+      MgSO4, Mahboub plus a literature comparison (no model curve: MgSO4
+      associates, so total-molality MC12 would overestimate sigma):
+      - Horne & Johnson (1966) 0.10124 mol/kg points, interpolated to the
+        panel isotherm temperatures inside their -2.28..+14.19 C range
+        (-1 and 5 C here), open diamonds in the matching isotherm colours,
+        one direct label. See LITERATURE COMPARISONS.
   fig_1bar_others[_credited].{png,pdf,svg} -> ON the poster, 'Picture 110'.
       Two subpanels, shared y:
       - 'Other single salts': sigma vs molality for MgSO4, NH4Cl, Na2CO3
         (Mahboub, 25 and -10 C) and KCl (Cortes, 20 and 5 C). Solute = colour,
         warm = filled + solid, cold = open + dashed; each solute+T pair is
-        labelled at its line end.
+        labelled at its line end. Plus Horne & Courant (1964) 0.100 mol/kg
+        KCl interpolated to 5 C (the one panel KCl temperature inside their
+        -0.98..+8.30 C range), an open diamond in the KCl green with its own
+        direct label. See LITERATURE COMPARISONS.
       - 'Mixtures': sigma vs TOTAL dissolved-salt molality for the Cortes
         NaCl:MgSO4 ratios (20 C), the Garrity 1.5 NaCl + x MgSO4 probe series
         (all three notebook pages: ~25 C-equivalent RT page plus the in-situ
@@ -98,6 +105,52 @@ DATASETS (who, instrument, when, calibration)
   for the 15 mS value on four independent lines (approved by Steve
   2026-12-01); the 2764 uS-based K = 98.4 is discarded there as a Feb 19
   carryover artifact. Residual sigma uncertainty ~1% beyond the fits.
+
+LITERATURE COMPARISONS (1 bar)
+==============================
+Two published low-temperature datasets, transcribed/digitized 2026-12-01 into
+cortes2026/literature/ (see each CSV's own '#' provenance header), are drawn
+as comparison points on the two single-salt panels:
+* Horne & Johnson (1966), J. Chem. Phys. 44, 2946: ABSOLUTE specific
+  conductance k (ohm^-1 cm^-1 = S/cm) of aqueous MgSO4 at 0.001012, 0.010124
+  and 0.10124 mol/L, +14.2 to -2.28 C (Table I transcription,
+  horne_johnson_1966_mgso4_conductivity.csv, 98 rows). load_horne1966():
+  sigma (S/m) = 100 * k; plotted on fig_1bar_mgso4 at the 0.10124 series
+  only -- the 0.001012 and 0.010124 series (sigma 0.015-0.019 and
+  0.08-0.12 S/m) would be illegible against the panel's 0-1.8 mol/kg,
+  0-6 S/m axes and are loaded but not drawn.
+* Horne & Courant (1964), J. Phys. Chem. 68, 1258: specific conductance of
+  0.100 mol/L KCl, -0.98 to +8.30 C, DIGITIZED from their Fig. 1 (no table
+  exists; horne_courant_1964_kcl_specific_conductance.csv, 25 rows,
+  semi-quantitative: kappa +-5e-6 ohm^-1 cm^-1, T +-0.05 C). Same
+  conversion; one point on the fig_1bar_others single-salt panel at 5 C,
+  labelled '(digitized)'.
+Concentration units: both sources give mol/L. At these dilutions
+(<= 0.101 mol/L) molarity and molality differ by < 0.5% (solution density
+within ~1.2% of 1 kg/L and solute mass share ~1.2% at the most concentrated
+0.10124 M MgSO4), far below the sources' own scatter, so the mol/L values are
+carried as mol/kg where the figures' axes say molality -- STATED, not
+density-modelled.
+Interpolation to panel temperatures: both k(T) series are dense
+(0.2-1 C spacing) and smooth, so sigma at each panel isotherm temperature is
+LINEAR interpolation in T on the T-sorted series (horne1966_sigma_at,
+horne1964_sigma_at); no extrapolation outside each series' T range (panel
+temperatures outside it get no point: only -1 and 5 C of the Mahboub MgSO4
+isotherms, and only 5 C of the Cortes KCl pair, fall inside).
+Exclusions and flags within the literature data:
+* Horne & Johnson rows whose printed k (or T) is itself the published
+  misprint are k_suspect = True and EXCLUDED from interpolation: the
+  0.010124 M / 13.300 C row (k printed with an extra zero) and the
+  0.001012 M / 6.982 C row ('T or k likely misprinted'). Neither sits in the
+  plotted 0.10124 M series. The other 'misprint?' rows (-1.138, 14.123,
+  5.720 C) have inconsistent printed C or Lambda but a trend-consistent k,
+  so they KEEP feeding the k interpolation; all 'misprint?' rows carry
+  flagged = True in the loaded frame.
+* Horne & Courant rows with a non-empty digitization note (6 of 25:
+  -0.98, 3.77, 5.14, 5.38, 5.62, 8.30 C) are flagged = True and excluded
+  from the interpolation support (the 5 C value then interpolates the clean
+  4.96 and 6.76 C neighbours; including the flagged rows would move it by
+  < 0.1%).
 
 EXCLUSIONS AND FLAGS
 ====================
@@ -196,6 +249,12 @@ PROVENANCE (one line per source file)
   2026-02-19 Gamry sweeps, by cortes2026/garrity/fit_rosedata.py.
 * cortes2026/garrity/K_resolution.md (+ K_resolution.csv) -- cell-constant
   adjudication: K = 101.4 m^-1 adopted, approved 2026-12-01.
+* cortes2026/literature/horne_johnson_1966_mgso4_conductivity.csv -- Horne &
+  Johnson (1966) Table I transcription (MgSO4 specific conductance; see
+  LITERATURE COMPARISONS).
+* cortes2026/literature/horne_courant_1964_kcl_specific_conductance.csv --
+  Horne & Courant (1964) Fig. 1 digitization (0.100 M KCl; semi-quantitative;
+  see LITERATURE COMPARISONS).
 * 2026AGU_Vance_Electrical_rev2.pptx -- poster slot geometry only (never
   written by this script).
 
@@ -315,6 +374,92 @@ def load_cortes_kcl():
     d = d[d.compound == 'KCl']
     return d[['compound', 'concentration_molal', 'temperature_C',
               'conductivity_Sm', 'replicate']].reset_index(drop=True)
+
+
+LIT_DIR = os.path.join(REPO, 'cortes2026', 'literature')
+
+# Horne & Johnson (1966) rows whose printed k (or T) is itself the published
+# misprint, as (conc_label_molL, temp_C); flagged k_suspect and excluded from
+# the k(T) interpolation (module docstring, LITERATURE COMPARISONS). The
+# other 'misprint?' rows have bad printed C or Lambda but a sound k.
+HORNE1966_K_MISPRINTS = ((0.010124, 13.300), (0.001012, 6.982))
+
+
+def load_horne1966():
+    """Horne & Johnson (1966) MgSO4 specific-conductance table, tidy.
+
+    cortes2026/literature/horne_johnson_1966_mgso4_conductivity.csv: ABSOLUTE
+    specific conductance k (ohm^-1 cm^-1 = S/cm) at 0.001012 / 0.010124 /
+    0.10124 mol/L, +14.2 to -2.28 C. Adds:
+      sigma_Sm   = 100 * k  (S/cm -> S/m)
+      molality   = the mol/L value carried as mol/kg (difference < 0.5% at
+                   these dilutions; stated, not density-modelled -- module
+                   docstring, LITERATURE COMPARISONS)
+      flagged    = True for every published-'misprint?' row
+      k_suspect  = True only where the printed k (or T) is the misprint
+                   (HORNE1966_K_MISPRINTS); these are dropped from
+                   horne1966_sigma_at's interpolation support."""
+    d = pd.read_csv(os.path.join(LIT_DIR,
+                                 'horne_johnson_1966_mgso4_conductivity.csv'),
+                    comment='#')
+    d['sigma_Sm'] = 100.0 * d.k_ohm1_cm1
+    d['molality'] = d.conc_label_molL
+    d['flagged'] = d.note.fillna('').str.startswith('misprint?')
+    d['k_suspect'] = [any(abs(c - c0) < 1e-9 and abs(t - t0) < 1e-6
+                          for c0, t0 in HORNE1966_K_MISPRINTS)
+                      for c, t in zip(d.conc_label_molL, d.temp_C)]
+    return d
+
+
+def horne1966_sigma_at(T_C_list, conc=0.10124):
+    """Horne & Johnson (1966) sigma (S/m) at the given temperatures, for one
+    concentration series (mol/L label), by LINEAR interpolation in T on the
+    T-sorted series with the k_suspect misprint rows excluded. The series are
+    dense (0.2-1 C spacing) and smooth, so linear interpolation adds nothing
+    to the published scatter. No extrapolation: T outside the (cleaned)
+    series range raises ValueError."""
+    d = load_horne1966()
+    d = d[(abs(d.conc_label_molL - conc) < 1e-9)
+          & ~d.k_suspect].sort_values('temp_C')
+    T = np.atleast_1d(np.asarray(T_C_list, float))
+    if ((T < d.temp_C.min()) | (T > d.temp_C.max())).any():
+        raise ValueError(f'T outside Horne & Johnson (1966) {conc} M range '
+                         f'{d.temp_C.min()}..{d.temp_C.max()} C: {T_C_list}')
+    return np.interp(T, d.temp_C, d.sigma_Sm)
+
+
+def load_horne1964():
+    """Horne & Courant (1964) 0.100 mol/L KCl specific conductance, tidy.
+
+    cortes2026/literature/horne_courant_1964_kcl_specific_conductance.csv:
+    DIGITIZED from their Fig. 1 (no table exists), -0.98 to +8.30 C,
+    semi-quantitative (kappa +-5e-6 ohm^-1 cm^-1, T +-0.05 C). Adds:
+      sigma_Sm = 100 * kappa  (S/cm -> S/m)
+      molality = 0.100 mol/L carried as mol/kg (< 0.5% difference; stated,
+                 not density-modelled)
+      flagged  = True for every row with a non-empty digitization note
+                 (clipped/merged/frame-line markers; 6 of 25 rows)."""
+    d = pd.read_csv(os.path.join(
+        LIT_DIR, 'horne_courant_1964_kcl_specific_conductance.csv'),
+        comment='#')
+    d['sigma_Sm'] = 100.0 * d.value
+    d['molality'] = d.conc_molL
+    d['flagged'] = d.note.fillna('').str.strip() != ''
+    return d
+
+
+def horne1964_sigma_at(T_C_list):
+    """Horne & Courant (1964) 0.100 M KCl sigma (S/m) at the given
+    temperatures: LINEAR interpolation in T on the T-sorted digitized series,
+    flagged (uncertain-digitization) rows excluded from the support. No
+    extrapolation outside the cleaned -0.85..+6.95 C range."""
+    d = load_horne1964()
+    d = d[~d.flagged].sort_values('T_degC')
+    T = np.atleast_1d(np.asarray(T_C_list, float))
+    if ((T < d.T_degC.min()) | (T > d.T_degC.max())).any():
+        raise ValueError(f'T outside Horne & Courant (1964) cleaned range '
+                         f'{d.T_degC.min()}..{d.T_degC.max()} C: {T_C_list}')
+    return np.interp(T, d.T_degC, d.sigma_Sm)
 
 
 def mix_total_factor(ratio):
@@ -730,6 +875,32 @@ def fig_nacl(agg, size_in, credited=False):
 def fig_mgso4(agg, size_in, credited=False):
     fig, ax = plt.subplots(figsize=size_in)
     items = _mahboub_lines(ax, agg, 'MgSO4')
+
+    # Horne & Johnson (1966) 0.10124 mol/kg comparison points, interpolated
+    # to the panel isotherm temperatures inside their -2.28..+14.19 C range
+    # (-1 and 5 C of the Mahboub isotherms): open diamonds in the matching
+    # isotherm colours, one direct label with a thin leader. The dilute
+    # 0.001012 / 0.010124 series (sigma <= 0.12 S/m) would be illegible on
+    # these axes and are not drawn (module docstring, LITERATURE
+    # COMPARISONS).
+    hj = load_horne1966()
+    hj_m = 0.10124
+    hj_sub = hj[(abs(hj.conc_label_molL - hj_m) < 1e-9) & ~hj.k_suspect]
+    Ts_panel = sorted(agg[(agg.dataset == 'Mahboub2026')
+                          & (agg.solute == 'MgSO4')].T_C.unique())
+    Ts_hj = [T for T in Ts_panel
+             if hj_sub.temp_C.min() <= T <= hj_sub.temp_C.max()]
+    sig_hj = horne1966_sigma_at(Ts_hj, conc=hj_m)
+    for T, s in zip(Ts_hj, sig_hj):
+        ax.plot([hj_m], [s], 'D', ms=MS - 2.0, mfc='none', mec=tcolor(T),
+                mew=MEW, zorder=3.4)
+    ax.annotate('Horne & Johnson 1966\n(0.10 mol/kg)',
+                (hj_m, float(max(sig_hj))), xytext=(0.33, 0.42),
+                textcoords='data', ha='left', va='center', color='#555555',
+                fontsize=FS_NOTE - 4, style='italic', zorder=4,
+                arrowprops=dict(arrowstyle='-', color='#888888', lw=1.2,
+                                shrinkA=2, shrinkB=4))
+
     ax.set_xlim(0, 1.8)
     ax.set_ylim(0, None)
     ax.set_xlabel(r'MgSO$_4$ molality (mol/kg)')
@@ -815,6 +986,25 @@ def fig_others(agg, size_in, credited=False):
             dx, dy, ha, va = off[(solute, T)]
             _end_label(axL, g, 'molality', f'{SALT_TEX[solute]} {deg(T, 0)}',
                        col, dx=dx, dy=dy, ha=ha, va=va)
+    # Horne & Courant (1964) 0.100 mol/kg KCl, digitized from their Fig. 1,
+    # interpolated to 5 C -- the one panel KCl temperature inside their
+    # -0.98..+8.30 C range (20 C is outside; no extrapolation). Open diamond
+    # in the KCl green, direct label with a thin leader (module docstring,
+    # LITERATURE COMPARISONS).
+    hc_m, hc_T = 0.100, 5.0
+    hc_sig = float(horne1964_sigma_at([hc_T])[0])
+    k_col = SALT_COLORS['KCl']
+    axL.plot([hc_m], [hc_sig], 'D', ms=ms + 0.5, mfc='none', mec=k_col,
+             mew=MEW - 0.4, zorder=3.4)
+    # Direct label in the empty upper-left band (x < 0.7, y 11-14: left of
+    # the steep NH4Cl 25 / KCl 20 lines). The low-molality corner where the
+    # diamond sits is too dense for a nearby label or a clean leader, so the
+    # label carries the diamond glyph instead -- it is the only green open
+    # diamond on the panel.
+    axL.text(0.05, 13.35, '◇ Horne & Courant 1964\n    (digitized), KCl 5°C',
+             color=k_col, fontsize=FS_NOTE - 5, style='italic', ha='left',
+             va='top', zorder=4)
+
     axL.set_xlim(0, 2.0)
     axL.set_xticks([0, 0.5, 1.0, 1.5])   # no 2.0: keeps the panel gap clear
     axL.set_xlabel('Molality (mol/kg)')
