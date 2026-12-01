@@ -3,13 +3,19 @@
 Checks the Garrity probe-reading unit conversion, the date-based
 temperature-compensation split (pre-fix pages ~25 C-equivalent, post-fix 10 C
 and 5 C mixture pages in situ), the consolidation counts for the three
-datasets, and that the generated PNG/PDF/SVG files exist, with PNG aspect
-ratios matching the poster slots ('Picture 110'/'Picture 111') and SVGs
-carrying editable <text> elements (svg.fonttype='none').
+datasets, the McCleskey et al. (2012) percent-deviation table/CSV behind
+fig_1bar_mc12dev (one NaCl deviation recomputed by hand from the Table 1
+coefficients, speciated-salt rows traced back to
+mahboub2026/mahboub_mc12_deviations.csv), and that the generated PNG/PDF/SVG
+files exist, with PNG aspect ratios matching the poster slots
+('Picture 110'/'Picture 111') and SVGs carrying editable <text> elements
+(svg.fonttype='none').
 """
+import math
 import os
 import sys
 
+import pandas as pd
 import pytest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +25,8 @@ sys.path.insert(0, REPO)
 
 import benchtop_1bar as b1  # noqa: E402
 
-STEMS = ['fig_1bar_nacl', 'fig_1bar_mgso4', 'fig_1bar_others']
+STEMS = ['fig_1bar_nacl', 'fig_1bar_mgso4', 'fig_1bar_others',
+         'fig_1bar_mc12dev']
 ALL_STEMS = STEMS + [s + '_credited' for s in STEMS]
 
 
@@ -147,11 +154,103 @@ def test_consolidation_counts(agg):
     assert ((m.sigma_min <= m.sigma_Sm) & (m.sigma_Sm <= m.sigma_max)).all()
 
 
+@pytest.fixture(scope='module')
+def dev_csv():
+    return pd.read_csv(os.path.join(POSTER, 'benchtop_1bar_mc12dev.csv'))
+
+
+def test_mc12dev_nacl_hand_checked(dev_csv):
+    # sigma_MC12 for NaCl 0.5133 mol/kg at 25 C, computed HERE from the
+    # McCleskey et al. (2012) Table 1 coefficients (lambda0/A quadratics in
+    # T, Eq. 8 with the shared I = m for a fully dissociated 1:1 salt):
+    T, m = 25.0, 0.5133
+    sqI = math.sqrt(m)
+    lam_Na = (0.003763 * T**2 + 0.877 * T + 26.23
+              - (0.00027 * T**2 + 1.141 * T + 32.07) * sqI / (1 + 1.7 * sqI))
+    lam_Cl = (0.003817 * T**2 + 1.337 * T + 40.99
+              - (0.00613 * T**2 + 0.9469 * T + 22.01) * sqI / (1 + 1.5 * sqI))
+    sigma_mc12 = (lam_Na + lam_Cl) * m / 10.0   # mS/cm -> S/m
+    assert sigma_mc12 == pytest.approx(4.6495, abs=2e-4)   # hand value
+
+    r = dev_csv[(dev_csv.dataset == 'Mahboub2026') & (dev_csv.solute == 'NaCl')
+                & (dev_csv.molality == m) & (dev_csv.T_C == T)]
+    assert len(r) == 1
+    r = r.iloc[0]
+    assert r.mc12_source == 'direct'
+    assert r.sigma_mc12_Sm == pytest.approx(sigma_mc12, rel=1e-6)
+    # Measured: mean of the three Mahboub replicates 4.861/4.875/4.885 S/m
+    assert r.sigma_meas_Sm == pytest.approx((4.861 + 4.875 + 4.885) / 3)
+    assert r.dev_pct == pytest.approx(
+        100 * (r.sigma_meas_Sm / sigma_mc12 - 1), rel=1e-6)
+    assert r.dev_pct == pytest.approx(4.82, abs=0.01)   # hand value
+
+
+def test_mc12dev_speciated_rows_match_mahboub_csv(dev_csv):
+    # The associating salts cannot use the direct (fully dissociated) MC12;
+    # their rows must carry the speciation-based model of
+    # mahboub2026/mahboub_mc12_deviations.csv (model_corrected_Sm), and
+    # dev_pct must equal the replicate-mean deviation from that file.
+    src = pd.read_csv(os.path.join(REPO, 'mahboub2026',
+                                   'mahboub_mc12_deviations.csv'))
+    sp = dev_csv[dev_csv.mc12_source == 'mahboub_csv']
+    assert sorted(sp.solute.unique()) == ['MgSO4', 'NH4Cl', 'Na2CO3']
+    assert sorted(sp.T_C.unique()) == [-10.0, 25.0]
+    for _, r in sp.iterrows():
+        g = src[(src.compound == r.solute) & (src.molal == r.molality)
+                & (src.T_C == r.T_C) & (src.meas_Sm > 0)]
+        assert len(g) == 3                                  # 3 replicates
+        assert r.sigma_mc12_Sm == pytest.approx(g.model_corrected_Sm.iloc[0])
+        assert r.sigma_meas_Sm == pytest.approx(g.meas_Sm.mean())
+        assert r.dev_pct == pytest.approx(
+            100 * (g.meas_Sm.mean() / g.model_corrected_Sm.iloc[0] - 1))
+    # The frozen (below-eutectic, sigma = 0) 0.0249 m MgSO4 / -10 C sample
+    # is in the source CSV as a -100% row but must NOT be plotted.
+    assert len(sp[(sp.solute == 'MgSO4') & (sp.T_C == -10.0)
+                  & (sp.molality == 0.0249)]) == 0
+    assert (dev_csv.dev_pct > -50).all()
+
+
+def test_mc12dev_table_counts(agg, dev_csv):
+    dev = b1.mc12dev_table(agg)
+    # The CSV is the table minus the dev_lo/dev_hi error-bar helpers.
+    assert list(dev_csv.columns) == b1.MC12DEV_COLS
+    assert len(dev) == len(dev_csv) == 118
+    n = dev.groupby(['dataset', 'solute']).size()
+    assert n[('Mahboub2026', 'NaCl')] == 42     # 6 molalities x 7 T, direct
+    assert n[('Cortes2025', 'NaCl')] == 24      # raw readings, 20 C
+    assert n[('Garrity2026', 'NaCl')] == 15     # raw readings, vs MC12 25 C
+    assert n[('Cortes2025', 'KCl')] == 8        # 4 molalities x (20, 5) C
+    assert n[('Mahboub2026', 'MgSO4')] == 11    # 6 + 6 minus the frozen pt
+    assert n[('Mahboub2026', 'NH4Cl')] == 8
+    assert n[('Mahboub2026', 'Na2CO3')] == 10
+    assert (dev[dev.solute.isin(['NaCl', 'KCl'])].mc12_source == 'direct').all()
+    gar = dev[dev.dataset == 'Garrity2026']
+    assert (gar.T_C == 25.0).all()              # probe-compensated readings
+    assert sorted(dev[dev.solute == 'KCl'].T_C.unique()) == [5.0, 20.0]
+    # replicate-range helpers bracket the mean deviation
+    assert ((dev.dev_lo <= dev.dev_pct + 1e-12)
+            & (dev.dev_pct <= dev.dev_hi + 1e-12)).all()
+
+
+def test_mc12dev_svgs_carry_key_labels():
+    for stem in ('fig_1bar_mc12dev', 'fig_1bar_mc12dev_credited'):
+        svg = os.path.join(POSTER, stem + '.svg')
+        assert os.path.exists(svg), svg
+        with open(svg, encoding='utf-8') as f:
+            content = f.read()
+        assert '<text' in content
+        for snippet in ('beyond MC12 validity', 'KCl', 'McCleskey'):
+            assert snippet in content, f'{svg} missing {snippet!r}'
+    with open(os.path.join(POSTER, 'fig_1bar_mc12dev_credited.svg'),
+              encoding='utf-8') as f:
+        assert 'mahboub_mc12_deviations.csv' in f.read()
+
+
 def test_figures_exist_and_match_slot_aspect():
     from PIL import Image
     sizes = b1.slot_sizes_in()
     slot_of = {'fig_1bar_nacl': 'NaCl', 'fig_1bar_mgso4': 'MgSO4',
-               'fig_1bar_others': 'Others'}
+               'fig_1bar_others': 'Others', 'fig_1bar_mc12dev': 'Others'}
     for stem in ALL_STEMS:
         png = os.path.join(POSTER, stem + '.png')
         pdf = os.path.join(POSTER, stem + '.pdf')
