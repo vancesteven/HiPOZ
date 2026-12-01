@@ -142,10 +142,13 @@ McCLESKEY MODEL USAGE
   'mahboub_csv').
 * Validity: effective ionic strength <= 0.7 mol/kg (= molality for the 1:1
   salts), 0-95 C. Drawn as: solid-to-dashed transition at m = 0.7 on the
-  fig_nacl model curves; grey background shading for m > 0.7 on the left
-  fig_mc12dev panel; a text note on the right panel (there the limit is
-  solute-dependent in m -- I_eff up to 3-4x m -- and -10 C is below the
-  valid T range entirely).
+  fig_nacl model curves. On fig_mc12dev BOTH panels use one convention
+  (_dev_series, _mc12_limits): per point, solid line + filled symbol inside
+  the envelope, dashed + open outside it (speciated I_eff from the Mahboub
+  CSV's 'in_range' for the associating salts, where the limit is
+  solute-dependent in m; every T < 0 C run is outside), grey shading for
+  m > 0.7 mol/kg (outside for every salt, since I_eff >= m) and the same
+  note in each panel.
 * MC11 = McCleskey (2011) Table 3 NaCl sigma(m, T): NOT used in this script.
   It arbitrates the Garrity Gamry cell constant in K_resolution.md (via
   vessel_1bar_check.sigma_prior_nacl), which is where the K = 101.4 m^-1
@@ -523,10 +526,10 @@ def load_mahboub_mc12_csv():
     for (c, m, T), g in d.groupby(['compound', 'molal', 'T_C']):
         rows.append((c, float(m), float(T), g.meas_Sm.mean(),
                      g.model_corrected_Sm.iloc[0], g.meas_Sm.min(),
-                     g.meas_Sm.max()))
+                     g.meas_Sm.max(), bool(g.in_range.iloc[0])))
     return pd.DataFrame(rows, columns=['solute', 'molality', 'T_C',
                                        'sigma_meas', 'sigma_mc12',
-                                       'sigma_min', 'sigma_max'])
+                                       'sigma_min', 'sigma_max', 'in_range'])
 
 
 def mc12dev_table(agg):
@@ -543,16 +546,24 @@ def mc12dev_table(agg):
     speciation-based MC12 from mahboub_mc12_deviations.csv (mc12_source =
     'mahboub_csv'). dev_lo/dev_hi map the replicate range into deviation
     space (equal to dev_pct for single readings); they feed the figure's
-    error bars and are not written to the CSV."""
+    error bars and are not written to the CSV. mc12_valid (also not written)
+    marks points inside the MC12 validity envelope for the figure's
+    solid/filled vs dashed/open convention: I_eff <= 0.7 mol/kg and
+    0 <= T <= 95 C, with I_eff = m for the fully dissociated 1:1 salts and
+    the speciated I_eff of mahboub_mc12_deviations.csv ('in_range') for the
+    associating salts. It is a plotting attribute only; dev_pct is the same
+    for every point either way."""
     rows = []
 
     def add(dataset, solute, m, T, meas, mc12, src, lo=None, hi=None,
-            flagged=False):
+            flagged=False, valid=None):
+        if valid is None:   # direct MC12, fully dissociated 1:1: I_eff = m
+            valid = m <= MC12_VALID_M and 0.0 <= T <= 95.0
         rows.append(dict(
             dataset=dataset, solute=solute, molality=float(m), T_C=float(T),
             sigma_meas_Sm=meas, sigma_mc12_Sm=mc12,
             dev_pct=100.0 * (meas / mc12 - 1.0), mc12_source=src,
-            flagged=flagged,
+            flagged=flagged, mc12_valid=bool(valid),
             dev_lo=100.0 * ((meas if lo is None else lo) / mc12 - 1.0),
             dev_hi=100.0 * ((meas if hi is None else hi) / mc12 - 1.0)))
 
@@ -577,7 +588,8 @@ def mc12dev_table(agg):
     sp = load_mahboub_mc12_csv()
     for _, r in sp[sp.T_C.isin([25.0, -10.0])].iterrows():
         add('Mahboub2026', r.solute, r.molality, r.T_C, r.sigma_meas,
-            r.sigma_mc12, 'mahboub_csv', r.sigma_min, r.sigma_max)
+            r.sigma_mc12, 'mahboub_csv', r.sigma_min, r.sigma_max,
+            valid=r.in_range)
     return pd.DataFrame(rows)
 
 
@@ -902,126 +914,154 @@ BAND_COLOR = '#dfe9df'      # +-2% band: MC12's stated accuracy
 EXTRAP_COLOR = '#efefef'    # beyond-validity background shading
 
 
-def _dev_series(ax, g, col, warm, lw, ms, marker='o', line=True):
-    """One deviation-vs-molality series, fig_others conventions: warm ->
-    solid line + filled markers, cold -> dashed + open; error bars are the
-    replicate range mapped into deviation space (dev_lo/dev_hi)."""
+def _dev_series(ax, g, col, lw, ms, marker='o', line=True, alpha=1.0):
+    """One deviation-vs-molality series under the MC12-validity convention
+    shared by BOTH fig_mc12dev panels: points inside the MC12 envelope
+    (mc12_valid) get a solid line and filled markers, points outside it a
+    dashed line and open markers; the dashed run starts at the last valid
+    point so each line stays continuous. Error bars are the replicate range
+    mapped into deviation space (dev_lo/dev_hi)."""
     g = g.sort_values('molality')
+    v = g.mc12_valid.to_numpy(bool)
+    nv = int(v.sum())
+    # I_eff rises with m at fixed T, so the valid points form a low-m prefix.
+    assert v[:nv].all() and not v[nv:].any(), 'valid points not a prefix'
     if line:
-        ls = '-' if warm else '--'
-        kw = dict(solid_capstyle='round') if warm else dict(dashes=(5, 3))
-        ax.plot(g.molality, g.dev_pct, ls, color=col, lw=lw, zorder=2.5, **kw)
-    ax.errorbar(g.molality, g.dev_pct,
-                yerr=[g.dev_pct - g.dev_lo, g.dev_hi - g.dev_pct],
-                fmt=marker, ms=ms, mew=1.4 if warm else MEW - 0.4, color=col,
-                mfc=col if warm else 'none', mec=PAPER if warm else col,
-                capsize=0, elinewidth=ELW, zorder=3)
+        if nv >= 2:
+            ax.plot(g.molality.iloc[:nv], g.dev_pct.iloc[:nv], '-', color=col,
+                    lw=lw, zorder=2.5, solid_capstyle='round', alpha=alpha)
+        start = max(nv - 1, 0)
+        if len(g) - start >= 2:
+            ax.plot(g.molality.iloc[start:], g.dev_pct.iloc[start:], '--',
+                    color=col, lw=lw, zorder=2.5, dashes=(4, 2.5), alpha=alpha)
+    for valid in (True, False):
+        s = g[v == valid]
+        if s.empty:
+            continue
+        ax.errorbar(s.molality, s.dev_pct,
+                    yerr=[s.dev_pct - s.dev_lo, s.dev_hi - s.dev_pct],
+                    fmt=marker, ms=ms, mew=1.2 if valid else MEW - 0.8,
+                    color=col, mfc=col if valid else PAPER,
+                    mec=PAPER if valid else col, capsize=0,
+                    elinewidth=ELW - 0.6, zorder=3, alpha=alpha)
+
+
+MC12_LIMIT_NOTE = ('beyond MC12 validity\n'
+                   r'(I$_\mathrm{eff}$ > 0.7 mol/kg or T < 0°C):' '\n'
+                   'dashed lines, open symbols')
+DEV_YLABEL = ('Deviation from MC12 (%)\n'
+              r'$100\,(\sigma_\mathrm{meas}-\sigma_\mathrm{MC12})'
+              r'\,/\,\sigma_\mathrm{MC12}$')
+
+
+def _mc12_limits(ax, xmax):
+    """Identical validity decoration for both fig_mc12dev panels: grey
+    shading for m > 0.7 mol/kg (beyond the envelope for EVERY salt shown,
+    since I_eff >= m for all of them) and the same note explaining the
+    per-point solid/filled vs dashed/open convention, which also covers the
+    solute-dependent I_eff limit below m = 0.7 and the T < 0 C runs."""
+    ax.axvspan(MC12_VALID_M, xmax, color=EXTRAP_COLOR, zorder=0.3)
+    ax.text(0.5 * (MC12_VALID_M + xmax) - 0.05, 0.985, MC12_LIMIT_NOTE,
+            transform=ax.get_xaxis_transform(), color='#777777',
+            fontsize=FS_NOTE - 5, style='italic', ha='center', va='top',
+            zorder=4, linespacing=1.05)
 
 
 def fig_mc12dev(dev, size_in, credited=False):
-    """Percent deviation from McCleskey et al. (2012) vs molality, at the
-    fig_1bar_others slot size. Two subpanels (independent y: the speciated
-    salts deviate by tens of percent, the 1:1 salts by ~10):
-      - left, 'NaCl & KCl': direct MC12 (fully dissociated). Mahboub NaCl
-        isotherms at all 7 T (tcolor, T labels at line ends), Cortes NaCl
-        20 C open squares, Garrity NaCl ~25 C open triangles (probe-
-        compensated, vs MC12 at 25 C), Garrity Gamry 22.7 C open diamonds
+    """Percent deviation from McCleskey et al. (2012),
+    dev = 100 (sigma_meas - sigma_MC12) / sigma_MC12 (as the y-label states),
+    vs molality, at the fig_1bar_others slot size. Two subpanels with
+    independent y (the speciated salts deviate by tens of percent, the 1:1
+    salts by ~10) but the SAME x range and the SAME validity decoration
+    (_dev_series / _mc12_limits): solid line + filled symbol inside the MC12
+    envelope (I_eff <= 0.7 mol/kg, 0-95 C), dashed + open outside it, grey
+    shading for m > 0.7 mol/kg (outside for every salt), one shared note.
+      - left, 'NaCl & KCl': direct MC12 (fully dissociated, I_eff = m).
+        Mahboub NaCl isotherms at all 7 T (tcolor, T labels at line ends),
+        Cortes NaCl 20 C squares, Garrity NaCl ~25 C triangles (probe-
+        compensated, vs MC12 at 25 C), Garrity Gamry 22.7 C diamonds
         (triplet means vs MC12 at ~22.7 C; the flagged 2.0 mol/kg point
         half-tone + 'prep?'), Cortes KCl at 20/5 C in the fig_others KCl
         green.
-      - right, 'speciated salts': MgSO4, NH4Cl, Na2CO3 at 25 / -10 C with
-        the WATEQ4F-speciation MC12 from mahboub_mc12_deviations.csv
-        (associating salts: MC12 from total molality would be wrong).
-    Both panels: zero line, light +-2% band (MC12's stated accuracy) and, on
-    the left, grey shading beyond the validated ionic strength
-    (m > 0.7 mol/kg for these 1:1 salts). On the right the validity limit is
-    solute-dependent in m (I_eff: 3m for Na2CO3, up to 4m for MgSO4) and
-    -10 C is below the 0-95 C range, so a note replaces the shading."""
+      - right, 'Speciated salts': MgSO4, NH4Cl, Na2CO3 at 25 / -10 C with
+        the WATEQ4F-speciation MC12 and speciated I_eff ('in_range') from
+        mahboub_mc12_deviations.csv (associating salts: MC12 from total
+        molality would be wrong). Colour = salt, T in the line label.
+    Both panels also carry the zero line and a light +-2% band (MC12's
+    stated accuracy)."""
     fig, (axL, axR) = plt.subplots(1, 2, figsize=size_in)
-    lw, ms = LW - 0.8, MS - 3.0
+    lw, ms = LW - 1.0, MS - 4.0
     grey = '#444444'
+    xmax = 3.15
 
     # ---- left: NaCl + KCl against direct (fully dissociated) MC12.
-    xmaxL, yloL, yhiL = 3.05, -18.0, 27.0
-    axL.axvspan(MC12_VALID_M, xmaxL, color=EXTRAP_COLOR, zorder=0.3)
+    yloL, yhiL = -21.0, 28.0
     mah = dev[(dev.dataset == 'Mahboub2026') & (dev.solute == 'NaCl')]
     items = []
     for T in sorted(mah.T_C.unique()):
         g = mah[mah.T_C == T].sort_values('molality')
         col = tcolor(T)
-        _dev_series(axL, g, col, True, lw, ms)
+        _dev_series(axL, g, col, lw, ms)
         items.append((g.molality.iloc[-1], g.dev_pct.iloc[-1], deg(T, 0), col))
     co = dev[(dev.dataset == 'Cortes2025') & (dev.solute == 'NaCl')]
-    axL.plot(co.molality, co.dev_pct, 's', ms=ms, mfc='none', mec=tcolor(20),
-             mew=MEW - 0.4, zorder=3.4)
+    _dev_series(axL, co, tcolor(20), lw, ms, marker='s', line=False)
     ga = dev[(dev.dataset == 'Garrity2026') & (dev.solute == 'NaCl')]
-    axL.plot(ga.molality, ga.dev_pct, '^', ms=ms + 1.0, mfc='none',
-             mec=tcolor(25), mew=MEW - 0.4, zorder=3.4)
-    # Garrity Gamry 22.7 C triplet aggregates vs MC12 at ~22.7 C, open
-    # diamonds; the flagged 2.0 mol/kg (prep-suspect) point half-tone with
-    # a 'prep?' tag (module docstring, EXCLUSIONS AND FLAGS).
+    _dev_series(axL, ga, tcolor(25), lw, ms + 1.0, marker='^', line=False)
+    # Garrity Gamry 22.7 C triplet aggregates vs MC12 at ~22.7 C, diamonds;
+    # the flagged 2.0 mol/kg (prep-suspect) point half-tone with a 'prep?'
+    # tag (module docstring, EXCLUSIONS AND FLAGS).
     gg = dev[dev.dataset == 'garrity_gamry']
     gg_col = tcolor(22.7)
     for flag in (False, True):
-        sub = gg[gg.flagged == flag]
-        axL.plot(sub.molality, sub.dev_pct, 'D', ms=ms + 0.5, mfc='none',
-                 mec=gg_col, mew=MEW - 0.4, zorder=3.4,
-                 alpha=0.4 if flag else 1.0)
-    # Its label: the 0.5-1.5 clusters are dense, so the label sits in the
-    # empty band below the zero line with a thin leader to the 0.75 mol/kg
-    # diamond.
+        _dev_series(axL, gg[gg.flagged == flag], gg_col, lw, ms + 0.5,
+                    marker='D', line=False, alpha=0.4 if flag else 1.0)
     axL.annotate('22.7°C',
                  (0.75, gg[gg.molality == 0.75].dev_pct.iloc[0]),
-                 xytext=(0.80, -5.0), textcoords='data', ha='center',
+                 xytext=(0.80, -5.5), textcoords='data', ha='center',
                  va='top', color=gg_col, fontsize=FS_NOTE - 4,
                  fontweight='bold', zorder=4,
-                 arrowprops=dict(arrowstyle='-', color=gg_col, lw=1.4,
-                                 shrinkA=2, shrinkB=2))
+                 arrowprops=dict(arrowstyle='-', color=gg_col, lw=1.2,
+                                 shrinkA=2, shrinkB=3))
     gg_fl = gg[gg.flagged]
     axL.annotate('prep?', (gg_fl.molality.iloc[0], gg_fl.dev_pct.iloc[0]),
-                 xytext=(8, 2), textcoords='offset points', ha='left',
-                 va='bottom', color=gg_col, fontsize=FS_NOTE - 5,
+                 xytext=(0, -9), textcoords='offset points', ha='center',
+                 va='top', color=gg_col, fontsize=FS_NOTE - 5,
                  style='italic', zorder=4)
     kcl = dev[dev.solute == 'KCl']
     k_col = SALT_COLORS['KCl']
-    for T, warm in ((20.0, True), (5.0, False)):
-        g = kcl[kcl.T_C == T]
-        _dev_series(axL, g, k_col, warm, lw, ms)
-    # KCl labels: the wedge right of the line ends (m = 1.5) is blocked by
-    # the 1.7112 mol/kg Mahboub error-bar column, so both labels sit in the
-    # empty band above/right of it, tied to their line ends by thin leaders.
-    for T, xy, xytext in ((5.0, (1.53, 5.9), (1.58, 9.3)),
-                          (20.0, (1.54, 2.2), (2.04, 5.9))):
+    for T in (20.0, 5.0):
+        _dev_series(axL, kcl[kcl.T_C == T], k_col, lw, ms)
+    # KCl labels: the wedge right of the line ends (m = 1.5) is crowded by
+    # the Mahboub 1.71 mol/kg column, so both sit in the empty band above,
+    # tied to their line ends by thin leaders.
+    for T in (5.0, 20.0):
+        g = kcl[kcl.T_C == T].sort_values('molality')
+        xy = (g.molality.iloc[-1], g.dev_pct.iloc[-1])
+        xytext = (1.62, 11.0) if T == 5.0 else (2.05, 7.0)
         axL.annotate(f'KCl {deg(T, 0)}', xy, xytext=xytext, ha='left',
-                     va='bottom' if T == 5 else 'center', color=k_col,
-                     fontsize=FS_NOTE - 3, fontweight='bold', zorder=4,
-                     arrowprops=dict(arrowstyle='-', color=k_col, lw=1.4,
-                                     shrinkA=2, shrinkB=2))
-    # Cortes 20 C squares: label left of the lower 0.5 mol/kg session
-    # cluster (same tan as the Mahboub 20 C line: same temperature).
+                     va='center', color=k_col, fontsize=FS_NOTE - 3,
+                     fontweight='bold', zorder=4,
+                     arrowprops=dict(arrowstyle='-', color=k_col, lw=1.2,
+                                     shrinkA=2, shrinkB=3))
+    # Cortes 20 C squares: label left of the 0.5 mol/kg session cluster
+    # (same tan as the Mahboub 20 C line: same temperature).
     axL.annotate('20°C', (0.5, 6.55), xytext=(-9, 0),
                  textcoords='offset points', ha='right', va='center',
                  color=tcolor(20), fontsize=FS_NOTE - 3, fontweight='bold',
                  zorder=4)
-    # Garrity ~25 C triangles: label left of the isolated 2.0 mol/kg cluster
-    # (below it would collide with the credited attribution block).
+    # Garrity ~25 C triangles: label left of the isolated 2.0 mol/kg cluster.
     axL.annotate('≈25°C', (2.0, ga[ga.molality == 2.0].dev_pct.mean()),
-                 xytext=(-14, 10), textcoords='offset points', ha='right',
+                 xytext=(-12, 0), textcoords='offset points', ha='right',
                  va='center', color=tcolor(25), fontsize=FS_NOTE - 3,
                  fontweight='bold', zorder=4)
-    axL.set_xlim(0, xmaxL)
-    axL.set_xticks([0, 0.5, 1.0, 1.5, 2.0, 2.5])
     axL.set_ylim(yloL, yhiL)
     axL.set_yticks(np.arange(-15, yhiL, 5))
-    axL.set_ylabel('Deviation from\nMcCleskey et al. (2012) (%)',
-                   fontsize=FS_AXLAB - 4)
-    axL.text(1.85, yhiL - 1.0, 'beyond MC12 validity\n(m > 0.7 mol/kg)',
-             color='#888888', fontsize=FS_NOTE - 5, style='italic',
-             ha='center', va='top', zorder=4)
+    axL.set_ylabel(DEV_YLABEL, fontsize=FS_AXLAB - 6, linespacing=1.3,
+                   labelpad=2)
     if credited:
-        axL.text(0.03, 0.02, 'NaCl: Mahboub et al. (2026),\n'
-                 '  Cortes (2025) squares,\n  Garrity (2026) probe triangles\n'
-                 '  (≈25°C probe-comp.),\n  Gamry diamonds\n'
+        axL.text(0.02, 0.02, 'NaCl: ● Mahboub et al. (2026)\n'
+                 '  □ Cortes (2025), ◇ Garrity Gamry\n'
+                 '  △ Garrity probe (≈25°C comp.)\n'
                  'KCl: Cortes (2025)',
                  transform=axL.transAxes, ha='left', va='bottom', color=grey,
                  fontsize=FS_NOTE - 6, style='italic', zorder=4,
@@ -1029,49 +1069,48 @@ def fig_mc12dev(dev, size_in, credited=False):
 
     # ---- right: associating salts vs the speciation-based MC12 of
     # mahboub_mc12_deviations.csv (25 / -10 C, fig_others colours).
-    # (dx, dy, ha, va) per (solute, T), tuned visually. Na2CO3 -10 C is
-    # labelled at its line START (the end-of-line wedge at y ~ 12-16 is
-    # taken by the NH4Cl -10 C run and the MgSO4 -10 C label).
-    off = {('MgSO4', 25): (0.06, 0, 'left', 'center'),
-           ('MgSO4', -10): (0.06, 0, 'left', 'center'),
-           ('NH4Cl', 25): (0.06, 0, 'left', 'center'),
-           ('NH4Cl', -10): (0.06, 0, 'left', 'center'),
-           ('Na2CO3', 25): (0.06, 0, 'left', 'center')}
+    # Labels at line ends except Na2CO3 -10 C, labelled (two lines) right
+    # of its descending run (its end-of-line wedge at y ~ 12-16 is taken by
+    # NH4Cl -10 C).
     for solute in ('MgSO4', 'NH4Cl', 'Na2CO3'):
         col = SALT_COLORS[solute]
         sub = dev[dev.solute == solute]
-        for T, warm in ((25.0, True), (-10.0, False)):
+        for T in (25.0, -10.0):
             g = sub[sub.T_C == T]
-            _dev_series(axR, g, col, warm, lw, ms)
-            if (solute, int(T)) not in off:
+            _dev_series(axR, g, col, lw, ms)
+            if (solute, T) == ('Na2CO3', -10.0):
                 continue
-            dx, dy, ha, va = off[(solute, int(T))]
+            # Na2CO3 25 C: lifted off its end point to clear the credit line.
+            dy = 6.0 if (solute, T) == ('Na2CO3', 25.0) else 0.0
             _end_label(axR, g.rename(columns={'dev_pct': 'sigma_Sm'}),
                        'molality', f'{SALT_TEX[solute]} {deg(T, 0)}', col,
-                       dx=dx, dy=dy, ha=ha, va=va)
-    axR.text(0.16, 29.5, f"{SALT_TEX['Na2CO3']} {deg(-10, 0)}",
+                       dx=0.06, dy=dy)
+    axR.text(0.56, 21.0, f"{SALT_TEX['Na2CO3']}\n{deg(-10, 0)}",
              color=SALT_COLORS['Na2CO3'], fontsize=FS_NOTE - 3,
              fontweight='bold', ha='left', va='center', zorder=4)
-    axR.set_xlim(0, 3.15)
-    axR.set_xticks([0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
-    axR.set_ylim(-20, 63)
-    axR.set_yticks(np.arange(-20, 63, 10))
-    note = ('speciated MC12 (WATEQ4F)' + (':\nmahboub_mc12_deviations.csv'
-                                          if credited else '')
-            + '\nvalidity: I$_{eff}$ ≤ 0.7 mol/kg, 0–95°C\n'
-              '(most points beyond; −10°C all)')
-    axR.text(0.97, 0.97, note, transform=axR.transAxes, ha='right', va='top',
-             color='#888888', fontsize=FS_NOTE - 5, style='italic', zorder=4)
-    for ax, title in ((axL, 'NaCl & KCl'), (axR, 'Speciated salts')):
-        ax.axhline(0.0, color='#777777', lw=1.8, zorder=1.2)
+    axR.set_ylim(-20, 66)
+    axR.set_yticks(np.arange(-20, 66, 10))
+    if credited:
+        axR.text(0.975, 0.02, 'MC12: McCleskey et al. (2012);\n'
+                 'speciated values:\nmahboub_mc12_deviations.csv',
+                 transform=axR.transAxes, ha='right', va='bottom', color=grey,
+                 fontsize=FS_NOTE - 6, style='italic', zorder=4,
+                 linespacing=1.0)
+
+    for ax, title in ((axL, 'NaCl & KCl vs MC12'),
+                      (axR, 'Speciated salts vs MC12')):
+        _mc12_limits(ax, xmax)
+        ax.axhline(0.0, color='#777777', lw=1.6, zorder=1.2)
         ax.axhspan(-2, 2, color=BAND_COLOR, zorder=0.4)
-        ax.grid(True, color='#dcdcdc', lw=1.2)
+        ax.grid(True, color='#e4e4e4', lw=1.0)
         ax.set_axisbelow(True)
+        ax.set_xlim(0, xmax)
+        ax.set_xticks([0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+        ax.set_xticklabels(['0', '0.5', '1', '1.5', '2', '2.5', '3'])
         ax.set_xlabel('Molality (mol/kg)')
-        ax.text(0.975, 0.03, title, transform=ax.transAxes, ha='right',
-                va='bottom', fontsize=FS_NOTE, color=grey, style='italic')
-    fig.subplots_adjust(left=0.135, right=0.99, top=0.965, bottom=0.165,
-                        wspace=0.24)
+        ax.set_title(title, fontsize=FS_NOTE - 1, color=grey, pad=6)
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.925, bottom=0.165,
+                        wspace=0.27)
     place_labels(axL, items, fs=FS_LABEL - 5, x_off_frac=0.008)
     return fig
 

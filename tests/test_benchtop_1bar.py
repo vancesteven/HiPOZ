@@ -289,11 +289,20 @@ def test_mc12dev_svgs_carry_key_labels():
         with open(svg, encoding='utf-8') as f:
             content = f.read()
         assert '<text' in content
-        for snippet in ('beyond MC12 validity', 'KCl', 'McCleskey'):
+        # Both panels carry the SAME validity note (one copy each), and the
+        # y-label states the computed formula, 100 (meas - MC12) / MC12
+        # (matplotlib keeps the mathtext source as an SVG comment).
+        for snippet in ('KCl', 'Deviation from MC12',
+                        r'\sigma_\mathrm{meas}-\sigma_\mathrm{MC12})'
+                        r'\,/\,\sigma_\mathrm{MC12}'):
             assert snippet in content, f'{svg} missing {snippet!r}'
+        for snippet in ('beyond MC12 validity', 'dashed lines, open symbols'):
+            assert content.count(snippet) == 2, f'{svg}: {snippet!r} not x2'
     with open(os.path.join(POSTER, 'fig_1bar_mc12dev_credited.svg'),
               encoding='utf-8') as f:
-        assert 'mahboub_mc12_deviations.csv' in f.read()
+        content = f.read()
+    assert 'mahboub_mc12_deviations.csv' in content
+    assert 'McCleskey et al. (2012)' in content
 
 
 def test_figures_exist_and_match_slot_aspect():
