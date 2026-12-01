@@ -1,0 +1,66 @@
+# Fisher, F. H. (1962), The effect of pressure on the equilibrium of magnesium sulfate,
+# J. Phys. Chem. 66(9), 1607-1611, doi:10.1021/j100815a010. K2SO4 at 25 C (25 +/- 0.05 C),
+# Teflon cell. Transcribed from papers/fisher1962.pdf (scan, pages rendered at 400-600 dpi),
+# Claude Code 2026-12-01. Status: checked by re-reading (independent re-render at 550-600 dpi
+# with crops); not signed off. Units AS PUBLISHED - no conversions.
+# c0 = atmospheric-pressure concentration (mol/L), as printed. Pressures are nominal table
+# pressures except kappa_cell_raw (Appendix B actual run pressures 1, 478, 985, 1495, 2001 atm).
+# quantity:
+#   Lp_over_L1            Table III, Lambda_p/Lambda_1 (equivalent conductance ratio), p. 1608;
+#                         water-conductance and cell-constant (Lp*) corrections applied by the author.
+#   Lambda0               Table V, K2SO4 row: Lambda_p^0 at infinite dilution; 1-atm value in parentheses.
+#   kappa_ratio           Table IX, Lambda_p rho_r/Lambda_1 = kappa_p/kappa_1 for 0.01 M K2SO4,
+#                         'Fisher' column (interpolated by the author for the 0.01 M comparison).
+#   kappa_ratio_AdamsHall Table IX, 'Adams and Hall' column (ref. 20, J. Phys. Chem. 35, 2145 (1931));
+#                         literature comparison values, not this work's measurements.
+#   L1_cell               Appendix A, 1-atm cell constant L1 (cm-1).
+#   kappa_cell_raw        Appendix B, raw cell conductance as measured (mmho for 0.02207 M,
+#                         umho otherwise); NOT corrected for water or cell constant; P_atm = 1
+#                         with note 'next day' is the reading the day after the pressure run.
+# Concentration note: Table III prints the top concentration as 220.6 x 10^-4 (= 0.02206 M);
+# Appendix A and Appendix B print .02207 / 0.02207 M. Each stored as printed.
+quantity,c0_molL,P_atm,value,unit,journal_page,pdf_page,note
+Lp_over_L1,0.0005,500,1.015,1,1608,2,
+Lp_over_L1,0.0005,1000,1.016,1,1608,2,
+Lp_over_L1,0.0005,1500,1.007,1,1608,2,
+Lp_over_L1,0.0005,2000,0.995,1,1608,2,
+Lp_over_L1,0.002,500,1.016,1,1608,2,
+Lp_over_L1,0.002,1000,1.017,1,1608,2,
+Lp_over_L1,0.002,1500,1.011,1,1608,2,
+Lp_over_L1,0.002,2000,0.998,1,1608,2,
+Lp_over_L1,0.02206,500,1.021,1,1608,2,printed C x 10^4 = 220.6
+Lp_over_L1,0.02206,1000,1.029,1,1608,2,printed C x 10^4 = 220.6
+Lp_over_L1,0.02206,1500,1.026,1,1608,2,printed C x 10^4 = 220.6
+Lp_over_L1,0.02206,2000,1.018,1,1608,2,printed C x 10^4 = 220.6
+Lambda0,,1,153.52,ohm-1 cm2 equiv-1,1609,3,printed in parentheses
+Lambda0,,500,155.7,ohm-1 cm2 equiv-1,1609,3,
+Lambda0,,1000,155.8,ohm-1 cm2 equiv-1,1609,3,
+Lambda0,,1500,154.0,ohm-1 cm2 equiv-1,1609,3,
+Lambda0,,2000,152.1,ohm-1 cm2 equiv-1,1609,3,
+kappa_ratio,0.01,500,1.041,1,1609,3,interpolated to 0.01 M by the author
+kappa_ratio,0.01,1000,1.065,1,1609,3,interpolated to 0.01 M by the author
+kappa_ratio,0.01,2000,1.084,1,1609,3,interpolated to 0.01 M by the author
+kappa_ratio_AdamsHall,0.01,500,1.0381,1,1609,3,Adams and Hall (ref. 20)
+kappa_ratio_AdamsHall,0.01,1000,1.0644,1,1609,3,Adams and Hall (ref. 20)
+kappa_ratio_AdamsHall,0.01,2000,1.0894,1,1609,3,Adams and Hall (ref. 20)
+L1_cell,0.0005,1,0.696,cm-1,1610,4,printed conc. .0005000
+L1_cell,0.002,1,0.699,cm-1,1610,4,printed conc. .002000
+L1_cell,0.02207,1,0.732,cm-1,1610,4,printed conc. .02207
+kappa_cell_raw,0.02207,1,7.163,mmho,1610,4,
+kappa_cell_raw,0.02207,478,7.501,mmho,1610,4,
+kappa_cell_raw,0.02207,985,7.746,mmho,1610,4,
+kappa_cell_raw,0.02207,1495,7.909,mmho,1610,4,
+kappa_cell_raw,0.02207,2001,8.006,mmho,1610,4,
+kappa_cell_raw,0.02207,1,7.137,mmho,1610,4,next day
+kappa_cell_raw,0.002,1,805.8,umho,1610,4,
+kappa_cell_raw,0.002,478,839.4,umho,1610,4,
+kappa_cell_raw,0.002,985,862.2,umho,1610,4,
+kappa_cell_raw,0.002,1495,876.7,umho,1610,4,
+kappa_cell_raw,0.002,2001,884.6,umho,1610,4,
+kappa_cell_raw,0.002,1,807.2,umho,1610,4,next day
+kappa_cell_raw,0.0005,1,205.0,umho,1610,4,
+kappa_cell_raw,0.0005,478,213.6,umho,1610,4,
+kappa_cell_raw,0.0005,985,219.7,umho,1610,4,
+kappa_cell_raw,0.0005,1495,223.1,umho,1610,4,
+kappa_cell_raw,0.0005,2001,225.7,umho,1610,4,
+kappa_cell_raw,0.0005,1,205.4,umho,1610,4,next day

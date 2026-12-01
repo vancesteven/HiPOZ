@@ -1,0 +1,103 @@
+# Fisher, F. H. (1962), The effect of pressure on the equilibrium of magnesium sulfate,
+# J. Phys. Chem. 66(9), 1607-1611, doi:10.1021/j100815a010. Water constants (Table I),
+# conductivity/activity-coefficient equation constants (Table II), pressure-dependent cell
+# constant factor Lp* (Appendix A), and the Appendix B water-conductance and lead-resistance
+# rows. Transcribed from papers/fisher1962.pdf (scan, pages rendered at 400-600 dpi),
+# Claude Code 2026-12-01. Status: checked by re-reading (independent re-render at 550-600 dpi
+# crops); not signed off. Units AS PUBLISHED - no conversions.
+# NOTE: the Table I rho_r (relative density of water, Dorsey) column is already transcribed
+# in fisher_1962_kcl_25C.csv (and in ThermoLit data/fisher_1962/table1_rho_r_water_25C.csv)
+# and is NOT repeated here.
+# quantity (all at 25 C):
+#   epsilon          Table I, dielectric constant of water (Owen-Brinkley eq. 5 with
+#                    B = 2885 atm from Gibson), p. 1608.
+#   epsilonT         Table I, epsilon x T (T = absolute temperature), as printed.
+#   sqrt_epsilonT    Table I, (epsilon T)^1/2, as printed.
+#   epsilonT_3_2     Table I, (epsilon T)^3/2 x 10^-6, as printed (value is in units of 10^6).
+#   eta              Table I, viscosity of water (poise), interpolated from Bridgman, p. 1607-1608.
+#   R_eq             Table II, R in the conductance equation (Davies-Otter-Prue form, eq. 3);
+#                    per Appendix C, R = 2.801e6 |z1 z2| q / ((epsilon T)^3/2 (1 + sqrt(q)));
+#                    printed values are evaluated for the 2-2 electrolyte (MgSO4: |z1 z2| = 4, q = 1/2).
+#   E_eq             Table II, E in eq. 3; per Appendix C, E = 41.25(|z1| + |z2|)/(eta (epsilon T)^1/2);
+#                    printed values are evaluated for the 2-2 electrolyte (|z1| + |z2| = 4).
+#   B_eq             Table II, B in the Debye-Hueckel denominator (B a-ring sqrt(I));
+#                    per Appendix C, B = 5.209e9/(epsilon T)^1/2 (printed values folded to the
+#                    Angstrom scale of a-ring).
+#   A_eq             Table II, A in -log f = A|z1 z2| sqrt(I)/(1 + B a-ring sqrt(I));
+#                    per Appendix C, A = 1.8246e6/(epsilon T)^3/2.
+#   a_ring_MgSO4     Table II, a-ring for MgSO4 (Angstroms): Bjerrum critical distance for a
+#                    2-2 electrolyte in water at 25 C (14.28 A at 1 atm, varying inversely
+#                    with the dielectric constant).
+#   Lp_star          Appendix A: multiply the 1-atm cell constant L1 by Lp* to get the cell
+#                    constant Lp at pressure P (Teflon-cell compression correction, determined
+#                    from 0.02 M KCl in the Teflon cell vs 0.01 M KCl in a glass-bar cell;
+#                    Lp* = 1 at 1 atm by definition, not printed).
+#   kappa_water      Appendix B 'Water' row: raw cell conductance of the water (umho), Teflon
+#                    cell without glass bar, at the actual run pressures (1, 478, 985, 1495,
+#                    2001 atm); no next-day (1a) entry printed.
+#   R_lead           Appendix B 'Series lead resistance' row (ohm); corrected where necessary.
+quantity,P_atm,value,unit,journal_page,pdf_page,note
+epsilon,1,78.54,1,1608,2,
+epsilon,500,80.81,1,1608,2,
+epsilon,1000,82.88,1,1608,2,
+epsilon,1500,84.80,1,1608,2,
+epsilon,2000,86.57,1,1608,2,
+epsilonT,1,23417,K,1608,2,
+epsilonT,500,24094,K,1608,2,
+epsilonT,1000,24712,K,1608,2,
+epsilonT,1500,25284,K,1608,2,
+epsilonT,2000,25812,K,1608,2,
+sqrt_epsilonT,1,153.0,K^1/2,1608,2,
+sqrt_epsilonT,500,155.2,K^1/2,1608,2,
+sqrt_epsilonT,1000,157.2,K^1/2,1608,2,
+sqrt_epsilonT,1500,159.0,K^1/2,1608,2,
+sqrt_epsilonT,2000,160.7,K^1/2,1608,2,
+epsilonT_3_2,1,3.583,1e6 K^3/2,1608,2,
+epsilonT_3_2,500,3.739,1e6 K^3/2,1608,2,
+epsilonT_3_2,1000,3.885,1e6 K^3/2,1608,2,
+epsilonT_3_2,1500,4.020,1e6 K^3/2,1608,2,
+epsilonT_3_2,2000,4.148,1e6 K^3/2,1608,2,
+eta,1,0.008937,poise,1608,2,
+eta,500,0.009014,poise,1608,2,
+eta,1000,0.009132,poise,1608,2,
+eta,1500,0.009314,poise,1608,2,
+eta,2000,0.009604,poise,1608,2,
+R_eq,1,0.9157,1,1608,2,
+R_eq,500,0.8775,1,1608,2,
+R_eq,1000,0.8445,1,1608,2,
+R_eq,1500,0.8161,1,1608,2,
+R_eq,2000,0.7910,1,1608,2,
+E_eq,1,120.64,1,1608,2,
+E_eq,500,117.9,1,1608,2,
+E_eq,1000,114.8,1,1608,2,
+E_eq,1500,111.4,1,1608,2,
+E_eq,2000,106.9,1,1608,2,
+B_eq,1,0.3286,1/Angstrom sqrt(mol/L),1608,2,
+B_eq,500,0.3239,1/Angstrom sqrt(mol/L),1608,2,
+B_eq,1000,0.3198,1/Angstrom sqrt(mol/L),1608,2,
+B_eq,1500,0.3162,1/Angstrom sqrt(mol/L),1608,2,
+B_eq,2000,0.3129,1/Angstrom sqrt(mol/L),1608,2,
+A_eq,1,0.5092,sqrt(L/mol),1608,2,
+A_eq,500,0.4880,sqrt(L/mol),1608,2,
+A_eq,1000,0.4696,sqrt(L/mol),1608,2,
+A_eq,1500,0.4538,sqrt(L/mol),1608,2,
+A_eq,2000,0.4398,sqrt(L/mol),1608,2,
+a_ring_MgSO4,1,14.28,Angstrom,1608,2,
+a_ring_MgSO4,500,13.88,Angstrom,1608,2,
+a_ring_MgSO4,1000,13.53,Angstrom,1608,2,
+a_ring_MgSO4,1500,13.23,Angstrom,1608,2,
+a_ring_MgSO4,2000,12.95,Angstrom,1608,2,
+Lp_star,500,0.995,1,1610,4,
+Lp_star,1000,0.990,1,1610,4,
+Lp_star,1500,0.985,1,1610,4,
+Lp_star,2000,0.980,1,1610,4,
+kappa_water,1,1.1,umho,1610,4,
+kappa_water,478,1.5,umho,1610,4,
+kappa_water,985,1.9,umho,1610,4,
+kappa_water,1495,2.5,umho,1610,4,
+kappa_water,2001,3.1,umho,1610,4,
+R_lead,1,0.2,ohm,1610,4,
+R_lead,478,0.2,ohm,1610,4,
+R_lead,985,0.2,ohm,1610,4,
+R_lead,1495,0.2,ohm,1610,4,
+R_lead,2001,0.2,ohm,1610,4,
