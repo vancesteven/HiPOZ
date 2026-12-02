@@ -114,7 +114,7 @@ def test_horne1964_loader_and_interpolation_hand_checked():
     # the interpolation support
     assert d.flagged.sum() == 6
     assert sorted(d[d.flagged].T_degC) == [-0.98, 3.77, 5.14, 5.38, 5.62,
-                                           8.30]
+                                           8.40]
     # 5 C (the one fig_others KCl panel temperature inside range) then
     # interpolates the nearest CLEAN neighbours 4.96 and 6.76 C (5.14/5.38/
     # 5.62 are flagged): by hand 0.8225 + (0.04/1.80)*(0.8632-0.8225)

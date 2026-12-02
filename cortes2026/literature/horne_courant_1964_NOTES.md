@@ -84,3 +84,22 @@ end of that range, including slightly supercooled states. Overlap points:
   experimental scatter; they are suitable as a qualitative/semi-quantitative check on
   low-temperature extrapolations of conductivity models (e.g., McCleskey-type T
   dependence below 5 °C), not as calibration-grade reference values.
+
+## Independent cross-check (ChatGPT digitization, 2026-12-02)
+
+The PI supplied an independent 20-point ChatGPT digitization of Fig. 1. Verdict after a
+direct re-measurement of the scan's axis (label centroids −1…10 → 121.4 px/°C; the plot's
+left frame IS the −1 tick):
+
+- **κ agrees marker-for-marker to ~0.1–0.3%** (digit-close below +1 °C), and both give
+  κ(0 °C) ≈ 0.00714 = Jones–Bradshaw. The conductance scale of this file is solid.
+- **Temperature scale: this file is right; the ChatGPT values run high at the warm end.**
+  Direct axis-anchored measurements of three discriminating markers give T = 6.80, 7.02
+  and 8.4 ± 0.1 °C, vs 6.76/6.95/8.30 here (within our ±0.05 except the flagged frame
+  point) and 6.97/7.16/8.67 in the ChatGPT set (+0.15–0.25 °C systematic).
+- The flagged frame point was updated 8.30 → **8.40** (κ set to the 0.0090 frame value);
+  no figure or interpolation changes anywhere downstream (flagged rows are already
+  excluded from interpolation support; the panels use only the 5 °C value).
+- The ChatGPT set found no markers at our uncertain 5.38/5.62 °C rows (supporting the
+  line-thickening interpretation, flags retained) but also missed the clean 4.89/4.96 °C
+  pair, so absence there is weak evidence.
