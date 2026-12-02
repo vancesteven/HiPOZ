@@ -997,13 +997,23 @@ def fig_others(agg, size_in, credited=False):
     axL.plot([hc_m], [hc_sig], 'D', ms=ms + 0.5, mfc='none', mec=k_col,
              mew=MEW - 0.4, zorder=3.4)
     # Direct label in the empty upper-left band (x < 0.7, y 11-14: left of
-    # the steep NH4Cl 25 / KCl 20 lines). The low-molality corner where the
-    # diamond sits is too dense for a nearby label or a clean leader, so the
-    # label carries the diamond glyph instead -- it is the only green open
-    # diamond on the panel.
-    axL.text(0.05, 13.35, '◇ Horne & Courant 1964\n    (digitized), KCl 5°C',
-             color=k_col, fontsize=FS_NOTE - 5, style='italic', ha='left',
-             va='top', zorder=4)
+    # the steep NH4Cl 25 / KCl 20 lines), tied to the diamond by a thin
+    # vertical leader down the near-empty x ~ 0.1 column (the low-molality
+    # corner itself is too dense for a nearby label). The leader prevents
+    # reading the label's height as the datum: the point is 0.10 mol/kg,
+    # 0.82 S/m, far below our 0.5-1.5 mol/kg KCl curves (PI misread
+    # 2026-12-02).
+    axL.annotate('Horne & Courant 1964\n(digitized), KCl 0.1 m, 5°C',
+                 xy=(hc_m, hc_sig + 0.25), xytext=(0.05, 13.35),
+                 color=k_col, fontsize=FS_NOTE - 5, style='italic',
+                 ha='left', va='top', zorder=4,
+                 arrowprops=dict(arrowstyle='-', color=k_col, lw=0.7,
+                                 alpha=0.55, shrinkA=2, shrinkB=1,
+                                 # leave the label at its bottom-LEFT so the
+                                 # leader drops nearly vertically at x ~ 0.1,
+                                 # clear of the steep curves (the bottom-center
+                                 # exit ran collinear with the Na2CO3 25 C line)
+                                 relpos=(0.03, 0.0)))
 
     axL.set_xlim(0, 2.0)
     axL.set_xticks([0, 0.5, 1.0, 1.5])   # no 2.0: keeps the panel gap clear
