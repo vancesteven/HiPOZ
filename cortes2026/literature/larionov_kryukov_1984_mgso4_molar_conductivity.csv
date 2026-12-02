@@ -1,0 +1,144 @@
+# Larionov, E. G. and Kryukov, P. A. (1984), Elektroprovodnost' vodnykh rastvorov MgSO4
+# pri temperaturakh 298-423 K i davleniyakh 0,1-784,6 MPa [The conductivity of MgSO4
+# aqueous solutions in the range of temperatures 298-423 K and pressures 0.1-784.6 MPa],
+# Izvestiya Sibirskogo otdeleniya Akademii nauk SSSR, Seriya khimicheskikh nauk, 1984,
+# No. 5 (vyp. 2 not printed on the scanned pages; ILL sheet: Volume 5, 1984), pp. 20-23.
+# ISSN 0002-3426. In Russian; English title/abstract printed on p. 23. Received 2/VI 1983;
+# Institute of Inorganic Chemistry, Siberian Branch, USSR Acad. Sci., Novosibirsk.
+# Transcribed from papers/larionov1984conductivity.pdf (ILL scan; Cyrillic text layer is
+# OCR garbage - transcription from 400-900 dpi page renders, suspect cells at 1200-1800 dpi).
+# Claude Code, 2026-12-02. Status: checked by re-reading (400 dpi first pass, 900 dpi
+# independent second pass, zero mismatches); not signed off. Units AS PUBLISHED - no conversions.
+# Table, journal p. 22 = PDF p. 5: "Mol'naya elektroprovodnost' Lambda (cm2 Ohm-1 mol-1)
+# rastvorov MgSO4 (V skobkakh privedeny dannye [5])" = Molar conductivity Lambda of MgSO4
+# solutions (values in parentheses are data of [5]). Two concentration blocks, 0.01m and
+# 0.0005m; m = mol per kg of SOLVENT (text, p. 21: "m - kontsentratsiya rastvora v mol na
+# 1 kg rastvoritelya"). Lambda = 1000*kappa/(m*rho), rho taken equal to pure-water density [8].
+# source: this_work = Larionov & Kryukov measured values; ref5_as_quoted = parenthesized
+# values as printed, attributed by the authors to [5] = Fisher, F. H., J. Phys. Chem., 1962,
+# v. 66, N 9, p. 1607 (= papers/fisher1962.pdf). They equal exactly 2x Fisher's Table IV
+# equivalent conductances (0.0005 M and 0.01001 M; nominal 1, 1000, 2000 atm stations
+# placed at the 0.1, 98.1, 196.1 MPa rows). Parenthesized entries occur ONLY in the 298 K
+# column at those three pressures.
+# Footnote '*' on the P = 0.1 row, as printed: "Znachenie dlya temperatury 423 K otnositsya
+# k davleniyu nasyshchennogo para" = the 423 K value refers to saturated vapor pressure
+# (not 0.1 MPa). Carried in the note column.
+# MISPRINT FLAG (transcribed AS PRINTED): 0.01m, 784.6 MPa, 348 K prints "229,9" (confirmed
+# at 1200-1800 dpi; hundreds glyph is a clear '2'). It breaks the column's smooth decline
+# (329.4, 320.3, 310.4, then 229.9) and implies Lambda_P/Lambda_0.1 = 0.724 where the
+# printed ratio figure shows ~0.94; almost certainly a misprint for 299.9.
+quantity,solute,conc_molkg,P_MPa,T_K,Lambda_cm2_ohm1_mol1,source,journal_page,pdf_page,note
+Lambda,MgSO4,0.01,0.1,298,154.6,this_work,22,5,
+Lambda,MgSO4,0.01,0.1,323,238.6,this_work,22,5,
+Lambda,MgSO4,0.01,0.1,348,317.5,this_work,22,5,
+Lambda,MgSO4,0.01,0.1,373,378.6,this_work,22,5,
+Lambda,MgSO4,0.01,0.1,398,412.1,this_work,22,5,
+Lambda,MgSO4,0.01,0.1,423,408.6,this_work,22,5,footnote *: the 423 K value refers to saturated vapor pressure (not 0.1 MPa)
+Lambda,MgSO4,0.01,0.1,298,157.2,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.01,98.1,298,169.7,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,323,252.5,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,348,334.2,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,373,404.0,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,398,452.3,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,423,472.5,this_work,22,5,
+Lambda,MgSO4,0.01,98.1,298,170.2,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.01,196.1,298,174.3,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,323,257.2,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,348,340.3,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,373,415.0,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,398,473.0,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,423,507.4,this_work,22,5,
+Lambda,MgSO4,0.01,196.1,298,173.6,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.01,294.2,298,173.8,this_work,22,5,
+Lambda,MgSO4,0.01,294.2,323,256.3,this_work,22,5,
+Lambda,MgSO4,0.01,294.2,348,340.8,this_work,22,5,
+Lambda,MgSO4,0.01,294.2,373,417.1,this_work,22,5,
+Lambda,MgSO4,0.01,294.2,398,480.7,this_work,22,5,
+Lambda,MgSO4,0.01,294.2,423,525.0,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,298,170.4,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,323,252.4,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,348,336.5,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,373,414.2,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,398,481.1,this_work,22,5,
+Lambda,MgSO4,0.01,392.3,423,531.9,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,298,164.5,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,323,245.9,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,348,329.4,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,373,407.2,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,398,475.8,this_work,22,5,
+Lambda,MgSO4,0.01,490.3,423,530.8,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,298,157.6,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,323,237.7,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,348,320.3,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,373,398.0,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,398,468.3,this_work,22,5,
+Lambda,MgSO4,0.01,588.4,423,526.2,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,298,149.3,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,323,229.0,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,348,310.4,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,373,387.7,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,398,458.2,this_work,22,5,
+Lambda,MgSO4,0.01,686.5,423,517.7,this_work,22,5,
+Lambda,MgSO4,0.01,784.6,298,139.8,this_work,22,5,
+Lambda,MgSO4,0.01,784.6,323,219.5,this_work,22,5,
+Lambda,MgSO4,0.01,784.6,348,229.9,this_work,22,5,AS PRINTED (229 comma 9 in the original); almost certainly a misprint for 299.9 - breaks column trend and conflicts with the ratio figure; see header
+Lambda,MgSO4,0.01,784.6,373,376.3,this_work,22,5,
+Lambda,MgSO4,0.01,784.6,398,446.4,this_work,22,5,
+Lambda,MgSO4,0.01,784.6,423,508.4,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,298,233.8,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,323,366.8,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,348,513.0,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,373,656.3,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,398,783.1,this_work,22,5,
+Lambda,MgSO4,0.0005,0.1,423,864.2,this_work,22,5,footnote *: the 423 K value refers to saturated vapor pressure (not 0.1 MPa)
+Lambda,MgSO4,0.0005,0.1,298,233.2,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.0005,98.1,298,241.7,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,323,368.9,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,348,506.8,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,373,646.1,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,398,777.0,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,423,860.5,this_work,22,5,
+Lambda,MgSO4,0.0005,98.1,298,240.8,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.0005,196.1,298,240.4,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,323,363.3,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,348,494.7,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,373,629.2,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,398,757.7,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,423,843.2,this_work,22,5,
+Lambda,MgSO4,0.0005,196.1,298,238.0,ref5_as_quoted,22,5,printed in parentheses under the 298 K this-work value; equals 2x Fisher 1962 Table IV equivalent conductance (see header)
+Lambda,MgSO4,0.0005,294.2,298,234.0,this_work,22,5,
+Lambda,MgSO4,0.0005,294.2,323,354.0,this_work,22,5,
+Lambda,MgSO4,0.0005,294.2,348,479.1,this_work,22,5,
+Lambda,MgSO4,0.0005,294.2,373,609.1,this_work,22,5,
+Lambda,MgSO4,0.0005,294.2,398,733.4,this_work,22,5,
+Lambda,MgSO4,0.0005,294.2,423,823.0,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,298,224.9,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,323,342.8,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,348,460.7,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,373,587.3,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,398,706.2,this_work,22,5,
+Lambda,MgSO4,0.0005,392.3,423,800.9,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,298,214.0,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,323,330.5,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,348,442.4,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,373,564.0,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,398,679.5,this_work,22,5,
+Lambda,MgSO4,0.0005,490.3,423,779.2,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,298,202.3,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,323,317.4,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,348,423.5,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,373,541.4,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,398,654.2,this_work,22,5,
+Lambda,MgSO4,0.0005,588.4,423,755.4,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,298,190.6,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,323,304.1,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,348,404.6,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,373,518.5,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,398,628.1,this_work,22,5,
+Lambda,MgSO4,0.0005,686.5,423,730.1,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,298,177.1,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,323,290.4,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,348,386.3,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,373,495.5,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,398,600.6,this_work,22,5,
+Lambda,MgSO4,0.0005,784.6,423,704.3,this_work,22,5,
