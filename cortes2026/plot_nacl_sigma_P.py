@@ -25,9 +25,13 @@ the left of the KCl panel = 1-bar bottle table / McCleskey et al. (2012) at the
 Nov KCl runs' temperatures (a check, not forced to either); dashed/thick lines
 = Pan et al. (2021) model (thick inside its fitted P-T range, dashed where
 extrapolated); dash-dot lines on the KCl ratio panel = Horne and Young (1967)
-digitized K_P/K_1atm isotherms (ratio-only, so they appear nowhere else:
-0.30 M and 1.00 M bracket our 0.70 mol/kg standard, plus 2.00 M from their
-Fig 11); labels sit at the ends of the curves.
+digitized K_P/K_1atm isotherms (ratio-only, so they appear nowhere else: their
+published 0.30 and 1.00 mol/L, labelled 0.30 and 1.03 mol/kg via
+sigma_P_sources.kcl_molality, bracket our 0.70 mol/kg standard, plus their
+2.00 mol/L = 2.13 mol/kg from Fig 11); labels sit at the ends of the curves.
+All literature concentration labels are mol/kg (the transcription CSVs keep
+the as-published mol/L; the dilute KCl series' digits are unchanged,
+sigma_P_sources.dilute_molality).
 
 Our data
 - Aug 2025 Cortes 0.5 mol/kg NaCl isotherms (small vessel).
@@ -574,19 +578,24 @@ def _plot_pan(ax, ours, ratio):
 
 
 def _plot_kcl_lit(ax, lit, ycol, items, log):
-    """Fisher and Fox (1979), Fisher (1962): absolute (S/m) or ratio."""
+    """Fisher and Fox (1979), Fisher (1962): absolute (S/m) or ratio.
+
+    Labels in mol/kg: at these dilutions (<= 0.02 mol/L) molality differs from
+    the as-published molarity by < 0.1% (sigma_P_sources.dilute_molality), far
+    below the label precision, so the as-published digits are kept and only
+    the unit changes."""
     for key, ls, col, lw in (('ff02', '-', INK, 1.1), ('ff002', '--', GREY, 1.0),
                              ('ff0005', ':', GREY, 1.0)):
         d = lit[key]
         ax.plot(d.P_MPa, d[ycol], ls, color=col, lw=lw, zorder=3,
                 marker='^' if key == 'ff02' else None, ms=5)
         items.append((d.P_MPa.iloc[-1], d[ycol].iloc[-1],
-                      f'KCl {d.molality.iloc[0]:g} M, Fisher \\& Fox 1979, 25 {DEG}', col, ls))
+                      f'KCl {d.molality.iloc[0]:g} mol/kg, Fisher \\& Fox 1979, 25 {DEG}', col, ls))
     for key, mfc in (('f62_01', GREY), ('f62_02', PAPER)):
         d = lit[key]
         ax.plot(d.P_MPa, d[ycol], 'v', color=GREY, mfc=mfc, ms=6, zorder=4)
         items.append((d.P_MPa.iloc[-1], d[ycol].iloc[-1],
-                      f'KCl {d.molality.iloc[0]:g} M, Fisher 1962, 25 {DEG}', GREY))
+                      f'KCl {d.molality.iloc[0]:g} mol/kg, Fisher 1962, 25 {DEG}', GREY))
 
 
 def _plot_horne_young(ax, lit, items):
@@ -595,13 +604,15 @@ def _plot_horne_young(ax, lit, items):
     have no place on the absolute panel. Thin dash-dot lines, coloured by
     temperature like our runs (TEMP_COLORS) so the bracketing of our 0.70
     mol/kg standard reads directly at matching T; the dash-dot style and the
-    absence of markers separate them from our solid marker lines."""
+    absence of markers separate them from our solid marker lines. Labels in
+    mol/kg via sigma_P_sources.kcl_molality (they published mol/L: 0.30 ->
+    0.30, 1.00 -> 1.03, 2.00 -> 2.13 mol/kg at 25 C)."""
     for key in HY_KEYS:
         d = lit[key]
         T, col = d.T_C.iloc[0], temp_color(d.T_C.iloc[0])
         ax.plot(d.P_MPa, d.ratio, '-.', color=col, lw=1.1, alpha=0.9, zorder=2)
         items.append((d.P_MPa.iloc[-1], d.ratio.iloc[-1],
-                      f'{d.molality.iloc[0]:.2f} M, Horne \\& Young 1967,\n'
+                      f'{src.kcl_molality(d.molality.iloc[0]):.2f} mol/kg, Horne \\& Young 1967,\n'
                       f'{T:.1f} {DEG} (digitized)', col, '-.'))
 
 
@@ -609,11 +620,14 @@ def load_literature():
     """All literature series with 'ratio' added (sigma_P_sources.with_ratio).
 
     The hy* keys are Horne and Young (1967) digitized KCl K_P/K_1atm isotherms
-    (ratio-only, no absolute values published): 0.30 M at 24.75 and 5.50 C and
-    1.00 M at 18.11 and 0.22 C -- the two concentration families bracket our
-    0.70 mol/kg standard and these four temperatures bracket our 2-25 C runs
-    without cluttering the panel -- plus 2.00 M at 19.92 C (Fig 11, the
-    high-concentration side). with_ratio keeps their published ratios."""
+    (ratio-only, no absolute values published): their published 0.30 mol/L
+    (= 0.30 mol/kg, sigma_P_sources.kcl_molality at 25 C) at 24.75 and 5.50 C
+    and 1.00 mol/L (= 1.03 mol/kg) at 18.11 and 0.22 C -- the two
+    concentration families bracket our 0.70 mol/kg standard and these four
+    temperatures bracket our 2-25 C runs without cluttering the panel -- plus
+    2.00 mol/L (= 2.13 mol/kg) at 19.92 C (Fig 11, the high-concentration
+    side). with_ratio keeps their published ratios. The frames' 'molality'
+    column holds the as-published mol/L values; the figure labels convert."""
     lit = dict(ff02=src.fisher_fox_kcl(0.02), ff002=src.fisher_fox_kcl(0.002),
                ff0005=src.fisher_fox_kcl(0.0005), f62_01=src.fisher_1962_kcl(0.01),
                f62_02=src.fisher_1962_kcl(0.02), ah_kcl=src.adams_hall_kcl(),
@@ -632,12 +646,17 @@ HY_KEYS = ('hy10_00', 'hy03_06', 'hy10_18', 'hy20_20', 'hy03_25')  # cold -> war
 def kcl_literature_table(lit):
     """CSV of the KCl literature series (absolute and ratio). The Horne and
     Young (1967) rows are ratio-only (sigma_Sm empty) and carry their own
-    isotherm temperatures; everything else is at 25 C."""
+    isotherm temperatures; everything else is at 25 C. 'c' is the series'
+    concentration AS PUBLISHED (mol/L for the Fisher/Horne sources, mol/kg for
+    Adams and Hall); 'conc_molkg' adds the molality the figures display
+    (sigma_P_sources.kcl_molality at 25 C, identity for Adams and Hall)."""
     parts = [(lit[k].source.iloc[0], lit[k].molality.iloc[0], lit[k]) for k in
              ('ff02', 'ff002', 'ff0005', 'f62_01', 'f62_02', 'ah_kcl') + HY_KEYS]
-    t = pd.concat([d[['P_MPa', 'ratio', 'sigma_Sm', 'T_C']].assign(source=s, c=c)
+    t = pd.concat([d[['P_MPa', 'ratio', 'sigma_Sm', 'T_C']].assign(
+                       source=s, c=c,
+                       conc_molkg=c if s == 'Adams and Hall 1931' else src.kcl_molality(c))
                    for s, c, d in parts], ignore_index=True)
-    return t[['source', 'c', 'T_C', 'P_MPa', 'ratio', 'sigma_Sm']]
+    return t[['source', 'c', 'conc_molkg', 'T_C', 'P_MPa', 'ratio', 'sigma_Sm']]
 
 
 def build_figure(ours, lit):
@@ -692,7 +711,7 @@ def build_figure(ours, lit):
     _plot_adams(r_k, kah, 'ratio')
     hy_items = []
     _plot_horne_young(r_k, lit, hy_items)
-    label_ends(r_k, hy_items, 425, gap=0.019)
+    label_ends(r_k, hy_items, 405, gap=0.019)  # 425 before mol/kg labels (longer than M)
     label_ends(a_k, items, 245, gap=0.075, log=True)
     label_ends(a_k, lit_items, 292, gap=0.11, log=True)
     a_k.set_title('KCl', fontsize=12)

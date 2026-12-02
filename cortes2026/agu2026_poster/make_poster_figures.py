@@ -265,8 +265,9 @@ HY_CLIP_MPA = 230.0   # their stations run to ~440 MPa; keep the panel 0-200-foc
 def fig_D(res):
     """KCl 0.70 mol/kg relative sigma vs P (as fig_B's panels), with Horne & Young
     (1967) digitized K_P/K_1atm isotherms overlaid: dash-dot, no markers, coloured
-    by temperature like our runs. Their 0.30 and 1.00 M families bracket our 0.70
-    mol/kg and the four temperatures bracket our run temperatures."""
+    by temperature like our runs. Their 0.30 and 1.00 mol/L families (labelled in
+    mol/kg: 0.30 and 1.03, via src.kcl_molality at 25 C) bracket our 0.70 mol/kg
+    and the four temperatures bracket our run temperatures."""
     d = res['d']
     fig, ax = plt.subplots(figsize=SIZES['D'])
     items = rel_panel(ax, d, 'KCl', 0.70)
@@ -277,22 +278,25 @@ def fig_D(res):
         col = tcolor(T)
         ax.plot(hd.P_MPa, hd.ratio, '-.', color=col, lw=1.6, alpha=0.9, zorder=2)
         if lab == '5.50':   # topmost curve: spelt-out label in the free upper-left corner
-            ax.annotate('Horne & Young 1967,\n0.30 M, 5.5°C (dash-dot)',
+            ax.annotate('Horne & Young 1967,\n0.30 mol/kg, 5.5°C (dash-dot)',
                         xy=(float(hd.P_MPa.iloc[-2]), float(hd.ratio.iloc[-2])), xytext=(12, 1.150),
                         fontsize=FS_LABEL - 4, color=col, va='center', ha='left', fontweight='bold',
                         arrowprops=dict(arrowstyle='-', color=col, lw=1.4, shrinkA=4, shrinkB=4))
         else:
             items.append((hd.P_MPa.iloc[-1], hd.ratio.iloc[-1],
-                          f'H&Y {c0:.2f} M\n{deg(T)}', col, FS_LABEL - 4))
+                          f'H&Y {src.kcl_molality(c0):.2f} mol/kg\n{deg(T)}', col, FS_LABEL - 4))
     ax.set_ylim(0.968, 1.168)
     ax.set_title('KCl 0.70 mol/kg, 0-200 MPa', pad=14)
     ax.set_ylabel(r'$\sigma(P)\,/\,\sigma$(1 bar)')
     place_labels(ax, items, fs=FS_LABEL - 1)
     fig.text(0.5, 0.012, 'Filled = compression, open = decompression.\n'
              'Dash-dot: Horne & Young (1967), digitized;\n'
-             '0.30 and 1.00 M bracket our 0.70 mol/kg.',
+             '0.30 and 1.03 mol/kg bracket our 0.70 mol/kg\n'
+             '(H&Y published mol/L; converted at 25°C.)',
              ha='center', va='bottom', fontsize=FS_NOTE - 1.5, color='#333333')
-    fig.subplots_adjust(left=0.175, right=0.975, top=0.91, bottom=0.21)
+    # right/bottom margins grown for the longer 'mol/kg' end labels and the
+    # 4-line note (was right=0.975, bottom=0.21 with 'M' labels, 3-line note)
+    fig.subplots_adjust(left=0.175, right=0.94, top=0.91, bottom=0.26)
     return fig
 
 

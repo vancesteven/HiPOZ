@@ -12,6 +12,31 @@ sys.path.insert(0, REPO)
 import sigma_P_sources as S  # noqa: E402
 
 
+def test_kcl_molality_conversion():
+    """kcl_molality: the 25 C mol/L -> mol/kg conversion used for the Horne &
+    Young figure labels (apparent molar volume Vphi = 26.85 + 1.84 sqrt(c))."""
+    assert round(S.kcl_molality(0.30), 3) == 0.303
+    assert round(S.kcl_molality(1.00), 3) == 1.033
+    assert round(S.kcl_molality(2.00), 3) == 2.131
+    # implied solution density at 1.00 M (1 L = 1000/m g water + c M_KCl g
+    # salt) vs handbook 1.0426 g/cm^3: agreement to ~0.04%
+    m = S.kcl_molality(1.00)
+    rho = (1000.0 / m + 1.00 * S.M_KCL * 1000) / 1000
+    assert abs(rho - 1.0426) < 0.0008
+
+
+def test_dilute_molality_matches_molarity():
+    """For the dilute literature series (<= 0.1 mol/L) m = c/rho_w and differs
+    from c by < 0.31% (the rho_w factor); the full KCl conversion agrees with
+    the dilute one to < 0.1% at the figure concentrations (<= 0.022 mol/L),
+    so the labels keep the published digits."""
+    for c in (0.0005, 0.002, 0.01, 0.02, 0.02007, 0.02206, 0.1):
+        m = S.dilute_molality(c)
+        assert abs(m / c - 1) < 0.0031
+        if c <= 0.03:
+            assert abs(S.kcl_molality(c) / m - 1) < 0.001
+
+
 def test_fisher_fox_002M_absolute():
     d = S.fisher_fox_kcl(0.02)
     assert d.sigma_Sm.iloc[0] == pytest.approx(0.2767, abs=0.0005)

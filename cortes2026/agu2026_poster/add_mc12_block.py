@@ -59,11 +59,11 @@ URBPIC_GEOM = (37.35, 16.72, 6.25)         # height 3.39 from aspect
 
 HEAD_TEXT = 'The McCleskey et al. (2012) model — and what comes next'
 TXT_PARAS = [
-    ('MC12 (McCleskey et al. 2012, GCA 77): σ = Σ mᵢ λᵢ, '
-     'per-ion molal conductivities quadratic in T with a √I/(1+B√I) '
-     'ionic-strength factor, fit at 1 bar, 5–95 °C, I ≤ 0.7 mol/kg, '
-     'assuming full dissociation (speciated inputs used here for MgSO4, NH4Cl, '
-     'Na2CO3).'),
+    ('MC12 (McCleskey et al. 2012, GCA 77): σ = Σ mᵢ λᵢ over free charged ions, '
+     'λᵢ quadratic in T with a √I/(1+B√I) factor; fit at 1 bar, 5–95 °C, '
+     'effective (speciated) I ≤ 0.7 mol/kg. Applied to speciated compositions — '
+     'neutral pairs (MgSO4°) carry no current. WATEQ4F here for MgSO4, NH4Cl, '
+     'Na2CO3; NaCl and KCl stay fully dissociated.'),
     ('Above: our consolidated benchtop data vs MC12 — within a few % in '
      'range; up to +22% (NaCl, −10 °C) and tens of % for sulfates '
      'beyond its validity.'),

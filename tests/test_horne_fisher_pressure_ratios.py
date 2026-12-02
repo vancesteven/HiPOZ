@@ -132,7 +132,9 @@ def test_supplement_svg_carries_horne_labels(tmp_path):
     svg = (tmp_path / 'supplement.svg').read_text()
     assert '<text' in svg
     assert svg.count('Horne') == 5  # the five chosen isotherms, labelled
-    for frag in ('0.30 M, Horne', '1.00 M, Horne', '2.00 M, Horne', '(digitized)'):
+    # labels in mol/kg (published mol/L -> sigma_P_sources.kcl_molality)
+    for frag in ('0.30 mol/kg, Horne', '1.03 mol/kg, Horne', '2.13 mol/kg, Horne',
+                 '(digitized)'):
         assert frag in svg, frag
 
 
@@ -141,8 +143,8 @@ def test_sulfate_figure_svg_and_outputs(tmp_path):
     sp.save_figures(str(tmp_path))
     svg = (tmp_path / (sp.STEM + '.svg')).read_text()
     assert '<text' in svg  # svg.fonttype='none' kept editable text
-    for frag in ('MgSO', '0.0005 M', '0.02 M', 'KCl 0.02 M', 'Fisher',
-                 'free ions', 'Pressure (MPa)'):
+    for frag in ('MgSO', '0.0005 mol/kg', '0.02 mol/kg', 'KCl 0.02 mol/kg',
+                 'Fisher', 'free ions', 'Pressure (MPa)'):
         assert frag in svg, frag
     # the shipped copies exist beside the supplement
     for ext in ('.png', '.pdf', '.svg'):

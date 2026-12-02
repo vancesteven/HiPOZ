@@ -13,11 +13,17 @@ already applied):
     ~1.10-1.21 at 2000 atm, growing with concentration -- the signature of
     pressure shifting the MgSO4 ion-pair equilibrium toward free ions
     (Delta-V0 = -7.3 +/- 0.4 cm^3/mol, his Table VI).
-  * KCl 0.02 M (1:1; via the existing fisher_1962_kcl loader, whose absolute
-    anchor is irrelevant here -- only the ratio is drawn) and K2SO4 0.02206 M
-    / MgCl2 0.02007 M (unsymmetrical) as contrast: they rise only ~7-10%,
-    essentially the water compression (rho_r reaches 1.076 at 2000 atm) plus
-    small mobility terms, with no ion-pair contribution.
+  * KCl 0.02 mol/kg (1:1; via the existing fisher_1962_kcl loader, whose
+    absolute anchor is irrelevant here -- only the ratio is drawn) and K2SO4
+    0.02206 / MgCl2 0.02007 mol/kg (unsymmetrical) as contrast: they rise only
+    ~7-10%, essentially the water compression (rho_r reaches 1.076 at 2000
+    atm) plus small mobility terms, with no ion-pair contribution.
+
+Concentration units: Fisher publishes mol/L; the figure labels say mol/kg.
+At these dilutions (<= 0.022 mol/L) molality = c/rho_w within < 0.1%
+(sigma_P_sources.dilute_molality), far below the label precision, so the
+as-published digits are kept and only the unit changes. The transcription
+CSVs in literature/ stay as published (mol/L).
 
 Series are identified by direct end labels (no legend); one annotation states
 the ion-pair reading. This is a separate script, not part of
@@ -78,21 +84,21 @@ def build_figure():
         ax.plot(d.P_MPa, d.ratio, '-', color=col, lw=1.6, marker='o', ms=4.5,
                 mec=PAPER, mew=0.6, zorder=3)
         items.append((d.P_MPa.iloc[-1], d.ratio.iloc[-1],
-                      f'MgSO$_4$ {c:g} M', col))
+                      f'MgSO$_4$ {c:g} mol/kg', col))
     kcl = src.with_ratio(src.fisher_1962_kcl(0.02))
     ax.plot(kcl.P_MPa, kcl.ratio, '--', color=INK, lw=1.2, marker='^', ms=5,
             mec=PAPER, mew=0.5, zorder=3)
-    items.append((kcl.P_MPa.iloc[-1], kcl.ratio.iloc[-1], 'KCl 0.02 M', INK, '--'))
+    items.append((kcl.P_MPa.iloc[-1], kcl.ratio.iloc[-1], 'KCl 0.02 mol/kg', INK, '--'))
     k2 = src.fisher_1962_salt_ratio('K2SO4', 0.02206)
     ax.plot(k2.P_MPa, k2.ratio, '-.', color=GREY, lw=1.2, marker='s', ms=4.5,
             mec=PAPER, mew=0.5, zorder=3)
     items.append((k2.P_MPa.iloc[-1], k2.ratio.iloc[-1],
-                  'K$_2$SO$_4$ 0.02206 M', GREY, '-.'))
+                  'K$_2$SO$_4$ 0.02206 mol/kg', GREY, '-.'))
     mg = src.fisher_1962_salt_ratio('MgCl2', 0.02007)
     ax.plot(mg.P_MPa, mg.ratio, ':', color=GREY, lw=1.4, marker='D', ms=4,
             mec=PAPER, mew=0.5, zorder=3)
     items.append((mg.P_MPa.iloc[-1], mg.ratio.iloc[-1],
-                  'MgCl$_2$ 0.02007 M', GREY, ':'))
+                  'MgCl$_2$ 0.02007 mol/kg', GREY, ':'))
     ax.set_xlim(-6, 286)
     ax.set_ylim(0.985, 1.235)
     ax.set_xticks(np.arange(0, 201, 50))
@@ -110,7 +116,10 @@ def build_figure():
                  fontsize=11.5)
     ax.grid(True, color='#e4e3df', lw=0.6)
     ax.set_axisbelow(True)
-    fig.subplots_adjust(left=0.1, right=0.975, top=0.93, bottom=0.1)
+    fig.text(0.5, 0.012, 'Fisher published mol/L; labels converted to mol/kg '
+             '(difference < 0.1% at these dilutions).',
+             ha='center', va='bottom', fontsize=8, color='#555555')
+    fig.subplots_adjust(left=0.1, right=0.975, top=0.93, bottom=0.155)
     return fig
 
 

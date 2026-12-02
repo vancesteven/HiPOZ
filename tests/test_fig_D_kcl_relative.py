@@ -52,7 +52,7 @@ def test_single_axes_and_axis_dressing(fig_d):
 def test_horne_young_dashdot_clipped(fig_d):
     ax, lines = _lines(fig_d)
     hy = [ln for ln in lines if ln.get_linestyle() == '-.']
-    assert len(hy) == 4  # 0.30 M at 24.75/5.50 C, 1.00 M at 18.11/0.22 C
+    assert len(hy) == 4  # 0.30 mol/kg at 24.75/5.50 C, 1.03 mol/kg at 18.11/0.22 C
     for ln in hy:
         assert np.max(ln.get_xdata()) <= 230.0   # their stations run to ~440 MPa
         assert ln.get_marker() in ('', 'None', None)
@@ -79,6 +79,7 @@ def test_svg_carries_horne_label(fig_d, tmp_path):
     svg = (tmp_path / 'fig_D.svg').read_text()
     assert '<text' in svg
     assert 'Horne &amp; Young 1967' in svg        # spelt out once, in the panel label
-    assert svg.count('H&amp;Y') == 3              # the three compact end labels
-    for frag in ('0.30 M', '1.00 M', 'KCl 0.70 mol/kg'):
+    # three compact end labels + the note's '(H&Y published mol/L; ...)' line
+    assert svg.count('H&amp;Y') == 4
+    for frag in ('0.30 mol/kg', '1.03 mol/kg', 'KCl 0.70 mol/kg'):
         assert frag in svg, frag

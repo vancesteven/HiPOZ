@@ -140,7 +140,7 @@ def test_literature_labels_in_svgs():
         with open(os.path.join(POSTER, stem + '.svg'), encoding='utf-8') as f:
             content = f.read()
         assert 'Horne' in content and 'Courant 1964' in content, stem
-        assert '(digitized), KCl 0.1 m, 5' in content, stem
+        assert 'KCl 0.1 mol/kg, 5' in content, stem
 
 
 def test_consolidation_counts_new_systems(agg):

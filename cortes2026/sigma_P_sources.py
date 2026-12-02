@@ -285,6 +285,34 @@ def rho_r_water(P_MPa, T_C=LIT_T_C):
     return rho / rho0
 
 
+RHO_W_25C = 0.99705  # g/cm^3, pure water at 25 C
+
+
+def kcl_molality(c_molL):
+    """Molality (mol/kg H2O) of aqueous KCl prepared at c mol/L, 25 C.
+    m = 1000 c / (rho_w (1000 - c Vphi)) with the apparent molar volume
+    Vphi = 26.85 + 1.84 sqrt(c) cm^3/mol (standard 25 C values, e.g.
+    Millero's compilation). Cross-check: implies rho(1.00 M) = 1.0430
+    g/cm^3 vs handbook 1.0426 (0.04%); the conversion is good to ~0.3%.
+
+    Used only for FIGURE LABELS: the literature transcription CSVs keep
+    their as-published mol/L values (house rule), and the conversion to
+    the mol/kg shown on the figures lives here. 0.30 M -> 0.303,
+    1.00 M -> 1.033, 2.00 M -> 2.131 mol/kg."""
+    vphi = 26.85 + 1.84 * np.sqrt(c_molL)
+    return 1000.0 * c_molL / (RHO_W_25C * (1000.0 - c_molL * vphi))
+
+
+def dilute_molality(c_molL):
+    """Molality (mol/kg H2O) of a DILUTE aqueous solution prepared at c mol/L,
+    25 C: m = c / rho_w, the solute-volume term being negligible. For the
+    literature series this labels (KCl 0.02/0.01/0.002/0.0005 M, the Fisher
+    1962 sulfate-figure salts at <= 0.1 M, Horne's <= 0.101 M series),
+    m differs from c by < 0.1%, below the label precision, so figure labels
+    keep the as-published digits with the unit switched to mol/kg."""
+    return c_molL / RHO_W_25C
+
+
 def _lit_frame(source, run, short, solute, molality, P_MPa, sigma_Sm, descent=None, ksrc=''):
     n = len(P_MPa)
     return pd.DataFrame({

@@ -1003,7 +1003,9 @@ def fig_others(agg, size_in, credited=False):
     # reading the label's height as the datum: the point is 0.10 mol/kg,
     # 0.82 S/m, far below our 0.5-1.5 mol/kg KCl curves (PI misread
     # 2026-12-02).
-    axL.annotate('Horne & Courant 1964\n(digitized), KCl 0.1 m, 5°C',
+    # three lines ('mol/kg' is wider than the old 'm'): the longest stays
+    # short enough that no line reaches the steep NH4Cl 25 / KCl 20 curves
+    axL.annotate('Horne & Courant 1964\n(digitized)\nKCl 0.1 mol/kg, 5°C',
                  xy=(hc_m, hc_sig + 0.25), xytext=(0.05, 13.35),
                  color=k_col, fontsize=FS_NOTE - 5, style='italic',
                  ha='left', va='top', zorder=4,
