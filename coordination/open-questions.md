@@ -291,3 +291,16 @@ Implemented: gamryTools.kcl_std_molal (all bottle labels now use it); tests/test
   - Horne & Young (1967) has NO tables (inventory + notes committed); its KCl K_P/K_1atm isotherm families (0.30/1.00 M bracketing our 0.70 mol/kg) are being digitized from Figs 4/5/11 — will also need digitization-grade sign-off.
   - Horne et al. (1968) water–alcohol paper: figures only, nothing aqueous tabulated; notes file only.
 - Accepting figure-digitized literature as comparison curves (clearly labeled, evidence-class digitized, never calibration) is the assumption to confirm.
+
+## 2026-12-02 — Sulfate figure ΔV° annotation: Fisher 1962 vs Fisher & Fox 1979 (DECISION)
+cortes2026/nacl_sigma_P/sulfate_sigma_P_literature.* annotates MgSO4 ion-pair dissociation with
+ΔV° = −7.3 ± 0.4 cm³/mol (Fisher 1962). The newly transcribed Fisher & Fox (1979, J. Solution
+Chem. 8, 309–328; papers/fisher1979sulfate.pdf) revises MgSO4 at 25 °C to ΔV̄° = −9.0 cm³/mol
+(−10.8 at 15 °C, −9.3 at 20 °C), from the same group with a FHFP (Fuoss–Hsia/Fernandez–Prini)
+analysis, and reports the other divalent sulfates at −10.5…−12.0. The 1979 paper itself makes
+the 1962 comparison on p. 321 (also citing Inada −7.7). Headline: Km rises ×~1.9 over 2000 atm
+for all four sulfates (printed rows actually span 1.81–2.10; recorded in the NOTES).
+DECISION needed (Steve): keep the 1962 value, switch the annotation to the 1979 value, or cite
+both (e.g. "ΔV° = −7.3 (1962) → −9.0 (1979 re-analysis) cm³/mol")? Not changed pending sign-off.
+Related: all Fisher & Fox 1979 transcriptions await the same literature sign-off as the
+2026-12-01 batch (fisher_fox_1979_sulfate_*.csv, 14 flagged misprints/ambiguities in NOTES).
