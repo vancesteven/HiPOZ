@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 AGU 2026 poster figures (A: sigma vs P, 4 panels; B: relative sigma vs P for 0.9 and
-1.9 mol/kg NaCl, 2 panels; C: percent increase to 200 MPa vs T).
+1.9 mol/kg NaCl, 2 panels; C: percent increase to 200 MPa vs T; D: relative sigma vs P
+for 0.70 mol/kg KCl with Horne & Young 1967 digitized isotherms).
 
 Same data, run selection, exclusions and anchoring as plot_sigma_P_main.py (it is
 imported; nothing is re-fitted). Numbers shown come from poster_facts.compute().
@@ -9,7 +10,8 @@ imported; nothing is re-fitted). Numbers shown come from poster_facts.compute().
     echo n | python cortes2026/agu2026_poster/make_poster_figures.py
 
 Writes fig_A_sigma_P.{png,pdf}, fig_B_relative_sigma.{png,pdf},
-fig_C_pct_increase_vs_T.{png,pdf} next to this file. Each figure is created at its
+fig_C_pct_increase_vs_T.{png,pdf}, fig_D_kcl_relative_sigma.{png,pdf} next to this
+file. Each figure is created at its
 PRINT size (inches), so every font size in points below is the size on the poster.
 PNG at 300 dpi, PDF vector. No LaTeX needed (mathtext).
 """
@@ -31,7 +33,7 @@ pm, src = pf.pm, pf.src
 FS_AXLAB, FS_TICK, FS_TITLE, FS_LABEL, FS_NOTE = 22, 18, 24, 18, 16   # points at print size
 LW, MS, MEW, ELW = 3.0, 10.5, 2.4, 2.0
 PAPER = 'white'
-SIZES = {'A': (26.5, 7.5), 'B': (13.0, 7.5), 'C': (7.0, 6.0)}   # inches, print size
+SIZES = {'A': (26.5, 7.5), 'B': (13.0, 7.5), 'C': (7.0, 6.0), 'D': (7.0, 7.5)}   # inches, print size
 FLAG_10C = True   # annotate the 9.85 C Aug-2025 isotherm whose 1-bar step looks unsettled (facts h)
 
 # Colour = temperature, continuous, cold = blue ... warm = red. NOT the main figure's
@@ -80,31 +82,41 @@ def deg(T, nd=1):
 
 
 def place_labels(ax, items, x_off_frac=0.018, fs=FS_LABEL, gap_pts=None):
-    """Direct labels right of each curve end. items = (x, y, text, colour). Labels are pushed
-    apart vertically (in display space) so none overlap; a thin leader joins a displaced label
-    to its curve end."""
+    """Direct labels right of each curve end. items = (x, y, text, colour) or
+    (x, y, text, colour, fontsize) — the optional 5th element overrides fs for that
+    label (multi-line text gets proportionally more room). Labels are pushed apart
+    vertically (in display space) so none overlap; a thin leader joins a displaced
+    label to its curve end."""
     fig = ax.figure
     fig.canvas.draw()
-    gap = (gap_pts or fs * 1.18) * fig.dpi / 72.0
+    sizes = [(it[4] if len(it) > 4 else fs) for it in items]
+    # vertical extent of each label in points (fontsize x number of lines)
+    hgt = [s * (1 + it[2].count('\n')) for s, it in zip(sizes, items)]
+
+    def gap(a, b):  # with uniform single-line items this is the old fs * 1.18
+        return (gap_pts or (0.5 * (hgt[a] + hgt[b])) * 1.18) * fig.dpi / 72.0
+
     tr = ax.transData
-    pts = np.array([tr.transform((x, y)) for x, y, _, _ in items])
+    pts = np.array([tr.transform((it[0], it[1])) for it in items])
     order = np.argsort(pts[:, 1])
     ypix = pts[:, 1].copy()
     for k in range(1, len(order)):
-        ypix[order[k]] = max(ypix[order[k]], ypix[order[k - 1]] + gap)
+        ypix[order[k]] = max(ypix[order[k]], ypix[order[k - 1]] + gap(order[k - 1], order[k]))
     # re-centre the pushed group so labels do not all drift upward
     shift = 0.5 * (np.mean(ypix - pts[:, 1]))
     ypix -= shift
     for k in range(1, len(order)):
-        ypix[order[k]] = max(ypix[order[k]], ypix[order[k - 1]] + gap)
+        ypix[order[k]] = max(ypix[order[k]], ypix[order[k - 1]] + gap(order[k - 1], order[k]))
     x0, x1 = ax.get_xlim()
     inv = tr.inverted()
-    for (x, y, text, col), yp in zip(items, ypix):
+    for it, yp, sz, h in zip(items, ypix, sizes, hgt):
+        x, y, text, col = it[0], it[1], it[2], it[3]
         xt = x + x_off_frac * (x1 - x0) * 2.2
         yt = inv.transform((0, yp))[1]
-        ax.text(xt, yt, text, color=col, fontsize=fs, va='center', ha='left', clip_on=False,
+        ax.text(xt, yt, text, color=col, fontsize=sz, va='center', ha='left', clip_on=False,
                 fontweight='bold')
-        if abs(yt - y) > 0.4 * (ax.get_ylim()[1] - ax.get_ylim()[0]) * gap / ax.bbox.height:
+        g = (gap_pts or h * 1.18) * fig.dpi / 72.0
+        if abs(yt - y) > 0.4 * (ax.get_ylim()[1] - ax.get_ylim()[0]) * g / ax.bbox.height:
             ax.plot([x + 0.004 * (x1 - x0), xt - 0.004 * (x1 - x0)], [y, yt], '-', color=col, lw=1.6,
                     clip_on=False, zorder=1)
 
@@ -169,37 +181,40 @@ def fig_A(res):
     return fig
 
 
+def rel_panel(ax, d, solute, m):
+    """Relative-sigma isotherms sigma(P)/sigma(1 bar) for `solute` at molality m
+    (shared by fig_B and fig_D so the normalization cannot drift); returns
+    place_labels items."""
+    sub = d[(d.solute == solute) & (abs(d.molality - m) < 0.05)]
+    items = []
+    ax.axhline(1.0, color='#888888', lw=1.8, zorder=1)
+    for run, g in sub.groupby('run', sort=False):
+        g = g.sort_values('time')
+        s1 = src.first_ambient(g).sigma_Sm
+        g = g.assign(ratio=g.sigma_Sm / s1)
+        col = tcolor(g.T_C.mean())
+        c = np.polyfit(g.P_MPa, g.ratio, 3)
+        P = np.linspace(g.P_MPa.min(), g.P_MPa.max(), 200)
+        ax.plot(P, np.polyval(c, P), '-', color=col, lw=LW, zorder=2)
+        draw_points(ax, g, 'P_MPa', 'ratio', col)
+        items.append((P[-1], float(np.polyval(c, P[-1])), deg(g.T_C.mean()), col))
+    ax.set_xlim(-6, 292)
+    ax.set_xticks(np.arange(0, 201, 50))
+    ax.set_xlabel('Pressure (MPa)')
+    ax.grid(True, color='#dcdcdc', lw=1.2)
+    ax.set_axisbelow(True)
+    return items
+
+
 # ---------------------------------------------------------------- Fig B
 def fig_B(res):
     d, ah = res['d'], res['ah']
     fig, axs = plt.subplots(1, 2, figsize=SIZES['B'], sharey=True)
     Pg = np.linspace(0.1, 200, 100)
 
-    def rel_panel(ax, m):
-        """Relative-sigma isotherms for NaCl at molality m; returns place_labels items."""
-        sub = d[(d.solute == 'NaCl') & (abs(d.molality - m) < 0.05)]
-        items = []
-        ax.axhline(1.0, color='#888888', lw=1.8, zorder=1)
-        for run, g in sub.groupby('run', sort=False):
-            g = g.sort_values('time')
-            s1 = src.first_ambient(g).sigma_Sm
-            g = g.assign(ratio=g.sigma_Sm / s1)
-            col = tcolor(g.T_C.mean())
-            c = np.polyfit(g.P_MPa, g.ratio, 3)
-            P = np.linspace(g.P_MPa.min(), g.P_MPa.max(), 200)
-            ax.plot(P, np.polyval(c, P), '-', color=col, lw=LW, zorder=2)
-            draw_points(ax, g, 'P_MPa', 'ratio', col)
-            items.append((P[-1], float(np.polyval(c, P[-1])), deg(g.T_C.mean()), col))
-        ax.set_xlim(-6, 292)
-        ax.set_xticks(np.arange(0, 201, 50))
-        ax.set_xlabel('Pressure (MPa)')
-        ax.grid(True, color='#dcdcdc', lw=1.2)
-        ax.set_axisbelow(True)
-        return items
-
     # ---- left: 0.9 mol/kg, with Adams & Hall and Pan et al. extrapolations
     ax = axs[0]
-    items_l = rel_panel(ax, 0.9)
+    items_l = rel_panel(ax, d, 'NaCl', 0.9)
     # Adams and Hall, 25 C, 0.5 mol/kg
     up = ah['up']
     ax.plot(up.P_MPa[up.P_MPa < 260], up.sigma_Sm[up.P_MPa < 260] / up.sigma_Sm.iloc[0], '--', color='k', lw=3.0,
@@ -215,7 +230,7 @@ def fig_B(res):
 
     # ---- right: 1.9 mol/kg (10 wt%), Pan et al. at the top of their fitted concentration range
     ax = axs[1]
-    items_r = rel_panel(ax, 1.9)
+    items_r = rel_panel(ax, d, 'NaCl', 1.9)
     for T in (1.1, 20.2):
         r = pf.pan_curve(1.900, T, Pg)
         ax.plot(Pg, r, ':', color=tcolor(T), lw=4.2, zorder=2.2, dash_capstyle='round')
@@ -239,6 +254,45 @@ def fig_B(res):
              'Pan et al. data: 212-1713 MPa; 1.9 mol/kg is the top of their fitted concentration range.',
              ha='center', va='bottom', fontsize=FS_NOTE - 1.5, color='#333333')
     fig.subplots_adjust(left=0.105, right=0.988, top=0.91, bottom=0.17, wspace=0.08)
+    return fig
+
+
+# ---------------------------------------------------------------- Fig D
+HY_SPECS = ((0.30, '24.75'), (0.30, '5.50'), (1.00, '18.11'), (1.00, '0.22'))
+HY_CLIP_MPA = 230.0   # their stations run to ~440 MPa; keep the panel 0-200-focused
+
+
+def fig_D(res):
+    """KCl 0.70 mol/kg relative sigma vs P (as fig_B's panels), with Horne & Young
+    (1967) digitized K_P/K_1atm isotherms overlaid: dash-dot, no markers, coloured
+    by temperature like our runs. Their 0.30 and 1.00 M families bracket our 0.70
+    mol/kg and the four temperatures bracket our run temperatures."""
+    d = res['d']
+    fig, ax = plt.subplots(figsize=SIZES['D'])
+    items = rel_panel(ax, d, 'KCl', 0.70)
+    for c0, lab in HY_SPECS:
+        hd = src.with_ratio(src.horne_young_kcl_ratio(c0, lab))
+        hd = hd[hd.P_MPa <= HY_CLIP_MPA]
+        T = hd.T_C.iloc[0]
+        col = tcolor(T)
+        ax.plot(hd.P_MPa, hd.ratio, '-.', color=col, lw=1.6, alpha=0.9, zorder=2)
+        if lab == '5.50':   # topmost curve: spelt-out label in the free upper-left corner
+            ax.annotate('Horne & Young 1967,\n0.30 M, 5.5°C (dash-dot)',
+                        xy=(float(hd.P_MPa.iloc[-2]), float(hd.ratio.iloc[-2])), xytext=(12, 1.150),
+                        fontsize=FS_LABEL - 4, color=col, va='center', ha='left', fontweight='bold',
+                        arrowprops=dict(arrowstyle='-', color=col, lw=1.4, shrinkA=4, shrinkB=4))
+        else:
+            items.append((hd.P_MPa.iloc[-1], hd.ratio.iloc[-1],
+                          f'H&Y {c0:.2f} M\n{deg(T)}', col, FS_LABEL - 4))
+    ax.set_ylim(0.968, 1.168)
+    ax.set_title('KCl 0.70 mol/kg, 0-200 MPa', pad=14)
+    ax.set_ylabel(r'$\sigma(P)\,/\,\sigma$(1 bar)')
+    place_labels(ax, items, fs=FS_LABEL - 1)
+    fig.text(0.5, 0.012, 'Filled = compression, open = decompression.\n'
+             'Dash-dot: Horne & Young (1967), digitized;\n'
+             '0.30 and 1.00 M bracket our 0.70 mol/kg.',
+             ha='center', va='bottom', fontsize=FS_NOTE - 1.5, color='#333333')
+    fig.subplots_adjust(left=0.175, right=0.975, top=0.91, bottom=0.21)
     return fig
 
 
@@ -293,7 +347,8 @@ def main():
     Ts = sorted(set(res['tab'].T_C.round(2)))
     print('CVD min CAM02-UCS dE between isotherm colours >= 4 K apart:', {k: round(v, 1) for k, v in cvd_report(Ts).items()})
     for key, fn, name in (('A', fig_A, 'fig_A_sigma_P'), ('B', fig_B, 'fig_B_relative_sigma'),
-                          ('C', fig_C, 'fig_C_pct_increase_vs_T')):
+                          ('C', fig_C, 'fig_C_pct_increase_vs_T'),
+                          ('D', fig_D, 'fig_D_kcl_relative_sigma')):
         fig = fn(res)
         save(fig, name)
         w, h = SIZES[key]
