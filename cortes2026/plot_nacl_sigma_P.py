@@ -28,7 +28,14 @@ extrapolated); dash-dot lines on the KCl ratio panel = Horne and Young (1967)
 digitized K_P/K_1atm isotherms (ratio-only, so they appear nowhere else: their
 published 0.30 and 1.00 mol/L, labelled 0.30 and 1.03 mol/kg via
 sigma_P_sources.kcl_molality, bracket our 0.70 mol/kg standard, plus their
-2.00 mol/L = 2.13 mol/kg from Fig 11); labels sit at the ends of the curves.
+2.00 mol/L = 2.13 mol/kg from Fig 11); thin solid grey-ramp lines on the NaCl
+panels = Adams and Hall's dilute 25 C NaCl family (0.020-0.199 mol/kg, MC12-
+anchored, ONE family label; the 0.505 mol/kg series keeps its own black line
+and label); dashed temperature-coloured lines on the NaCl ratio panel = Adams
+and Hall's ratio-only concentrated brines (4.35-6.16 mol/kg at 0-29.9 C, sigma
+ratio FALLING with pressure, opposite to the dilute series; no absolute anchor
+is defensible there, sigma_P_sources.adams_hall_nacl_series); labels sit at the
+ends of the curves.
 All literature concentration labels are mol/kg (the transcription CSVs keep
 the as-published mol/L; the dilute KCl series' digits are unchanged,
 sigma_P_sources.dilute_molality).
@@ -548,12 +555,68 @@ def _plot_ours(ax, ours, solute, ycol, label_items, errbars=True):
     ax.plot(ex.P_MPa, ex[ycol], 'x', color=INK, ms=7, mew=1.5, zorder=4)
 
 
-def _plot_adams(ax, df, ycol, items=None, text=None):
+def _plot_adams(ax, df, ycol, items=None, text=None, color=INK, ls='-', lw=0.9,
+                marker='P', ms=6, mew=1.0):
     up = df[~df.descent].sort_values('P_MPa')
-    ax.plot(up.P_MPa, up[ycol], '-', color=INK, lw=0.9, zorder=2)
-    _marks(ax, df.P_MPa, df[ycol], 'P', INK, df.descent, ms=6, mew=1.0)
+    ax.plot(up.P_MPa, up[ycol], ls, color=color, lw=lw, zorder=2)
+    if marker:
+        _marks(ax, df.P_MPa, df[ycol], marker, color, df.descent, ms=ms, mew=mew)
     if items is not None:
-        items.append((up.P_MPa.iloc[-1], up[ycol].iloc[-1], text, INK))
+        items.append((up.P_MPa.iloc[-1], up[ycol].iloc[-1], text, color, ls))
+
+
+# The rest of Adams and Hall's NaCl Table I (../ThermoLit transcription, read
+# by sigma_P_sources.adams_hall_nacl_series). Dilute 25.00 C family: wt% ->
+# mol/kg 0.1168 -> 0.020, 0.2921 -> 0.050, 0.5836 -> 0.100, 1.1387 -> 0.197,
+# 1.1495 -> 0.199 (2.8650 -> 0.505 is the long-standing ah_nacl, kept with its
+# own style and label). Concentrated brines, listed cold -> warm: 26.09 wt% =
+# 6.04 mol/kg at 0 C, then 23.79/23.98/24.76 wt% = 5.34/5.40/5.63 mol/kg at
+# 24.93 C and 20.26/23.92/26.48 wt% = 4.35/5.38/6.16 mol/kg at 29.93 C.
+AH_NACL_DILUTE = (0.1168, 0.2921, 0.5836, 1.1387, 1.1495)
+AH_NACL_BRINES = ((26.09, 0.0), (23.79, 24.93), (23.98, 24.93), (24.76, 24.93),
+                  (20.26, 29.93), (23.92, 29.93), (26.48, 29.93))
+# light -> dark grey with concentration (they nearly coincide; the family is
+# labelled once, not per curve)
+AH_DILUTE_RAMP = ('#c6c6c2', '#b0b0ac', '#999995', '#82827e', '#6b6b68')
+
+
+def _plot_adams_dilute(ax, lit, ycol, items=None, text=None):
+    """Adams and Hall's five newly transcribed dilute 25 C NaCl series
+    (0.020-0.199 mol/kg): thin solid lines in a light-to-dark grey ramp with
+    concentration, no markers. Their sigma ratios nearly coincide (min R/R0
+    0.930-0.934, the dip deepening slightly toward dilution below 0.505
+    mol/kg), so ONE family label replaces five: the two near-duplicate
+    1.1387/1.1495 wt% (0.197/0.199 mol/kg) runs are both drawn but never
+    separately labelled."""
+    last = None
+    for w, col in zip(AH_NACL_DILUTE, AH_DILUTE_RAMP):
+        d = lit[f'ahn_{w}']
+        up = d[~d.descent].sort_values('P_MPa')
+        ax.plot(up.P_MPa, up[ycol], '-', color=col, lw=0.8, zorder=1.9)
+        last = up
+    if items is not None and text is not None:
+        items.append((last.P_MPa.iloc[-1], last[ycol].iloc[-1], text, '#6b6b68'))
+
+
+def _plot_adams_brines(ax, lit, items):
+    """Adams and Hall's concentrated NaCl brines (4.35-6.16 mol/kg) on the
+    NaCl RATIO panel only: ratio-only series (no defensible absolute anchor,
+    see sigma_P_sources.adams_hall_nacl_series), dashed lines coloured by
+    temperature (temp_color, as our runs) with small P markers (hollow =
+    decompression). Their sigma ratio FALLS monotonically with pressure --
+    to ~0.85 at 329 MPa for 6.04 mol/kg at 0 C -- the opposite sign of the
+    dilute family above, whose ratio rises to ~1.07: ion association wins
+    over water compression at these concentrations. Labels in mol/kg with
+    the as-published wt% in parentheses."""
+    for w, T in AH_NACL_BRINES:
+        d = lit[f'ahb_{w}']
+        col = temp_color(T)
+        _plot_adams(ax, d, 'ratio', color=col, ls='--', lw=1.1, ms=4, mew=0.8)
+        txt = f'{d.molality.iloc[0]:.2f} mol/kg ({w:g} wt\\%), {T:.1f} {DEG}'
+        if (w, T) == AH_NACL_BRINES[0]:  # lowest label carries the attribution
+            txt += ', Adams \\& Hall 1931'
+        up = d[~d.descent]
+        items.append((up.P_MPa.iloc[-1], up.ratio.iloc[-1], txt, col, '--'))
 
 
 def _plot_pan(ax, ours, ratio):
@@ -637,6 +700,10 @@ def load_literature():
                hy10_18=src.horne_young_kcl_ratio(1.00, '18.11'),
                hy10_00=src.horne_young_kcl_ratio(1.00, '0.22'),
                hy20_20=src.horne_young_kcl_ratio(2.00, '19.92'))
+    # the rest of Adams and Hall's NaCl Table I (../ThermoLit): dilute 25 C
+    # series (absolute, MC12-anchored) and ratio-only concentrated brines
+    lit.update({f'ahn_{w}': src.adams_hall_nacl_series(w, 25.0) for w in AH_NACL_DILUTE})
+    lit.update({f'ahb_{w}': src.adams_hall_nacl_series(w, T) for w, T in AH_NACL_BRINES})
     return {k: src.with_ratio(v) for k, v in lit.items()}
 
 
@@ -677,6 +744,17 @@ def build_figure(ours, lit):
     _plot_adams(a_n, ah, 'sigma_Sm', items,
                 fr'0.505 m, Adams \& Hall 1931, 25 {DEG}')
     _plot_adams(r_n, ah, 'ratio')
+    # the rest of Adams and Hall's NaCl Table I: the dilute 25 C family (one
+    # label; absolute panel shows only the MC12-anchorable series) and, on the
+    # ratio panel, the ratio-only brines with their opposite pressure trend
+    ah_abs_items, ah_ratio_items = [], []
+    _plot_adams_dilute(a_n, lit, 'sigma_Sm', ah_abs_items,
+                       fr'Adams \& Hall 1931, 0.020--0.20 mol/kg, 25 {DEG}')
+    _plot_adams_dilute(r_n, lit, 'ratio', ah_ratio_items,
+                       fr'Adams \& Hall 1931, 0.020--0.50 mol/kg, 25 {DEG}')
+    _plot_adams_brines(r_n, lit, ah_ratio_items)
+    label_ends(a_n, ah_abs_items, 470, gap=0.38)
+    label_ends(r_n, ah_ratio_items, 480, gap=0.032)
     far = [e for e in items if e[0] > 400]
     near = [e for e in items if e[0] <= 400]
     # gaps are in S/m: the 1.9 m runs stretched the axis to ~15 S/m, so the
@@ -718,7 +796,7 @@ def build_figure(ours, lit):
     # --- shared decoration
     a_n.set_ylabel(r'$\sigma$ (S/m)')
     r_n.set_ylabel(r'$\sigma(P)/\sigma(\mathrm{first\ 1\ bar\ step})$')
-    r_n.set_ylim(0.88, 1.38)
+    r_n.set_ylim(0.835, 1.38)  # 0.88 before the Adams and Hall brines (min ~0.855)
     r_k.set_ylim(0.97, 1.16)
     for ax in (a_n, a_k, r_n, r_k):
         ax.grid(True, color='#e4e3df', lw=0.6)
@@ -751,7 +829,7 @@ def _style_key(fig):
                    'excluded step (reasons in the CSVs)', 'Pan et al. (2021), extrapolated',
                    'Pan et al. (2021), in its $P$--$T$ range',
                    'KCl 1 bar, bottle table at run $T$', 'KCl 1 bar, McCleskey et al. (2012)',
-                   r'Adams \& Hall (1931), $\sigma_0$ from MC12'],
+                   r'Adams \& Hall (1931); $\sigma_0$ from MC12 where absolute'],
                fontsize=7.8, frameon=False, loc='lower center', ncol=4, bbox_to_anchor=(0.5, 0.0))
 
 

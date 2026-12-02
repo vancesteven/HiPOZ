@@ -58,8 +58,11 @@ Literature
         values, see fisher_1962_kcl().
     Fisher (1962) MgSO4 / K2SO4 / MgCl2: RATIO-ONLY (sigma columns NaN, no
         absolute anchor borrowed), see fisher_1962_salt_ratio().
-    Adams and Hall (1931): ratios only (R/R0); made absolute with a 1-bar sigma
-        from McCleskey et al. (2012), see adams_hall_nacl()/adams_hall_kcl().
+    Adams and Hall (1931): ratios only (R/R0); the dilute 25.00 C series are
+        made absolute with a 1-bar sigma from McCleskey et al. (2012), see
+        adams_hall_nacl()/adams_hall_kcl()/adams_hall_nacl_series(). Their
+        concentrated NaCl brines (4.35-6.16 mol/kg, 0-29.93 C) are RATIO-ONLY:
+        no absolute anchor is defensible there (adams_hall_nacl_series).
     Horne and Young (1967): KCl K_P/K_1atm, RATIO-ONLY (digitized from their
         figures; the paper has no absolute conductivities under pressure), see
         horne_young_kcl_ratio().
@@ -109,8 +112,29 @@ HORNE_YOUNG_CSVS = [os.path.join(LIT, f) for f in (
     'horne_young_1967_kcl_fig11_ratio.csv')]   # Fig 11 (only source of 2.00 M)
 # ThermoLit is a sibling checkout (../ThermoLit); override with THERMOLIT_DIR
 THERMOLIT = os.environ.get('THERMOLIT_DIR', os.path.join(os.path.dirname(REPO), 'ThermoLit'))
-ADAMS_KCL_CSV = os.path.join(THERMOLIT, 'data', 'adams_hall_1931',
-                             'table1_kcl_0.3730wt_25.00C.csv')
+ADAMS_DIR = os.path.join(THERMOLIT, 'data', 'adams_hall_1931')
+ADAMS_KCL_CSV = os.path.join(ADAMS_DIR, 'table1_kcl_0.3730wt_25.00C.csv')
+# The COMPLETE NaCl part of Adams and Hall (1931) Table I (pp. 2150-2152),
+# transcribed in ../ThermoLit: (wt% as published, T C as printed) -> file.
+# The six 25.00 C series are dilute (0.020-0.505 mol/kg); the seven brines
+# (20.26-26.48 wt% = 4.35-6.16 mol/kg) are near-saturated, at 24.93, 29.93
+# or 0 C. 2.8650 wt% also has an in-repo transcription (ADAMS_NACL_CSV).
+ADAMS_NACL_SERIES = {
+    (0.1168, 25.0): 'table1_nacl_0.1168wt_25.00C.csv',
+    (0.2921, 25.0): 'table1_nacl_0.2921wt_25.00C.csv',
+    (0.5836, 25.0): 'table1_nacl_0.5836wt_25.00C.csv',
+    (1.1387, 25.0): 'table1_nacl_1.1387wt_25.00C.csv',
+    (1.1495, 25.0): 'table1_nacl_1.1495wt_25.00C.csv',
+    (2.8650, 25.0): 'table1_nacl_2.8650wt_25.00C.csv',
+    (20.26, 29.93): 'table1_nacl_20.26wt_29.93C.csv',
+    (23.79, 24.93): 'table1_nacl_23.79wt_24.93C.csv',
+    (23.92, 29.93): 'table1_nacl_23.92wt_29.93C.csv',
+    (23.98, 24.93): 'table1_nacl_23.98wt_24.93C.csv',
+    (24.76, 24.93): 'table1_nacl_24.76wt_24.93C.csv',
+    (26.09, 0.0): 'table1_nacl_26.09wt_0C.csv',
+    (26.48, 29.93): 'table1_nacl_26.48wt_29.93C.csv',
+}
+ADAMS_MC12_MAX_MOLAL = 0.7     # MC12 1-bar anchor only up to here (and only at 25.00 C)
 
 ATM_MPA = 0.101325
 KGCM2_MPA = 0.0980665          # 1 kg/cm^2 (kilogram-force per cm^2) in MPa, exact
@@ -389,12 +413,13 @@ def fisher_1962_kcl(c0_molL):
                       ksrc='kappa_P/kappa_1 (Fisher) x Fisher and Fox 1-atm kappa')
 
 
-def _ratio_frame(source, run, short, solute, molality, T_C, P_MPa, ratio, ksrc):
+def _ratio_frame(source, run, short, solute, molality, T_C, P_MPa, ratio, ksrc, descent=None):
     """Tidy frame for a RATIO-ONLY literature series: the standard COLUMNS with
     sigma_Sm/sigma_lo/sigma_hi all NaN (no absolute anchor is borrowed), plus a
     'ratio' column carried from here (with_ratio keeps it)."""
     n = len(P_MPa)
-    df = _lit_frame(source, run, short, solute, molality, P_MPa, np.full(n, np.nan), ksrc=ksrc)
+    df = _lit_frame(source, run, short, solute, molality, P_MPa, np.full(n, np.nan),
+                    descent=descent, ksrc=ksrc)
     df['T_C'] = T_C
     df['ratio'] = np.asarray(ratio, dtype=float)
     return df
@@ -541,6 +566,66 @@ def adams_hall_kcl():
     """
     return _adams_hall(ADAMS_KCL_CSV, 'KCl', ADAMS_KCL_MOLAL,
                        'KCl 0.050 m, Adams and Hall 1931')
+
+
+def nacl_wt_to_molal(wt_pct):
+    """Molality (mol NaCl / kg water) from weight percent of solution:
+    m = (w/100) / (1 - w/100) / M_NACL. 0.1168 wt% -> 0.0200, 2.8650 wt% ->
+    0.5047 (= ADAMS_NACL_MOLAL), 26.09 wt% -> 6.0403 mol/kg."""
+    f = wt_pct / 100.0
+    return f / (1.0 - f) / M_NACL
+
+
+def adams_hall_nacl_series(wt_pct, T_C=25.0):
+    """One NaCl series of Adams and Hall (1931) Table I, read from the complete
+    transcription in ../ThermoLit (ADAMS_NACL_SERIES maps the as-published
+    (wt%, T C) to the file). Rows in measurement order; R/R0 is per r0_group
+    (each group has its own 1-bar reference reading; only 1.1387 wt% has two
+    groups), and 'descent' is flagged per group after its pressure maximum
+    (the 20.26 wt% series runs two compression cycles in one group; its first
+    cycle's return to 1 bar keeps descent=False under this rule).
+
+    Dilute 25.00 C series (0.020-0.505 mol/kg): ABSOLUTE, like adams_hall_nacl:
+    sigma(P) = sigma0 / (R/R0) with sigma0 from McCleskey et al. (2012) at
+    25 C, the PI's 'prudent, worst-case' reference; the pressure dependence is
+    Adams and Hall's own.
+
+    Concentrated brines (20.26-26.48 wt% = 4.35-6.16 mol/kg, at 24.93, 29.93
+    or 0 C): RATIO-ONLY (sigma columns NaN), ratio = sigma/sigma0 = R0/R =
+    1/(R/R0), exactly the sigma_over_sigma0 derived column of the ThermoLit
+    manifest. NO absolute anchor is defensible there: 4.35-6.16 mol/kg is far
+    beyond the validated range of McCleskey (2011) (0.5-1.0 mol/kg) and of the
+    McCleskey et al. (2012) model (effective ionic strength ~0.7 mol/kg), and
+    none of these series is at 25.00 C. Follows the ratio-only precedent of
+    horne_young_kcl_ratio/fisher_1962_salt_ratio (with_ratio keeps the ratio).
+
+    Unlike the dilute series, whose sigma ratio RISES under pressure (R/R0
+    dips to ~0.930), the brines' sigma ratio FALLS monotonically with pressure
+    (R/R0 rises, to 1.1701 at 3289 bar for 26.09 wt% at 0 C: sigma ratio
+    ~0.855)."""
+    key = (wt_pct, T_C)
+    if key not in ADAMS_NACL_SERIES:
+        raise ValueError(f'Adams and Hall (1931) have no NaCl series at '
+                         f'{wt_pct} wt%, {T_C} C')
+    a = pd.read_csv(os.path.join(ADAMS_DIR, ADAMS_NACL_SERIES[key]), comment='#')
+    m = nacl_wt_to_molal(wt_pct)
+    desc = np.zeros(len(a), bool)
+    for _, g in a.groupby('r0_group'):
+        desc[g.index] = g.index > g.P_bar.idxmax()
+    mlab = f'{m:.3f}' if m < 1 else f'{m:.2f}'
+    run = f'NaCl {mlab} m, Adams and Hall 1931, {T_C:g} C'
+    if T_C == LIT_T_C and m <= ADAMS_MC12_MAX_MOLAL:
+        sigma0 = vbc._mc12(LIT_T_C, _ions('NaCl', m))
+        return _lit_frame('Adams and Hall 1931', run, 'Adams and Hall', 'NaCl', m,
+                          a.P_bar.to_numpy() / 10, sigma0 / a.R_over_R0.to_numpy(), desc,
+                          ksrc='sigma0 = McCleskey et al. (2012) at 25 C; '
+                               'Adams and Hall give R/R0')
+    return _ratio_frame('Adams and Hall 1931', run, 'Adams and Hall', 'NaCl', m, T_C,
+                        a.P_bar.to_numpy() / 10, 1.0 / a.R_over_R0.to_numpy(),
+                        ksrc='ratio only: sigma/sigma0 = R0/R (Adams and Hall give '
+                             'R/R0); no absolute anchor is defensible at 4.35-6.16 '
+                             'mol/kg off 25 C (beyond McCleskey 2011/2012 validity)',
+                        descent=desc)
 
 
 # ------------------------------------------------------------- Pan et al.
