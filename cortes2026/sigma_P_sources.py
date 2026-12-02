@@ -54,11 +54,21 @@ Our own steps (Nov 17-19 2026: six 0.9 mol/kg NaCl isotherms, 24.8 to 2 C,
 Literature
     Fisher and Fox (1979): absolute. Lambda(P) c0 rho_r(P) / 1000, see
         fisher_fox_kcl().
-    Fisher (1962): ratios only; made absolute with Fisher and Fox's 1-atm
+    Fisher (1962) KCl: ratios only; made absolute with Fisher and Fox's 1-atm
         values, see fisher_1962_kcl().
+    Fisher (1962) MgSO4 / K2SO4 / MgCl2: RATIO-ONLY (sigma columns NaN, no
+        absolute anchor borrowed), see fisher_1962_salt_ratio().
     Adams and Hall (1931): ratios only (R/R0); made absolute with a 1-bar sigma
         from McCleskey et al. (2012), see adams_hall_nacl()/adams_hall_kcl().
+    Horne and Young (1967): KCl K_P/K_1atm, RATIO-ONLY (digitized from their
+        figures; the paper has no absolute conductivities under pressure), see
+        horne_young_kcl_ratio().
     Pan et al. (2021): a model, pan_nacl().
+
+Ratio-only sources carry their 'ratio' column from here (with a ratio = 1 row
+at 1 atm); with_ratio() keeps it, since there is no sigma to recompute it from.
+Their solute column extends the data model beyond NaCl/KCl (MgSO4, K2SO4,
+MgCl2 for Fisher 1962).
 
 Reference 1-bar conductivity (sigma_ref_1bar) and the anchoring of a run to it
 (anchor_to_1bar) are documented at those functions.
@@ -86,15 +96,24 @@ OUT = os.path.join(HERE, 'nacl_sigma_P')
 STEPS_2025_CSV = os.path.join(OUT, 'nacl_0p5m_sigma_P_steps.csv')
 STEPS_2026_CSV = os.path.join(OUT, 'sigma_P_2026_steps.csv')
 SWEEPS_2026_CSV = os.path.join(HERE, 'diaz', 'diaz_hp_sweep_fits.csv')
-ADAMS_NACL_CSV = os.path.join(HERE, 'literature', 'adams_hall_1931_nacl_2p865.csv')
-FISHER_FOX_CSV = os.path.join(HERE, 'literature', 'fisher_fox_1979_kcl_25C.csv')
-FISHER_1962_CSV = os.path.join(HERE, 'literature', 'fisher_1962_kcl_25C.csv')
+LIT = os.path.join(HERE, 'literature')
+ADAMS_NACL_CSV = os.path.join(LIT, 'adams_hall_1931_nacl_2p865.csv')
+FISHER_FOX_CSV = os.path.join(LIT, 'fisher_fox_1979_kcl_25C.csv')
+FISHER_1962_CSV = os.path.join(LIT, 'fisher_1962_kcl_25C.csv')
+FISHER_1962_SALT_CSVS = {'MgSO4': os.path.join(LIT, 'fisher_1962_mgso4_25C.csv'),
+                         'K2SO4': os.path.join(LIT, 'fisher_1962_k2so4_25C.csv'),
+                         'MgCl2': os.path.join(LIT, 'fisher_1962_mgcl2_25C.csv')}
+HORNE_YOUNG_CSVS = [os.path.join(LIT, f) for f in (
+    'horne_young_1967_kcl_0p30M_ratio.csv',    # Fig 4
+    'horne_young_1967_kcl_1p00M_ratio.csv',    # Fig 5
+    'horne_young_1967_kcl_fig11_ratio.csv')]   # Fig 11 (only source of 2.00 M)
 # ThermoLit is a sibling checkout (../ThermoLit); override with THERMOLIT_DIR
 THERMOLIT = os.environ.get('THERMOLIT_DIR', os.path.join(os.path.dirname(REPO), 'ThermoLit'))
 ADAMS_KCL_CSV = os.path.join(THERMOLIT, 'data', 'adams_hall_1931',
                              'table1_kcl_0.3730wt_25.00C.csv')
 
 ATM_MPA = 0.101325
+KGCM2_MPA = 0.0980665          # 1 kg/cm^2 (kilogram-force per cm^2) in MPa, exact
 AMBIENT_MAX_MPA = 3.0          # steps below this are '1 bar' (as vessel_1bar_check)
 LIT_T_C = 25.0                 # all literature below is at 25.00 C
 M_NACL, M_KCL = 0.05844, 0.074551   # kg/mol
@@ -236,8 +255,13 @@ def first_ambient(run_df):
 
 def with_ratio(df):
     """Add column 'ratio' = sigma / sigma(first 1-bar step of the same run).
-    Runs with no kept ascending 1-bar step (e.g. Aug 14, all excluded) get NaN."""
+    Runs with no kept ascending 1-bar step (e.g. Aug 14, all excluded) get NaN.
+
+    Ratio-only sources (horne_young_kcl_ratio, fisher_1962_salt_ratio) arrive
+    with a 'ratio' column of their own and all-NaN sigma; their published
+    ratios are kept wherever the sigma-based recomputation yields NaN."""
     df = df.copy()
+    prior = df['ratio'].copy() if 'ratio' in df.columns else None
     df['ratio'] = np.nan
     for run, idx in df.groupby('run', sort=False).groups.items():
         try:
@@ -245,6 +269,8 @@ def with_ratio(df):
         except ValueError:
             continue
         df.loc[idx, 'ratio'] = df.loc[idx, 'sigma_Sm'] / s0
+    if prior is not None:
+        df['ratio'] = df['ratio'].fillna(prior)
     return df
 
 
@@ -333,6 +359,125 @@ def fisher_1962_kcl(c0_molL):
     return _lit_frame('Fisher 1962', f'KCl {c0_molL:g} M, Fisher 1962', f'{c0_molL:g} M', 'KCl',
                       c0_molL, r.index.to_numpy() * ATM_MPA, r.to_numpy() * sigma1,
                       ksrc='kappa_P/kappa_1 (Fisher) x Fisher and Fox 1-atm kappa')
+
+
+def _ratio_frame(source, run, short, solute, molality, T_C, P_MPa, ratio, ksrc):
+    """Tidy frame for a RATIO-ONLY literature series: the standard COLUMNS with
+    sigma_Sm/sigma_lo/sigma_hi all NaN (no absolute anchor is borrowed), plus a
+    'ratio' column carried from here (with_ratio keeps it)."""
+    n = len(P_MPa)
+    df = _lit_frame(source, run, short, solute, molality, P_MPa, np.full(n, np.nan), ksrc=ksrc)
+    df['T_C'] = T_C
+    df['ratio'] = np.asarray(ratio, dtype=float)
+    return df
+
+
+def horne_young_kcl_ratio(c0_molL, T_C_label):
+    """Horne and Young (1967), J. Phys. Chem. 71, 3824-3832: KCl relative
+    specific conductance K_P/K_1atm under pressure, one digitized isotherm.
+    RATIO-ONLY: the paper reports no absolute conductivities under pressure,
+    so sigma_Sm/sigma_lo/sigma_hi are NaN and no 1-atm anchor is borrowed.
+
+    The paper has NO data tables; the values are graph readings of Figs 4
+    (0.30 M, 7 isotherms 0.21-24.75 C), 5 (1.00 M, 8 isotherms 0.22-18.11 C)
+    and 11 (2.00 M 19.92 C, plus replots of 0.30 M '24.74' and 1.00 M
+    '18.114'), digitized 2026-12-01 (literature/horne_young_1967_NOTES.md,
+    'Digitization'; estimated uncertainty +/- 0.0005-0.002 in the ratio,
+    checked by independent re-digitization, not signed off). These families
+    bracket our 0.70 mol/kg KCl standard.
+
+    Units: pressure published in kg/cm^2 (kilogram-force per cm^2), converted
+    here as P_MPa = P_kgcm2 * 0.0980665 (KGCM2_MPA); the ratio is
+    dimensionless, = 1 at the 1-atm reference. The CSVs start at the first
+    plotted station (~465-510 kg/cm^2), so a synthetic ratio = 1 row at 1 atm
+    (ATM_MPA) is prepended. No correction is applied by us; the ratios are
+    self-referenced to each run's own 1-atm value, so no cell constant enters.
+
+    Row selection: T_C_label is the isotherm temperature EXACTLY as printed on
+    the figure ('24.75', '0.22', '18.11', '19.92', Fig 11's '24.74'/'18.114',
+    ...); pass it as a string. Rows whose T_label_degC is 'unassigned...'
+    (markers that could not be attributed to an isotherm) are never returned.
+    Merged-pair rows ('2.57/3.86', '5.05/5.93': one circle serving two
+    isotherms) are returned for either member. All other evidence grades
+    (marker, marker_merged, marker_partial, marker_onframe, curve_sample) are
+    KEPT -- their extra uncertainty (+/- 0.001-0.002) is below line width at
+    figure scale, and dropping them would punch holes in the curves (every
+    4000-kg/cm^2 point is marker_onframe) -- with the CSV's evidence string
+    carried in an extra 'evidence' column ('' for the synthetic 1-atm row).
+
+    molality holds c0 in mol/L (at 1.00 M, ~1.04 mol/kg; the difference only
+    labels the curve, as for fisher_fox_kcl).
+    """
+    label = str(T_C_label)
+    parts = []
+    for path in HORNE_YOUNG_CSVS:
+        d = pd.read_csv(path, comment='#', dtype={'T_label_degC': str})
+        hit = d[np.isclose(d.conc_molL, c0_molL)
+                & d.T_label_degC.map(lambda s: label in str(s).split('/'))]
+        if not hit.empty:
+            parts.append(hit)
+    if not parts:
+        raise ValueError(f'Horne and Young (1967) digitizations have no '
+                         f'{c0_molL} mol/L isotherm labelled {label!r}')
+    d = pd.concat(parts, ignore_index=True).sort_values('P_kgcm2')
+    P = np.concatenate([[ATM_MPA], d.P_kgcm2.to_numpy() * KGCM2_MPA])
+    ratio = np.concatenate([[1.0], d.value.to_numpy()])
+    out = _ratio_frame('Horne and Young 1967',
+                       f'KCl {c0_molL:g} M, Horne and Young 1967, {label} C',
+                       f'{c0_molL:g} M', 'KCl', c0_molL, float(label), P, ratio,
+                       ksrc='ratio only (K_P/K_1atm digitized from Figs 4/5/11); '
+                            'no absolute anchor')
+    out['evidence'] = [''] + d.evidence.tolist()
+    return out
+
+
+def fisher_1962_salt_ratio(salt, c0_molL):
+    """Fisher (1962), J. Phys. Chem. 66, 1607-1611, Table III: MgSO4, K2SO4 or
+    MgCl2 at 25 C, 500-2000 atm. RATIO-ONLY (sigma columns NaN).
+
+    Table III lists the equivalent-conductance ratio Lambda_p/Lambda_1 at the
+    same (1-atm) concentration; Fisher has ALREADY applied the water-
+    conductance and Teflon-cell compression (Lp* of his Appendix A)
+    corrections. The specific-conductance ratio follows from the water
+    compression (c(P) = c0 rho_r(P)):
+
+        kappa_p/kappa_1 = (Lambda_p/Lambda_1) * rho_r(P)
+
+    with rho_r from his own Table I (Dorsey), transcribed in
+    fisher_1962_kcl_25C.csv -- exactly the combination fisher_1962_kcl() uses
+    for his KCl, and the one Fisher himself prints for 0.01 M K2SO4 (Table IX,
+    1.065 at 1000 atm = 1.023 x 1.0416). A ratio = 1 row at 1 atm is
+    prepended. P_MPa = P_atm * 0.101325; ratios are at Table III's nominal
+    pressures (500, 1000, 1500, 2000 atm).
+
+    No absolute anchor is borrowed (unlike fisher_1962_kcl, which can borrow
+    Fisher and Fox's 1-atm KCl kappa; no equivalent exists for these salts
+    here). Concentrations as printed: MgSO4 {0.0005, 0.001001, 0.002, 0.01001,
+    0.02}, K2SO4 {0.0005, 0.002, 0.02206}, MgCl2 {0.0005, 0.002, 0.02007}
+    mol/L; molality holds c0 (mol/L ~ mol/kg at these dilutions, labels only).
+    MgSO4's rise (up to kappa_p/kappa_1 ~ 1.21 at 0.02 M, 2000 atm, vs ~1.07-
+    1.10 for the 1:1 and unsymmetrical salts) is the pressure shift of the
+    ion-pair equilibrium toward free ions (Delta-V0 = -7.3 +/- 0.4 cc/mol).
+    """
+    d = pd.read_csv(FISHER_1962_SALT_CSVS[salt], comment='#')
+    lam = d[(d.quantity == 'Lp_over_L1')
+            & np.isclose(pd.to_numeric(d.c0_molL), c0_molL, atol=1e-5)]
+    if lam.empty:
+        raise ValueError(f'Fisher (1962) has no {salt} at c0 = {c0_molL} mol/L')
+    lam = lam.set_index('P_atm').value
+    rho = pd.read_csv(FISHER_1962_CSV, comment='#')
+    rho = rho[rho.quantity == 'rho_r'].set_index('P_atm').value
+    r = pd.concat([pd.Series({1: 1.0}), (lam * rho.loc[lam.index]).sort_index()])
+    return _ratio_frame('Fisher 1962', f'{salt} {c0_molL:g} M, Fisher 1962',
+                        f'{c0_molL:g} M', salt, c0_molL, LIT_T_C,
+                        r.index.to_numpy() * ATM_MPA, r.to_numpy(),
+                        ksrc='ratio only: kappa_p/kappa_1 = Lambda_p/Lambda_1 '
+                             '(Table III) x rho_r (Table I); no absolute anchor')
+
+
+def fisher_1962_mgso4_ratio(c0_molL):
+    """Fisher (1962) MgSO4 kappa_p/kappa_1 at 25 C (see fisher_1962_salt_ratio)."""
+    return fisher_1962_salt_ratio('MgSO4', c0_molL)
 
 
 def _adams_hall(csv, solute, molality, run, ratio_col='R_over_R0'):

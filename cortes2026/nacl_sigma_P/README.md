@@ -16,9 +16,12 @@ python cortes2026/plot_sigma_P_main.py   # seconds: MAIN-TEXT figure from the CS
 | 2 | `sigma_P_sources.py` (module, no plotting) | none | both figures; data model in its docstring |
 | 3 | `plot_nacl_sigma_P.py` | `sigma_P_supplement.{pdf,png}` (+ deprecated duplicate `nacl_0p5m_sigma_P.{pdf,png}`) | supplement |
 | 4 | `plot_sigma_P_main.py` | `sigma_P_main.{pdf,png}`, `sigma_P_main_anchor_factors.csv` | main text |
+| 5 | `../plot_sulfate_sigma_P_lit.py` | `sulfate_sigma_P_literature.{png,pdf,svg}` | literature-only: Fisher (1962) 25 °C pressure ratios, MgSO4 vs K2SO4/MgCl2/KCl |
 
 Supplement: columns NaCl | KCl; top absolute sigma (S/m, KCl log axis), bottom sigma/sigma(first 1-bar step).
-Shows everything: excluded steps (black x), decompression (hollow), 1-bar checks, Pan 2021, Adams & Hall, Fisher & Fox, Fisher 1962.
+Shows everything: excluded steps (black x), decompression (hollow), 1-bar checks, Pan 2021, Adams & Hall, Fisher & Fox, Fisher 1962,
+and (ratio panel) five digitized Horne & Young (1967) KCl isotherms at 0.30/1.00/2.00 M bracketing the 0.70 mol/kg runs
+(`sigma_P_sources.horne_young_kcl_ratio`, ratio-only, from `../literature/horne_young_1967_kcl_*.csv`).
 The former `nacl_0p5m_sigma_P_excluded.png` was removed: its excluded steps are now in the supplement (times in the CSVs).
 
 ## 1-bar reference hierarchy (`sigma_P_sources.sigma_ref_1bar`)

@@ -24,7 +24,10 @@ decompression; black x = excluded step (reasons below); triangle / diamond at
 the left of the KCl panel = 1-bar bottle table / McCleskey et al. (2012) at the
 Nov KCl runs' temperatures (a check, not forced to either); dashed/thick lines
 = Pan et al. (2021) model (thick inside its fitted P-T range, dashed where
-extrapolated); labels sit at the ends of the curves.
+extrapolated); dash-dot lines on the KCl ratio panel = Horne and Young (1967)
+digitized K_P/K_1atm isotherms (ratio-only, so they appear nowhere else:
+0.30 M and 1.00 M bracket our 0.70 mol/kg standard, plus 2.00 M from their
+Fig 11); labels sit at the ends of the curves.
 
 Our data
 - Aug 2025 Cortes 0.5 mol/kg NaCl isotherms (small vessel).
@@ -83,6 +86,8 @@ Writes: nacl_sigma_P/nacl_0p5m_sigma_P_steps.csv   2025 step table (excluded col
         nacl_sigma_P/sigma_P_2026_steps.csv        2026 kept-step table
         diaz/diaz_hp_sweep_fits.csv                every 2026 sweep, with exclusion reasons
         nacl_sigma_P/kcl_literature_ratio.csv      KCl literature, absolute and ratio
+            (incl. the Horne and Young 1967 digitized ratio isotherms; also
+            rewritten by --figures-only, it needs no sweep fitting)
         nacl_sigma_P/sigma_P_supplement.{pdf,png}  the supplement figure
         nacl_sigma_P/nacl_0p5m_sigma_P.{pdf,png}   DEPRECATED copy of the above,
             kept so references in paper drafts do not break. The former
@@ -584,20 +589,53 @@ def _plot_kcl_lit(ax, lit, ycol, items, log):
                       f'KCl {d.molality.iloc[0]:g} M, Fisher 1962, 25 {DEG}', GREY))
 
 
+def _plot_horne_young(ax, lit, items):
+    """Horne and Young (1967) digitized K_P/K_1atm isotherms on the KCl RATIO
+    panel only: the paper publishes no absolute conductivities, so the curves
+    have no place on the absolute panel. Thin dash-dot lines, coloured by
+    temperature like our runs (TEMP_COLORS) so the bracketing of our 0.70
+    mol/kg standard reads directly at matching T; the dash-dot style and the
+    absence of markers separate them from our solid marker lines."""
+    for key in HY_KEYS:
+        d = lit[key]
+        T, col = d.T_C.iloc[0], temp_color(d.T_C.iloc[0])
+        ax.plot(d.P_MPa, d.ratio, '-.', color=col, lw=1.1, alpha=0.9, zorder=2)
+        items.append((d.P_MPa.iloc[-1], d.ratio.iloc[-1],
+                      f'{d.molality.iloc[0]:.2f} M, Horne \\& Young 1967,\n'
+                      f'{T:.1f} {DEG} (digitized)', col, '-.'))
+
+
 def load_literature():
-    """All literature series with 'ratio' added (sigma_P_sources.with_ratio)."""
+    """All literature series with 'ratio' added (sigma_P_sources.with_ratio).
+
+    The hy* keys are Horne and Young (1967) digitized KCl K_P/K_1atm isotherms
+    (ratio-only, no absolute values published): 0.30 M at 24.75 and 5.50 C and
+    1.00 M at 18.11 and 0.22 C -- the two concentration families bracket our
+    0.70 mol/kg standard and these four temperatures bracket our 2-25 C runs
+    without cluttering the panel -- plus 2.00 M at 19.92 C (Fig 11, the
+    high-concentration side). with_ratio keeps their published ratios."""
     lit = dict(ff02=src.fisher_fox_kcl(0.02), ff002=src.fisher_fox_kcl(0.002),
                ff0005=src.fisher_fox_kcl(0.0005), f62_01=src.fisher_1962_kcl(0.01),
                f62_02=src.fisher_1962_kcl(0.02), ah_kcl=src.adams_hall_kcl(),
-               ah_nacl=src.adams_hall_nacl())
+               ah_nacl=src.adams_hall_nacl(),
+               hy03_25=src.horne_young_kcl_ratio(0.30, '24.75'),
+               hy03_06=src.horne_young_kcl_ratio(0.30, '5.50'),
+               hy10_18=src.horne_young_kcl_ratio(1.00, '18.11'),
+               hy10_00=src.horne_young_kcl_ratio(1.00, '0.22'),
+               hy20_20=src.horne_young_kcl_ratio(2.00, '19.92'))
     return {k: src.with_ratio(v) for k, v in lit.items()}
 
 
+HY_KEYS = ('hy10_00', 'hy03_06', 'hy10_18', 'hy20_20', 'hy03_25')  # cold -> warm
+
+
 def kcl_literature_table(lit):
-    """CSV of the KCl literature series (absolute and ratio), 25 C."""
+    """CSV of the KCl literature series (absolute and ratio). The Horne and
+    Young (1967) rows are ratio-only (sigma_Sm empty) and carry their own
+    isotherm temperatures; everything else is at 25 C."""
     parts = [(lit[k].source.iloc[0], lit[k].molality.iloc[0], lit[k]) for k in
-             ('ff02', 'ff002', 'ff0005', 'f62_01', 'f62_02', 'ah_kcl')]
-    t = pd.concat([d[['P_MPa', 'ratio', 'sigma_Sm']].assign(source=s, c=c, T_C=src.LIT_T_C)
+             ('ff02', 'ff002', 'ff0005', 'f62_01', 'f62_02', 'ah_kcl') + HY_KEYS]
+    t = pd.concat([d[['P_MPa', 'ratio', 'sigma_Sm', 'T_C']].assign(source=s, c=c)
                    for s, c, d in parts], ignore_index=True)
     return t[['source', 'c', 'T_C', 'P_MPa', 'ratio', 'sigma_Sm']]
 
@@ -652,6 +690,9 @@ def build_figure(ours, lit):
     _plot_adams(a_k, kah, 'sigma_Sm', lit_items,
                 fr'0.050 m, Adams \& Hall 1931, 25 {DEG}')
     _plot_adams(r_k, kah, 'ratio')
+    hy_items = []
+    _plot_horne_young(r_k, lit, hy_items)
+    label_ends(r_k, hy_items, 425, gap=0.019)
     label_ends(a_k, items, 245, gap=0.075, log=True)
     label_ends(a_k, lit_items, 292, gap=0.11, log=True)
     a_k.set_title('KCl', fontsize=12)
@@ -712,8 +753,11 @@ def save_figures(ours, lit):
 def main():
     os.makedirs(OUT, exist_ok=True)
     _style()
-    if '--figures-only' in sys.argv:  # reuse the CSVs from the last full run
+    if '--figures-only' in sys.argv:  # reuse the step CSVs from the last full
+        # run; the literature table costs nothing (small CSVs, no fitting)
         ours, lit = tidy_ours(), load_literature()
+        kcl_literature_table(lit).round(5).to_csv(
+            os.path.join(OUT, 'kcl_literature_ratio.csv'), index=False)
         save_figures(ours, lit)
         return
     st = steps_table(load_sweeps())
