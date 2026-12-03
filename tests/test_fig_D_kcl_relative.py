@@ -1,5 +1,6 @@
 """Poster fig_D: KCl 0.70 mol/kg relative sigma vs P with Horne & Young (1967)
-digitized isotherms overlaid (dash-dot, no markers, clipped to <= 230 MPa).
+digitized isotherms overlaid (dash-dot, no markers, at their full extent: stations
+to ~438 MPa; our runs still end at 200 MPa).
 
 Built once from poster_facts.compute() (step CSVs only, nothing re-fitted),
 exactly as make_poster_figures.main() builds it. The SVG check renders with
@@ -41,22 +42,27 @@ def test_single_axes_and_axis_dressing(fig_d):
     ax, lines = _lines(fig_d)
     assert ax.get_ylabel() == r'$\sigma(P)\,/\,\sigma$(1 bar)'
     assert ax.get_xlabel() == 'Pressure (MPa)'
-    assert ax.get_title() == 'KCl 0.70 mol/kg, 0-200 MPa'
-    assert list(ax.get_xticks()) == [0, 50, 100, 150, 200]
+    assert ax.get_title() == 'KCl 0.70 mol/kg'
+    assert list(ax.get_xticks()) == [0, 100, 200, 300, 400]
+    assert ax.get_xlim()[1] > 438.4   # full H&Y extent (max station ~438.36 MPa) fits
     # the sigma(1 bar) = 1 reference line spans the axes
     ref = [ln for ln in lines if len(ln.get_ydata()) == 2
            and np.allclose(ln.get_ydata(), 1.0) and ln.get_xdata()[1] - ln.get_xdata()[0] > 0.9]
     assert len(ref) == 1
 
 
-def test_horne_young_dashdot_clipped(fig_d):
+def test_horne_young_dashdot_full_extent(fig_d):
     ax, lines = _lines(fig_d)
     hy = [ln for ln in lines if ln.get_linestyle() == '-.']
     assert len(hy) == 4  # 0.30 mol/kg at 24.75/5.50 C, 1.03 mol/kg at 18.11/0.22 C
     for ln in hy:
-        assert np.max(ln.get_xdata()) <= 230.0   # their stations run to ~440 MPa
+        assert np.max(ln.get_xdata()) <= 440.0
         assert ln.get_marker() in ('', 'None', None)
         assert 1.0 <= np.min(ln.get_ydata()) and np.max(ln.get_ydata()) < 1.15
+    # no clip any more: the 0.30 mol/kg family reaches its ~438 MPa top station
+    # and the 1.00 mol/L family its ~392 MPa one
+    assert max(np.max(ln.get_xdata()) for ln in hy) == pytest.approx(438.357255)
+    assert min(np.max(ln.get_xdata()) for ln in hy) == pytest.approx(392.266)
 
 
 def test_our_kcl_isotherms_present(fig_d):
