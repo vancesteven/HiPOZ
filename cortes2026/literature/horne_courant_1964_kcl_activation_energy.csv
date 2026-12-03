@@ -1,0 +1,47 @@
+# Horne, R. A. and Courant, R. A. (1964), The electrical conductivity of aqueous
+# electrolytic solutions near the freezing point, J. Phys. Chem. 68(5), 1258-1260 (Note).
+# Arrhenius activation energy of electrical conduction, Ea, of an aqueous 0.100 M KCl
+# solution at 1 atm, derived by the authors from the Fig. 1 conductance curve via
+# Ea = (log K2 - log K1) 4.576 T2 T1 / (dT)   [their eq. 1].
+# NO printed data table exists in the Note: these values are DIGITIZED FROM FIGURE 2
+# (journal p. 1259, PDF page 2 of papers/horne1964electrical.pdf, a 1964 scan).
+# Method: open-circle markers located as enclosed-white-interior centroids on a 600 dpi
+# rendering (PyMuPDF), axes calibrated by least-squares fit to detected tick marks
+# (fit residuals < 0.02 C, < 0.015 kcal/mole); independently re-digitized at 450 dpi,
+# all 18 points reproduced within 0.01 C and 0.001 kcal/mole. Claude Code 2026-12-01.
+# Status: checked by re-reading (independent re-digitization at different dpi); not signed off.
+# Estimated absolute digitization uncertainty: T +/- 0.05 C, Ea +/- 0.02 kcal/mole.
+# Note these are DERIVED quantities (finite differences of the Fig. 1 curve), not
+# independent measurements; authors state Ea values at the freezing point itself were
+# not reproducible due to supercooling.
+# Units as published: T in deg C; Ea in kcal/mole.
+# No ambiguous readings; all 18 markers detected cleanly at both resolutions.
+# columns:
+#   quantity      Ea = activation energy of electrical conduction
+#   solute        KCl
+#   conc_molL     0.100 (mol/L)
+#   T_degC        temperature as digitized
+#   value         Ea as digitized
+#   unit          kcal/mole (as published; figure y-axis 'k cal/mole')
+#   journal_page  1259
+#   pdf_page      2
+#   note          flags
+quantity,solute,conc_molL,T_degC,value,unit,journal_page,pdf_page,note
+Ea,KCl,0.100,-0.79,1.44,kcal/mole,1259,2,
+Ea,KCl,0.100,-0.30,3.15,kcal/mole,1259,2,
+Ea,KCl,0.100,0.68,3.99,kcal/mole,1259,2,
+Ea,KCl,0.100,1.15,4.16,kcal/mole,1259,2,
+Ea,KCl,0.100,1.66,4.22,kcal/mole,1259,2,
+Ea,KCl,0.100,2.17,4.27,kcal/mole,1259,2,
+Ea,KCl,0.100,2.66,4.23,kcal/mole,1259,2,
+Ea,KCl,0.100,3.17,4.28,kcal/mole,1259,2,
+Ea,KCl,0.100,3.68,4.24,kcal/mole,1259,2,
+Ea,KCl,0.100,4.15,4.11,kcal/mole,1259,2,
+Ea,KCl,0.100,4.67,4.15,kcal/mole,1259,2,
+Ea,KCl,0.100,5.16,4.19,kcal/mole,1259,2,
+Ea,KCl,0.100,5.68,4.09,kcal/mole,1259,2,
+Ea,KCl,0.100,6.17,3.96,kcal/mole,1259,2,
+Ea,KCl,0.100,6.66,3.92,kcal/mole,1259,2,
+Ea,KCl,0.100,7.17,3.88,kcal/mole,1259,2,
+Ea,KCl,0.100,7.68,3.94,kcal/mole,1259,2,
+Ea,KCl,0.100,8.19,3.82,kcal/mole,1259,2,

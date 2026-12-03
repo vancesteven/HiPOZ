@@ -1,0 +1,25 @@
+# Fisher, F. H. and Fox, A. P. (1979), Divalent sulfate ion pairs in aqueous solutions at
+# pressures up to 2000 atm, J. Solution Chem. 8(4), 309-328. Conductance of MgSO4, CaSO4,
+# CoSO4, NiSO4 (ca. 0.00005-0.01 M) to 2000 atm; FHFP (Fuoss-Hsia/Fernandez-Prini) analysis.
+# Transcribed from papers/fisher1979sulfate.pdf (scan) page images at 600 dpi, independently
+# re-read at 450 dpi with 900-dpi zooms on ambiguous cells; text layer used only as cross-check.
+# Claude Code, 2026-12-02. Status: checked by re-reading; not signed off.
+# Units AS PUBLISHED - no conversions.
+# TABLE I, "Constants for Water at 25 C as a Function of Pressure", journal p. 314 = PDF p. 6.
+# epsilon: dielectric constant (Owen, Miller, and Cogan, ref. 17; extrapolated to 2000 atm).
+# eta_cP: viscosity in cP (Bett and Cappi, ref. 18). NOTE: the printed eta values are ~1/100 of
+#   the usual cP value of water (0.008937 cP at 25 C, 1 atm, vs the standard 0.8937 cP);
+#   transcribed as printed - the column head says "eta, cP" but the values are evidently poise.
+# rho_ratio: relative density of water (Kell and Whalley, ref. 19, to 1000 atm, extrapolated
+#   to 2000 atm); multiplies c0 to give the molar concentration at pressure.
+# bjerrum_A: Bjerrum distance for 2-2 salts in Angstrom.
+P_atm,epsilon,eta_cP,rho_ratio,bjerrum_A,journal_page,pdf_page,note
+1,78.36,0.008937,1.00000,14.28,314,6,
+250,79.25,0.008880,1.01112,14.12,314,6,
+500,80.11,0.008859,1.02177,13.98,314,6,
+750,80.92,0.008871,1.03189,13.84,314,6,
+1000,81.69,0.008908,1.04149,13.70,314,6,
+1250,82.43,0.008962,1.05056,13.58,314,6,
+1500,83.12,0.009030,1.05911,13.48,314,6,
+1750,83.77,0.009102,1.06714,13.36,314,6,
+2000,84.38,0.009175,1.07464,13.26,314,6,

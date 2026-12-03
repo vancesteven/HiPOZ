@@ -1,0 +1,33 @@
+# Fisher, F. H. and Fox, A. P. (1979), Divalent sulfate ion pairs in aqueous solutions at
+# pressures up to 2000 atm, J. Solution Chem. 8(4), 309-328. Conductance of MgSO4, CaSO4,
+# CoSO4, NiSO4 (ca. 0.00005-0.01 M) to 2000 atm; FHFP (Fuoss-Hsia/Fernandez-Prini) analysis.
+# Transcribed from papers/fisher1979sulfate.pdf (scan) page images at 600 dpi, independently
+# re-read at 450 dpi with 900-dpi zooms on ambiguous cells; text layer used only as cross-check.
+# Claude Code, 2026-12-02. Status: checked by re-reading; not signed off.
+# Units AS PUBLISHED - no conversions.
+# TABLE III, "Summary of Km, d, Delta-Vbar0, and Delta-Kbar0 Values for CaSO4, MgSO4, NiSO4,
+# and CoSO4 at 1 atm", journal p. 320 = PDF p. 12. Km_molal in moles-kg-1; d_1e8cm is the
+# printed "10^8 d, cm" (i.e., d in Angstrom); dV0 in cm3-mole-1; dK0_1e4 is the printed
+# "Delta-Kbar0 x 10^4, cm3-mole-1-atm-1".
+# Footnote a as printed: "The pressure dependence of Km may be calculated using Km(1) and
+# Delta-Vbar0(1) and Delta-Kbar0 in the equation 2.303 log{Km(P)/Km(1)} =
+# -Delta-Vbar0 (P - 1) + 0.5 Delta-Kbar0 (P - 1)^2."  MISPRINT FLAG: as printed the equation
+# omits the 1/RT factor required by eq. (5) (dP ln Km = -dV0/RT); with RT = 24465
+# cm3-atm-mol-1 at 25 C the corrected form reproduces the Table II Km(P) rows.
+# Internal check: all 12 (Km, dV0) pairs equal the 1-atm column of the corresponding Table II
+# block; dV0(1) and dK0 recomputed from the Table II quadratic fits via
+# dV0 = -2.303 RT (a1 - 2 a2 P) and dK0 = 2.303 RT 2 a2 agree with this table to the printed
+# precision (<=0.1 cm3/mol on dV0; <=0.4e-4 on dK0 with T-appropriate RT).
+salt,temp_C,Km_molal,d_1e8cm,dV0_cm3mol,dK0_1e4,journal_page,pdf_page,note
+CaSO4,10,0.0040,7.83,-11.6,32.2,320,12,
+CaSO4,15,0.0045,8.89,-11.6,31.0,320,12,
+CaSO4,20,0.0046,9.47,-11.7,29.4,320,12,
+CaSO4,25,0.0045,10.61,-11.7,29.2,320,12,
+CaSO4,30,0.0046,10.19,-12.0,35.8,320,12,
+MgSO4,15,0.0069,11.91,-10.8,29.5,320,12,
+MgSO4,20,0.0060,11.13,-9.3,19.1,320,12,
+MgSO4,25,0.0062,11.58,-9.0,18.3,320,12,
+NiSO4,15,0.0050,13.47,-11.1,37.2,320,12,
+NiSO4,25,0.0051,12.17,-11.6,26.5,320,12,
+CoSO4,15,0.0054,12.50,-10.5,28.4,320,12,
+CoSO4,25,0.0054,12.43,-11.5,27.6,320,12,

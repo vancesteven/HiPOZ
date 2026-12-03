@@ -1,0 +1,31 @@
+# Fisher, F. H. and Fox, A. P. (1979), Divalent sulfate ion pairs in aqueous solutions at
+# pressures up to 2000 atm, J. Solution Chem. 8(4), 309-328. Conductance of MgSO4, CaSO4,
+# CoSO4, NiSO4 (ca. 0.00005-0.01 M) to 2000 atm; FHFP (Fuoss-Hsia/Fernandez-Prini) analysis.
+# Transcribed from papers/fisher1979sulfate.pdf (scan) page images at 600 dpi, independently
+# re-read at 450 dpi with 900-dpi zooms on ambiguous cells; text layer used only as cross-check.
+# Claude Code, 2026-12-02. Status: checked by re-reading; not signed off.
+# Units AS PUBLISHED - no conversions.
+# TABLE IV, "Comparison of Km and Delta-Vbar0 Obtained from Conductance Data and from
+# Multistate Models (Nominal Temperature 25 C)", journal p. 324 = PDF p. 16 (rotated landscape).
+# Km x 10^3 in moles-kg-1 and dV0 in cm3-mole-1 at P = 1, 1000, 2000 atm. ref_letter keys the
+# printed footnote (expanded in ref_source); rows a, b, h are experimental conductance results,
+# the rest are multistate-model predictions (parameters in Table V, summarized in the NOTES).
+# Blank fields are printed as dashes (Inada et al. give no 2000-atm values).
+# Rows a agree with Table II/III (CoSO4: 5.4/8.1/11.1 and -11.5/-8.7/-5.9; NiSO4: 5.1/7.8/10.7
+# and -11.6/-8.9/-6.3 all match Table II at 25 C) EXCEPT MgSO4 Km at 1000 atm: printed 8.8
+# here vs 8.6 in Table II (see that row's note).
+salt,ref_letter,ref_source,Km_1e3_1atm,dV0_1atm,Km_1e3_1000atm,dV0_1000atm,Km_1e3_2000atm,dV0_2000atm,journal_page,pdf_page,note
+MgSO4,a,"Conductance, this paper",6.2,-9.0,8.8,-7.2,11.2,-5.3,324,16,Km at 1000 atm printed 8.8 (confirmed by zoom) but Table II MgSO4 25C gives Km(1000) = 0.0086 and the printed quadratic fit gives 8.6: internal inconsistency / probable misprint for 8.6
+MgSO4,b,"Conductance, Inada et al. (ref. 30)",5.8,-7.7,8.1,-7.7,,,324,16,
+MgSO4,c,"Eigen and Tamm I (ref. 2)",7.4,-10.0,10.6,-8.0,14.0,-5.9,324,16,
+MgSO4,d,"Eigen and Tamm II (ref. 2)",19.0,-9.4,26.2,-6.4,32.0,-3.3,324,16,
+MgSO4,e,"Bechteler, Breitschwerdt, and Tamm (ref. 52)",4.5,-4.4,5.4,-3.7,6.2,-2.9,324,16,
+MgSO4,f,"Millero and Masterton, Atkinson and Petrucci (refs. 36 and 42)",6.1,-7.3,8.0,-6.2,10.1,-5.1,324,16,
+MgSO4,g,"Garland, Patel, and Atkinson (ref. 43)",27.0,-5.4,34.0,-5.3,42.0,-5.2,324,16,
+MnSO4,h,"Conductance, Fisher and Davis (ref. 45)",4.7,-8.0,6.3,-6.5,7.9,-5.0,324,16,
+MnSO4,e,"Bechteler, Breitschwerdt, and Tamm (ref. 52)",7.2,-7.1,9.4,-5.7,11.5,-4.3,324,16,
+MnSO4,i,"Jackopin and Yeager (ref. 44)",6.1,-10.0,9.2,-10.0,13.8,-9.9,324,16,
+CoSO4,a,"Conductance, this paper",5.4,-11.5,8.1,-8.7,11.1,-5.9,324,16,
+CoSO4,e,"Bechteler, Breitschwerdt, and Tamm (ref. 52)",7.9,-6.3,9.9,-4.6,11.6,-3.0,324,16,
+NiSO4,a,"Conductance, this paper",5.1,-11.6,7.8,-8.9,10.7,-6.3,324,16,
+NiSO4,e,"Bechteler, Breitschwerdt, and Tamm (ref. 52)",4.0,-7.4,5.3,-6.5,6.8,-5.6,324,16,

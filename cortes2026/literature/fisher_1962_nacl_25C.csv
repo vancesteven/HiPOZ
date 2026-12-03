@@ -1,0 +1,22 @@
+# Fisher, F. H. (1962), The effect of pressure on the equilibrium of magnesium sulfate,
+# J. Phys. Chem. 66(9), 1607-1611, doi:10.1021/j100815a010. NaCl at 25 C, Table X only:
+# Lambda_p rho_r/Lambda_1 (= kappa_p/kappa_1) for 0.02 M NaCl, Fisher vs Adams and Hall.
+# No other NaCl data appear in the paper (no Table III rows, no Appendix A/B rows); the
+# abstract states NaCl was measured 'over the same concentration range' but only the 0.02 M
+# comparison is tabulated. Transcribed from papers/fisher1962.pdf (scan, rendered at 400-550
+# dpi), Claude Code 2026-12-01. Status: checked by re-reading (independent re-render at 550
+# dpi crop); not signed off. Units AS PUBLISHED - no conversions.
+# quantity:
+#   kappa_ratio           Table X 'Fisher' column: Lambda_p rho_r/Lambda_1 = kappa_p/kappa_1,
+#                         this work's measurement, 0.02 M NaCl.
+#   kappa_ratio_AdamsHall Table X 'Adams and Hall' column (ref. 20, J. Phys. Chem. 35, 2145
+#                         (1931)); literature comparison values, not this work's measurements.
+#                         (A direct Adams & Hall ingest lives in adams_hall_1931_nacl_2p865.csv;
+#                         do not double count.)
+quantity,c0_molL,P_atm,value,unit,journal_page,pdf_page,note
+kappa_ratio,0.02,500,1.039,1,1609,3,
+kappa_ratio,0.02,1000,1.060,1,1609,3,
+kappa_ratio,0.02,2000,1.070,1,1609,3,
+kappa_ratio_AdamsHall,0.02,500,1.0343,1,1609,3,Adams and Hall (ref. 20)
+kappa_ratio_AdamsHall,0.02,1000,1.0566,1,1609,3,Adams and Hall (ref. 20)
+kappa_ratio_AdamsHall,0.02,2000,1.0727,1,1609,3,Adams and Hall (ref. 20)
